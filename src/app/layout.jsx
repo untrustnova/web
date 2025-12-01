@@ -2,8 +2,10 @@ import { Inter, Geist_Mono, Indie_Flower } from "next/font/google"
 import "./globals.css"
 import Root from "./root"
 import Header from "@/components/meta/Header"
+// import Contactpage from "./contact"
 import MessageOfTheDay from "@/components/meta/Motd"
 import Footer from "@/components/meta/Footer"
+
 
 const interReg = Inter({
   variable: "--font-inter-regular",
@@ -31,6 +33,8 @@ export default function RootLayout({ children }) {
   return <html lang="en">
     <body className={`${interReg.variable} ${geistMono.variable} ${indieFlower.variable} antialiased`}>
       <Root>
+        {/* for testing only  */}
+        {/* <Contactpage /> */} 
         <MessageOfTheDay />
         <Header />
         <main className="w-full min-h-[calc(100dvh-200px)]">
