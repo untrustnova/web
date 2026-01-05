@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export default function NotFound() {
-  return <div className="w-full h-[calc(100dvh-160px)] min-h-96 flex flex-col items-center justify-center p-4 py-3.5">
+  return <div className="w-full h-[calc(100dvh-160px)] min-h-96 flex flex-col items-center justify-center p-4 py-3.5 (myFont.variable) font-sans text-center relative">
     <h2 className="text-3xl font-bold">Page Not Found!</h2>
     <p className="mt-3.5 max-w-lg text-center w-full">This page cannot be found, it may have been deleted or it no longer exists, try checking the url you visited again.</p>
     <div className="max-w-sm text-center">
