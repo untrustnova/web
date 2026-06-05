@@ -1,32 +1,61 @@
 "use client";
 
-import { Inter } from "next/font/google";
+import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import ReactLenis from "lenis/react";
-// import Header from "@/components/Header";
-import Header from "../components/meta/Header";
 import Footer from "../components/meta/Footer";
+import Header from "../components/meta/Header";
+import { LanguageProvider } from "../lib/LanguageContext";
 
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-poppins",
+});
 
-const inter = Inter({ subsets: ["latin"] });
-
-// export const metadata = {
-//   title: "Untrustnova - Try to making something fun and useful on our project.",
-//   description: "An independent collective of developers, designers, and engineers building human-centered digital products. What started as a side project has grown into a creative technology studio focused on reliability, clarity, and the right amount of curiosity."
-// };
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={inter.className}>
-      <body className="min-h-screen bg-linear-to-b from-blue-50/30 via-white to-purple-50/30">
+    <html
+      lang="id"
+      className={`${poppins.variable} ${inter.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: Prevent theme flash-of-white on load
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  const savedTheme = localStorage.getItem('theme') || 'light';
+                  if (savedTheme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                  } else {
+                    document.documentElement.classList.remove('dark');
+                  }
+                  
+                  const savedLang = localStorage.getItem('lang') || (navigator.language.startsWith('id') ? 'id' : 'en');
+                  document.documentElement.lang = savedLang;
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
+      </head>
+      <body className="min-h-screen bg-background text-foreground antialiased font-sans">
         <ReactLenis root>
-          <div className="flex flex-col min-h-screen">
-            <Header />
-            <main className="flex-1">
-              {children}
-            </main>
-            <Footer />
-          </div>
+          <LanguageProvider>
+            <div className="flex flex-col min-h-screen">
+              <Header />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </div>
+          </LanguageProvider>
         </ReactLenis>
       </body>
     </html>
@@ -39,7 +68,6 @@ export default function RootLayout({ children }) {
 // import Contactpage from "./contact"
 // import MessageOfTheDay from "@/components/meta/Motd"
 // import Footer from "@/components/meta/Footer"
-
 
 // const interReg = Inter({
 //   variable: "--font-inter-regular",

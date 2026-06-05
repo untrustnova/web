@@ -1,8 +1,14 @@
 "use client";
 
-import { IconBrandGithub, IconBrandInstagram, IconBrandLinkedin, IconMail, IconPhone } from "@tabler/icons-react";
-import { Send, Cherry, FileQuestionMark } from "lucide-react";
-import Image from "next/image";
+import {
+  IconBrandGithub,
+  IconBrandInstagram,
+  IconBrandLinkedin,
+  IconMail,
+  IconPhone,
+} from "@tabler/icons-react";
+import { motion } from "framer-motion";
+import { FileQuestion, Send } from "lucide-react";
 import { useState } from "react";
 
 export default function ContactPage() {
@@ -10,114 +16,105 @@ export default function ContactPage() {
     name: "",
     email: "",
     phone: "",
-    message: ""
+    message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [e.target.id]: e.target.value
+      [e.target.id]: e.target.value,
     }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+
     console.log("Form submitted:", formData);
-    alert("Thank you for your message :vv");
+    alert("Thank you for your message! We will get back to you shortly.");
     setFormData({ name: "", email: "", phone: "", message: "" });
     setIsSubmitting(false);
   };
 
   const faqItems = [
     {
-      question: "What are the basic features?",
-      answer: "Our platform offers secure authentication, real-time collaboration, customizable workflows, and comprehensive analytics to streamline your business processes."
+      question: "What digital services do you specialize in?",
+      answer:
+        "We specialize in custom website development (Next.js/React), mobile app development (React Native), network architectures, cloud hosting layouts, graphic branding, and 3D animations.",
     },
     {
-      question: "How do I get started?",
-      answer: "Simply sign up for a free account, complete your profile setup, and follow our onboarding guide. You can start using basic features immediately."
+      question: "How long does a typical web project take?",
+      answer:
+        "A standard corporate portfolio website takes approximately 2 to 4 weeks from design draft to server deployment. Custom applications and databases with extensive dashboards may take 6 to 12 weeks.",
     },
     {
-      question: "What support options are available?",
-      answer: "We offer 24/7 email support, live chat during business hours, comprehensive documentation, and weekly webinars for all our customers."
-    }
+      question: "Do you offer server hosting and network maintenance?",
+      answer:
+        "Yes, we design secure network systems, configure servers, manage databases, and offer ongoing monitoring and support packages to keep your infrastructure online.",
+    },
   ];
 
   const socialLinks = [
-    { icon: IconBrandGithub, href: "https://github.com/untrustnova", label: "GitHub" },
-    { icon: IconBrandLinkedin, href: "https://linkedin.com/company/untrustnova", label: "LinkedIn" },
-    { icon: IconBrandInstagram, href: "https://instagram.com/untrustnova", label: "Instagram" }
+    {
+      icon: IconBrandGithub,
+      href: "https://github.com/untrustnova",
+      label: "GitHub",
+    },
+    { icon: IconBrandLinkedin, href: "#", label: "LinkedIn" },
+    { icon: IconBrandInstagram, href: "#", label: "Instagram" },
   ];
 
+  const emailTarget = atob("dW50cnVzdG5vdmEyNUBnbWFpbC5jb20="); // untrustnova25@gmail.com
+
   return (
-    <div className="min-h-[calc(100dvh-140px)] bg-linear-to-br from-red-50 via-white to-red-50 dark:bg-white relative overflow-hidden">
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-10 left-10 w-20 h-20 border-2 border-sky-300 rotate-45"></div>
-        <div className="absolute bottom-20 right-16 w-16 h-16 border-2 border-sky-300 rotate-45"></div>
-        <div className="absolute top-1/3 right-1/4 w-12 h-12 border-2 border-sky-300 rotate-45"></div>
-        <div className="absolute bottom-1/4 left-1/3 w-24 h-24 border-2 border-sky-300 rotate-45"></div>
-      </div>
+    <div className="min-h-screen bg-white dark:bg-[#080b11] relative overflow-hidden py-14">
+      {/* Background Graphic Grid */}
+      <div className="absolute inset-0 image-dot opacity-[0.15] -z-10"></div>
 
-        {/* DUMP ELEMENTS  */}
-      {/* <div className="absolute top-20 left-10 opacity-20">
-        <Cherry className="w-8 h-8 text-sky-400" />
-      </div>
-      <div className="absolute bottom-40 right-20 opacity-20">
-        <Cherry className="w-6 h-6 text-red-400" />
-      </div>
-      <div className="absolute top-1/2 left-20 opacity-20">
-        <Cherry className="w-10 h-10 text-red-400" />
-      </div> */}
-
-      <div className="w-full max-w-6xl mx-auto py-12 px-4 relative z-10">
-        <div className="text-center mb-16">
-          <div className="w-32 h-32 mx-auto mb-8 rounded-full bg-white shadow-lg p-3 border-4 border-sky-200 relative">
-            {/* <div className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 rounded-full animate-pulse"></div> */}
-            <Image
-              width={112}
-              height={112}
-              alt=""
-              src="https://raw.githubusercontent.com/untrustnova/.github/main/icon.webp"
-              className="rounded-full"
-            />
+      <div className="w-full max-w-6xl mx-auto px-6 relative z-10">
+        {/* Header */}
+        <div className="text-center mb-10 space-y-4">
+          <div className="inline-flex items-center px-3 py-1 rounded-full bg-primary-light dark:bg-primary/20 text-primary text-xs font-semibold uppercase tracking-wider">
+            Get In Touch
           </div>
-          <h1 className="text-5xl font-bold text-black mb-6 font-serif">
-            お問い合わせ
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-brand-black">
+            Contact <span className="text-primary">Us</span>
           </h1>
-          <p className="text-xl text-blackmax-w-2xl mx-auto leading-relaxed">
-            ご連絡をお待ちしております。メッセージをお送りいただければ、できるだけ早くご返信いたします。
+          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-2xl mx-auto font-sans leading-relaxed">
+            Let us know about your project details or inquiries. Our team will
+            review and respond as soon as possible.
           </p>
-          <div className="w-24 h-1 bg-sky-500 mx-auto mt-6 rounded-full"></div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
-          <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-2xl border-2 border-red-100 dark:border-sky-900 p-8 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-20 h-20 bg-sky-500 opacity-10 rounded-full -translate-y-10 translate-x-10"></div>
-            <div className="absolute bottom-0 left-0 w-16 h-16 bg-sky-400 opacity-10 rounded-full translate-y-8 -translate-x-8"></div>
-            
-            <div className="flex items-center gap-4 mb-8 relative">
-              <div className="p-3 bg-sky-300 0 rounded-full shadow-lg">
-                <IconMail className="w-7 h-7 text-white" />
+        <div className="grid lg:grid-cols-2 gap-10 items-start">
+          {/* Form Card */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.4 }}
+            className="bg-white dark:bg-brand-gray/40 rounded-xl border border-brand-border p-6 shadow-sm space-y-6"
+          >
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 bg-primary/5 rounded-lg text-primary">
+                <IconMail className="w-6 h-6" />
               </div>
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white font-serif">
-                ご用件をお聞かせください
+              <h2 className="text-lg font-bold text-brand-black font-heading">
+                Tell Us About Your Project
               </h2>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-8 relative">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="space-y-3">
-                  <label 
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid md:grid-cols-2 gap-5">
+                <div className="space-y-2">
+                  <label
                     htmlFor="name"
-                    className="block text-sm font-medium text-gray-700 dark:text-gray-300 font-serif"
+                    className="block text-[10px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 font-sans"
                   >
-                    お名前 *
+                    Your Name *
                   </label>
                   <input
                     id="name"
@@ -125,17 +122,17 @@ export default function ContactPage() {
                     required
                     value={formData.name}
                     onChange={handleChange}
-                    placeholder="山田 太郎"
-                    className="w-full px-4 py-4 rounded-xl border-2 border-gray-300 dark:border-gray-600 bg-white/50 dark:bg-gray-700/50 text-gray-900 dark:text-white placeholder-gray-500 focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all duration-300 shadow-inner"
+                    placeholder="Enter your name"
+                    className="w-full px-4 py-2.5 rounded-lg border border-brand-border bg-brand-gray/20 dark:bg-black/30 text-brand-black placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm font-sans transition-all"
                   />
                 </div>
 
-                <div className="space-y-3">
-                  <label 
+                <div className="space-y-2">
+                  <label
                     htmlFor="email"
-                    className="block text-sm font-medium text-gray-700 dark:text-gray-300 font-serif"
+                    className="block text-[10px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 font-sans"
                   >
-                    メールアドレス *
+                    Email Address *
                   </label>
                   <input
                     id="email"
@@ -143,123 +140,131 @@ export default function ContactPage() {
                     required
                     value={formData.email}
                     onChange={handleChange}
-                    placeholder="yamada@example.com"
-                    className="w-full px-4 py-4 rounded-xl border-2 border-gray-300 dark:border-gray-600 bg-white/50 dark:bg-gray-700/50 text-gray-900 dark:text-white placeholder-gray-500 focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all duration-300 shadow-inner"
+                    placeholder="name@example.com"
+                    className="w-full px-4 py-2.5 rounded-lg border border-brand-border bg-brand-gray/20 dark:bg-black/30 text-brand-black placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm font-sans transition-all"
                   />
                 </div>
               </div>
 
-              <div className="space-y-3">
-                <label 
+              <div className="space-y-2">
+                <label
                   htmlFor="phone"
-                  className="block text-sm font-medium text-gray-700 dark:text-gray-300 font-serif"
+                  className="block text-[10px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 font-sans"
                 >
-                  電話番号
+                  Phone Number (Optional)
                 </label>
-                <div className="relative">
-                  <IconPhone className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-500" />
-                  <input
-                    id="phone"
-                    type="tel"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    placeholder="090-1234-5678"
-                    className="w-full pl-12 pr-4 py-4 rounded-xl border-2 border-gray-300 dark:border-gray-600 bg-white/50 dark:bg-gray-700/50 text-gray-900 dark:text-white placeholder-gray-500 focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all duration-300 shadow-inner"
-                  />
-                </div>
+                <input
+                  id="phone"
+                  type="tel"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  placeholder="e.g. +62 812..."
+                  className="w-full px-4 py-2.5 rounded-lg border border-brand-border bg-brand-gray/20 dark:bg-black/30 text-brand-black placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm font-sans transition-all"
+                />
               </div>
 
-              <div className="space-y-3">
-                <label 
+              <div className="space-y-2">
+                <label
                   htmlFor="message"
-                  className="block text-sm font-medium text-gray-700 dark:text-gray-300 font-serif"
+                  className="block text-[10px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 font-sans"
                 >
-                  メッセージ *
+                  Your Message *
                 </label>
                 <textarea
                   id="message"
                   required
-                  rows={6}
+                  rows={4}
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="ご用件の詳細をご記入ください..."
-                  className="w-full px-4 py-4 rounded-xl border-2 border-gray-300 dark:border-gray-600 bg-white/50 dark:bg-gray-700/50 text-gray-900 dark:text-white placeholder-gray-500 focus:ring-2 focus:ring-red-500 focus:border-red-500 resize-none transition-all duration-300 shadow-inner"
+                  placeholder="Tell us details about your project scope, timeline, and requirements..."
+                  className="w-full px-4 py-2.5 rounded-lg border border-brand-border bg-brand-gray/20 dark:bg-black/30 text-brand-black placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm font-sans resize-none transition-all"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-gray-900 hover:bg-gray-800 text-white font-semibold py-5 px-6 rounded-xl transition-all duration-300 transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 shadow-2xl hover:shadow-3xl relative overflow-hidden group font-serif text-lg"
+                className="w-full bg-brand-black hover:bg-primary hover:text-white dark:bg-white dark:text-black dark:hover:bg-primary dark:hover:text-white text-white font-medium py-3 px-6 rounded-lg transition-colors flex items-center justify-center gap-2 shadow-lg shadow-brand-black/5 disabled:opacity-50 disabled:cursor-not-allowed font-heading text-sm"
               >
-                <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
                 {isSubmitting ? (
                   <>
-                    <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                    送信中...
+                    <div className="w-4 h-4 border-2 border-white border-t-transparent dark:border-[#0b0f19] dark:border-t-transparent rounded-full animate-spin" />
+                    <span>Sending...</span>
                   </>
                 ) : (
                   <>
-                    <Send className="w-6 h-6" />
-                    メッセージを送信
+                    <Send className="w-3.5 h-3.5" />
+                    <span>Send Message</span>
                   </>
                 )}
               </button>
             </form>
 
-            <div className="mt-10 pt-8 border-t-2 border-sky-400">
-              <p className="text-sm text-gray-600 dark:text-gray-400 mb-6 text-center font-serif">
-                またはソーシャルメディアでご連絡ください
+            <div className="pt-5 border-t border-brand-border/60 text-center space-y-3">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 font-sans">
+                Connect via Social Channels
               </p>
-              <div className="flex justify-center gap-6">
+              <div className="flex justify-center gap-3">
                 {socialLinks.map(({ icon: Icon, href, label }) => (
                   <a
                     key={label}
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-4 bg-white/50 dark:bg-gray-700/50 rounded-xl hover:bg-red-100 dark:hover:bg-red-900 transition-all duration-300 transform hover:scale-110 shadow-lg hover:shadow-xl group border-2 border-transparent hover:border-red-200 dark:hover:border-red-800"
+                    className="w-8 h-8 bg-brand-gray dark:bg-brand-gray/60 border border-brand-border/60 rounded-full flex items-center justify-center text-gray-500 hover:text-white hover:bg-brand-black dark:hover:bg-white dark:hover:text-black transition-colors duration-150"
                     aria-label={label}
                   >
-                    <Icon className="w-7 h-7 text-gray-600 dark:text-gray-400 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors" />
+                    <Icon className="w-4.5 h-4.5" />
                   </a>
                 ))}
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="space-y-6">
-            <div className="flex items-center gap-4 mb-8">
-              <div className="p-3 bg-sky-100 dark:bg-black rounded-full shadow-lg">
-                <FileQuestionMark className="w-7 h-7 text-white dark:text-shadow-white" />
+          {/* FAQ & Contact Details */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.4 }}
+            className="space-y-5"
+          >
+            <div className="flex items-center gap-3 mb-2">
+              <div className="p-2.5 bg-primary/5 rounded-lg text-primary">
+                <FileQuestion className="w-6 h-6" />
               </div>
-              <h2 className="text-3xl font-bold text-gray-900 font-serif">
-                よくある質問
+              <h2 className="text-lg font-bold text-brand-black font-heading">
+                Frequently Asked Questions
               </h2>
             </div>
 
-            {faqItems.map((item, index) => (
+            {faqItems.map((item) => (
               <div
-                key={index}
-                className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl border-2 border-sky-400 dark:border-sky-900 overflow-hidden transition-all duration-300 hover:shadow-2xl hover:border-sky-500 dark:hover:border-sky-800"
+                key={item.question}
+                className="bg-white dark:bg-brand-gray/40 rounded-xl border border-brand-border overflow-hidden transition-all duration-300"
               >
                 <details className="group">
-                  <summary className="flex cursor-pointer items-center justify-between p-6 bg-white/50 dark:bg-gray-800/50 hover:bg-sky-50 dark:hover:bg-sky-900/30 transition-colors duration-300 list-none group">
-                    <span className="font-semibold text-gray-900 dark:text-white pr-6 text-lg font-serif">
+                  <summary className="flex cursor-pointer items-center justify-between p-4.5 bg-white dark:bg-brand-gray/20 hover:bg-brand-gray/40 dark:hover:bg-brand-gray/30 transition-colors list-none">
+                    <span className="font-semibold text-brand-black dark:text-white pr-6 text-sm font-sans text-left">
                       {item.question}
                     </span>
                     <svg
-                      className="size-6 shrink-0 text-white group-open:rotate-180 transition-transform duration-300"
+                      aria-hidden="true"
+                      className="w-3.5 h-3.5 text-gray-400 group-open:rotate-180 transition-transform duration-250 shrink-0"
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
                     >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M19 9l-7 7-7-7" />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2.5}
+                        d="M19 9l-7 7-7-7"
+                      />
                     </svg>
                   </summary>
-                  <div className="px-6 pb-6 pt-4 border-t-2 border-sky-400 bg-sky-300/30 dark:bg-sky-900/20">
-                    <p className="text-gray-700 dark:text-gray-300 leading-relaxed font-serif">
+                  <div className="px-4.5 pb-4.5 pt-2 border-t border-brand-border/60 bg-brand-gray/10">
+                    <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed font-sans text-left">
                       {item.answer}
                     </p>
                   </div>
@@ -267,29 +272,35 @@ export default function ContactPage() {
               </div>
             ))}
 
-            {/* Contact Info - Japanese Style */}
-            <div className="bg-sky-700 rounded-2xl p-8 text-white shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-16 translate-x-16"></div>
-              <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/10 rounded-full translate-y-12 -translate-x-12"></div>
-              
-              <div className="relative z-10">
-                <h3 className="text-2xl font-bold mb-6 font-serif">緊急のご用件ですか？</h3>
-                <div className="space-y-4">
-                  <p className="flex items-center gap-4 text-lg">
-                    <IconMail className="w-6 h-6 text-gray-200" />
-                    <span>hello@untrustnova.com</span>
-                  </p>
-                  <p className="flex items-center gap-4 text-lg">
-                    <IconPhone className="w-6 h-6 text-gray-200" />
+            {/* Direct Contact Details */}
+            <div className="bg-[#0b0f19] dark:bg-[#111622] border border-gray-800/40 dark:border-brand-border/40 rounded-xl p-6 text-white relative overflow-hidden text-left">
+              <div className="absolute top-0 right-0 w-48 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+
+              <div className="relative z-10 space-y-4">
+                <h3 className="text-base font-bold font-heading">
+                  Urgent inquiry?
+                </h3>
+                <div className="space-y-3.5">
+                  <a
+                    href={`mailto:${emailTarget}`}
+                    className="flex items-center gap-3 text-sm cursor-pointer hover:text-primary transition-colors font-sans"
+                  >
+                    <IconMail className="w-4.5 h-4.5 text-gray-400 shrink-0" />
+                    <span>{emailTarget}</span>
+                  </a>
+                  <div className="flex items-center gap-3 text-sm text-gray-300 font-sans">
+                    <IconPhone className="w-4.5 h-4.5 text-gray-400 shrink-0" />
                     <span>+62 8124 5678 910</span>
-                  </p>
-                  <p className="text-sky-100 text-sm mt-6 font-serif">
-                    サポートチームは月曜日から金曜日、9:00〜18:00（日本時間）で対応しております
+                  </div>
+                  <p className="text-[11px] text-gray-400 font-sans pt-2 border-t border-gray-800 leading-relaxed">
+                    Our support team generally reviews incoming requests Monday
+                    to Friday, 9:00 - 18:00 (GMT+7) and responds within 24
+                    hours.
                   </p>
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </div>

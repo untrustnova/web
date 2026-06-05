@@ -5,12 +5,12 @@ const nextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: 'https',
+        protocol: "https",
         hostname: "**",
-        pathname: '**',
+        pathname: "**",
       },
     ],
-  }
+  },
 };
 
 export default nextConfig;

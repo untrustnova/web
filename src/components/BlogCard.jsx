@@ -1,4 +1,4 @@
-import { CalendarIcon, UserIcon, ClockIcon } from "lucide-react";
+import { CalendarIcon, ClockIcon, UserIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -49,7 +49,9 @@ export default function BlogCard({ post, variant = "default" }) {
           <h3 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors line-clamp-2">
             {post.title}
           </h3>
-          <p className="text-gray-600 text-sm mb-4 line-clamp-2">{post.excerpt}</p>
+          <p className="text-gray-600 text-sm mb-4 line-clamp-2">
+            {post.excerpt}
+          </p>
           <div className="flex items-center justify-between text-sm text-gray-500">
             <div className="flex items-center">
               <UserIcon className="w-3 h-3 mr-1" />

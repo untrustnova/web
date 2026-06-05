@@ -1,525 +1,1293 @@
 "use client";
 
-import { IconBrandGithub, IconBrandInstagram, IconBrandLinkedin, IconBrandDiscord, IconSparkles } from "@tabler/icons-react";
-import { ArrowRightIcon, CameraIcon, CloudyIcon, DatabaseIcon, Globe2Icon, UsersIcon, RocketIcon, ZapIcon, MailIcon, ChevronRightIcon, StarIcon, HeartIcon } from "lucide-react"
-import Image from "next/image"
-import { useEffect, useState } from "react";
+import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react";
+import { motion } from "framer-motion";
+import {
+  ArrowRightIcon,
+  BoxIcon,
+  CalendarIcon,
+  Check,
+  ChevronRightIcon,
+  ClockIcon,
+  CpuIcon,
+  Globe2Icon,
+  MailIcon,
+  PaletteIcon,
+  SmartphoneIcon,
+  StarIcon,
+  UsersIcon,
+  VideoIcon,
+} from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
+
+const IconKemendikbud = ({ size = 18 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <title>Kemendikbudristek Logo</title>
+    <path
+      d="M12 2L3 7v6c0 5.5 4.5 10 9 11 4.5-1 9-5.5 9-11V7l-9-5z"
+      fill="#0052FF"
+    />
+    <path
+      d="M12 6l1.5 3h3.5l-2.5 2 1 3.5-3.5-2-3.5 2 1-3.5-2.5-2h3.5L12 6z"
+      fill="#FFD700"
+    />
+  </svg>
+);
+
+const IconSMK = ({ size = 18 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <title>SMK Negeri Logo</title>
+    <rect width="24" height="24" rx="6" fill="#10B981" fillOpacity="0.1" />
+    <circle cx="12" cy="12" r="7" stroke="#10B981" strokeWidth="2" />
+    <path
+      d="M12 8v8M8 12h8m-3-3l-6 6m0-6l6 6"
+      stroke="#10B981"
+      strokeWidth="1.5"
+    />
+    <circle cx="12" cy="12" r="3" fill="#10B981" />
+  </svg>
+);
+
+const IconKampusMerdeka = ({ size = 18 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <title>Kampus Merdeka Logo</title>
+    <rect width="24" height="24" rx="6" fill="#FFF" />
+    <path
+      d="M4 18l5-8 5 6 6-10"
+      stroke="#0052FF"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <circle cx="20" cy="6" r="2.5" fill="#FF2D20" />
+    <path
+      d="M9 10l5-5 3 2.5"
+      stroke="#EA7600"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+const IconSaweria = ({ size = 18 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <title>Saweria Logo</title>
+    <path
+      d="M4 5h16v7c0 4.4-3.6 8-8 8s-8-3.6-8-8V5z"
+      fill="#FF7B00"
+      fillOpacity="0.15"
+      stroke="#FF7B00"
+      strokeWidth="2"
+    />
+    <circle
+      cx="12"
+      cy="11"
+      r="3"
+      fill="#FFD700"
+      stroke="#FF7B00"
+      strokeWidth="1.5"
+    />
+    <path d="M9 7h6" stroke="#FF7B00" strokeWidth="2" strokeLinecap="round" />
+  </svg>
+);
+
+const IconDicoding = ({ size = 18 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <title>Dicoding Logo</title>
+    <rect width="24" height="24" rx="6" fill="#2E7D32" />
+    <path
+      d="M9 8l-4 4 4 4m6-8l4 4-4 4"
+      stroke="#FFF"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M13 7l-2 10"
+      stroke="#FFF"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+const IconMikroTik = ({ size = 18 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <title>MikroTik Academy Logo</title>
+    <path d="M12 2L3 6.5v11L12 22l9-4.5v-11L12 2z" fill="#2B2D42" />
+    <path d="M7 10h10v2H7z" fill="#E57000" />
+    <path d="M7 7h10v1.5H7z" fill="#FFF" />
+    <path d="M7 14h10v1.5H7z" fill="#FFF" />
+  </svg>
+);
+
+const IconGitHubEducation = ({ size = 18 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <title>GitHub Education Logo</title>
+    <rect width="24" height="24" rx="6" fill="#24292E" />
+    <path d="M12 6l7 3.5-7 3.5-7-3.5 7-3.5z" fill="#10B981" />
+    <path
+      d="M8 11.5V15c0 1.1.9 2 2 2h4c1.1 0 2-.9 2-2v-3.5"
+      stroke="#10B981"
+      strokeWidth="1.5"
+    />
+    <circle cx="12" cy="13" r="1.5" fill="#FFF" />
+  </svg>
+);
+
+const IconKominfo = ({ size = 18 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <title>Dinas Kominfo Logo</title>
+    <circle
+      cx="12"
+      cy="12"
+      r="9"
+      fill="#0052FF"
+      fillOpacity="0.1"
+      stroke="#0052FF"
+      strokeWidth="2"
+    />
+    <path
+      d="M12 3a13 13 0 013 9 13 13 0 01-3 9m0-18a13 13 0 00-3 9 13 13 0 003 9M3 12h18"
+      stroke="#0052FF"
+      strokeWidth="1.5"
+    />
+    <path d="M12 6c2 0 4 2 4 6s-2 6-4 6" stroke="#FFD700" strokeWidth="1.5" />
+  </svg>
+);
+
+const partners = [
+  { name: "Kemendikbudristek", logo: <IconKemendikbud size={18} /> },
+  { name: "SMK Negeri", logo: <IconSMK size={18} /> },
+  { name: "Kampus Merdeka", logo: <IconKampusMerdeka size={18} /> },
+  { name: "Saweria", logo: <IconSaweria size={18} /> },
+  { name: "Dicoding", logo: <IconDicoding size={18} /> },
+  { name: "MikroTik Academy", logo: <IconMikroTik size={18} /> },
+  { name: "GitHub Education", logo: <IconGitHubEducation size={18} /> },
+  { name: "Dinas Kominfo", logo: <IconKominfo size={18} /> },
+];
+
+const services = [
+  {
+    icon: <Globe2Icon className="w-6 h-6" />,
+    title: "Website Development",
+    desc: "Custom Next.js & React architectures optimized for ultimate speed, visual sleekness, and search visibility.",
+    active: true,
+  },
+  {
+    icon: <SmartphoneIcon className="w-6 h-6" />,
+    title: "App Development",
+    desc: "Cross-platform mobile applications delivering native performance, responsive layouts, and user-centric flows.",
+    active: false,
+  },
+  {
+    icon: <CpuIcon className="w-6 h-6" />,
+    title: "Networking & IT",
+    desc: "Secure network infrastructure design, system administration, server maintenance, and robust cloud configurations.",
+    active: false,
+  },
+  {
+    icon: <PaletteIcon className="w-6 h-6" />,
+    title: "Graphic Design",
+    desc: "Visual branding, UI/UX wireframes, digital assets, and high-fidelity mockups that tell your brand's unique story.",
+    active: false,
+  },
+  {
+    icon: <VideoIcon className="w-6 h-6" />,
+    title: "Content Creation",
+    desc: "Creative video productions, technical writings, copywriting, and social media assets to engage your audience.",
+    active: false,
+  },
+  {
+    icon: <BoxIcon className="w-6 h-6" />,
+    title: "3D Animation",
+    desc: "Creative 3D assets, product models, and visual animations to bring complex objects and ideas to life.",
+    active: false,
+  },
+];
+
+const homepageSamplePlans = [
+  {
+    serviceName: "Website Development",
+    name: "Biasa",
+    usdPrice: 49,
+    period: "per landing page",
+    desc: "Perfect for single-page portfolios, simple event landing pages, or Wordpress sites.",
+    features: [
+      "Next.js or Wordpress Setup",
+      "Responsive Mobile/Desktop Layout",
+      "Tailwind CSS v4 / Custom Styling",
+      "Basic SEO Meta Optimization",
+      "1 Week Deployment Support",
+    ],
+    cta: "Order Landing Page",
+    popular: false,
+  },
+  {
+    serviceName: "Website Development",
+    name: "Best Seller",
+    usdPrice: 149,
+    period: "per website",
+    desc: "Ideal for growing businesses, custom CMS, or robust multi-page Laravel/Next.js portals.",
+    features: [
+      "Multi-page Next.js or Laravel App",
+      "Wordpress Custom Theme/Backend Integration",
+      "Custom Design System Integration",
+      "Advanced SEO & Performance Audit",
+      "1 Month Continuous Support",
+    ],
+    cta: "Build My Business Site",
+    popular: true,
+  },
+  {
+    serviceName: "Website Development",
+    name: "Enterprise",
+    usdPrice: null,
+    isCustom: true,
+    period: "per application",
+    desc: "For complex full-stack systems requiring custom dashboards, Golang/Laravel APIs, and databases.",
+    features: [
+      "Golang / Next.js / Laravel Full-stack App",
+      "Secure Database & Admin Dashboard",
+      "Custom REST/GraphQL API Integration",
+      "Payment Gateway & Auth Configuration",
+      "3 Months Maintenance Warranty",
+    ],
+    cta: "Request Enterprise Quote",
+    popular: false,
+  },
+];
+
+const team = [
+  {
+    name: "Aris Noer Cahya",
+    role: "Head of Project Management & PM",
+    bio: "Coordinates project timelines, designs clean frontend architectures, and coordinates workflows to deliver on time.",
+    github: "https://github.com/Witthayanuraks",
+    image: "https://github.com/witthayanuraks.png",
+  },
+  {
+    name: "Diandra Anursa",
+    role: "Backend & Systems Developer",
+    bio: "Architects high-performance microservices, designs optimized database schemas, and orchestrates DevOps pipelines.",
+    github: "https://github.com/AndraZero121",
+    image: "https://github.com/andrazero121.png",
+  },
+  {
+    name: "Ernesto Yoofi",
+    role: "Fullstack Developer & Network Architect",
+    bio: "Integrates frontend and backend systems, handles networking solutions, and configures secure system operations.",
+    github: "https://github.com/ernestoyoofi",
+    image: "https://github.com/ernestoyoofi.png",
+  },
+];
+
+const latestProjects = [
+  {
+    id: 1,
+    title: "Novarsity Web Framework",
+    desc: "A high-performance boilerplate and component setup optimized for React 19, Next.js 16, and Tailwind CSS v4.",
+    category: "Web Apps",
+    tags: ["Next.js", "React 19", "Tailwind CSS v4"],
+    stars: 148,
+    contributors: 3,
+    image:
+      "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=400&fit=crop",
+    github: "https://github.com/untrustnova",
+  },
+  {
+    id: 2,
+    title: "Enterprise Core Network Architectures",
+    desc: "Automated network setups using Terraform and Cloud Core networks designed for high availability and failover.",
+    category: "Networking",
+    tags: ["Terraform", "AWS", "IT Security"],
+    stars: 34,
+    contributors: 2,
+    image:
+      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=400&fit=crop",
+    github: "https://github.com/untrustnova",
+  },
+  {
+    id: 3,
+    title: "Sleek UI Design Token System",
+    desc: "A design system built to bridge the gap between Figma design tokens and Next.js tailwind configurations.",
+    category: "UI/UX Design",
+    tags: ["Figma", "UI/UX", "Design Tokens"],
+    stars: 87,
+    contributors: 2,
+    image:
+      "https://images.unsplash.com/photo-1561070791-26c113006238?w=800&h=400&fit=crop",
+    github: "https://github.com/untrustnova",
+  },
+];
+
+const latestBlogs = [
+  {
+    slug: "getting-started-with-nextjs-14",
+    title: "Getting Started with Next.js: Core Optimization Patterns",
+    excerpt:
+      "Learn how to structure codebases and manage server-side components using modern web framework parameters.",
+    author: "Aris Noer Cahya",
+    date: "2026-05-15",
+    readTime: "8 min",
+    category: "Web Development",
+    image:
+      "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=500&fit=crop",
+  },
+  {
+    slug: "golang-microservices-architecture",
+    title: "Building Reliable Microservices and Server Routing",
+    excerpt:
+      "A technical walkthrough on designing backend architectures with Go and secure server configurations.",
+    author: "Diandra Anursa",
+    date: "2026-05-10",
+    readTime: "10 min",
+    category: "Backend",
+    image:
+      "https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=800&h=500&fit=crop",
+  },
+  {
+    slug: "modern-web-security-practices",
+    title: "Essential Security Protocols for Client-Server Integrity",
+    excerpt:
+      "Critical security layers and encryption audits to safeguard user data and database transactions.",
+    author: "Ernesto Yoofi",
+    date: "2026-04-20",
+    readTime: "7 min",
+    category: "Security",
+    image:
+      "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&h=500&fit=crop",
+  },
+];
+
+const TechVisual = () => {
+  return (
+    <div className="relative w-full aspect-square max-w-[340px] lg:max-w-[380px] mx-auto flex items-center justify-center">
+      {/* Decorative Blur Backgrounds */}
+      <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-purple-500/10 rounded-full blur-3xl animate-pulse"></div>
+
+      {/* Rotating Ring 1 */}
+      <motion.div
+        animate={{ rotate: 360 }}
+        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+        className="absolute w-4/5 h-4/5 border-2 border-dashed border-primary/20 rounded-full"
+      />
+
+      {/* Rotating Ring 2 */}
+      <motion.div
+        animate={{ rotate: -360 }}
+        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+        className="absolute w-3/5 h-3/5 border border-dashed border-brand-border/30 rounded-full"
+      />
+
+      {/* Main Glass Dashboard Card */}
+      <motion.div
+        initial={{ y: 6 }}
+        animate={{ y: -6 }}
+        transition={{
+          duration: 4,
+          repeat: Infinity,
+          repeatType: "reverse",
+          ease: "easeInOut",
+        }}
+        className="relative z-10 w-[260px] h-[310px] bg-white/70 dark:bg-brand-gray/80 backdrop-blur-md rounded-2xl border border-brand-border/60 shadow-2xl p-5 flex flex-col justify-between"
+      >
+        <div className="space-y-3">
+          <div className="flex items-center justify-between pb-2 border-b border-brand-border/50">
+            <div className="flex items-center space-x-1.5">
+              <span className="w-2 h-2 rounded-full bg-red-400"></span>
+              <span className="w-2 h-2 rounded-full bg-yellow-400"></span>
+              <span className="w-2 h-2 rounded-full bg-green-400"></span>
+            </div>
+            <span className="text-[8px] uppercase tracking-wider font-bold text-primary bg-primary-light dark:bg-primary/20 px-2 py-0.5 rounded">
+              System Active
+            </span>
+          </div>
+
+          <div className="space-y-2 font-mono text-[10px] text-gray-600 dark:text-gray-300">
+            <div className="text-primary font-semibold">
+              const novarsity = {"{"}
+            </div>
+            <div className="pl-4">role: &quot;Digital Studio&quot;,</div>
+            <div className="pl-4">engine: &quot;Next.js &amp; Go&quot;,</div>
+            <div className="pl-4">design: &quot;Sleek &amp; Clean&quot;,</div>
+            <div className="text-primary font-semibold">{"}"};</div>
+          </div>
+        </div>
+
+        {/* System Nodes Visual representation */}
+        <div className="relative h-20 bg-brand-gray/60 dark:bg-black/30 rounded-xl border border-brand-border/40 overflow-hidden p-2 flex items-center justify-around">
+          <div className="absolute inset-0 image-dot opacity-[0.2]"></div>
+
+          <div className="relative flex flex-col items-center">
+            <div className="w-6.5 h-6.5 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold text-[9px]">
+              API
+            </div>
+            <span className="text-[7.5px] text-gray-400 mt-1 font-sans">
+              Active
+            </span>
+          </div>
+
+          <div className="w-5 border-t border-dashed border-primary/40 animate-pulse"></div>
+
+          <div className="relative flex flex-col items-center">
+            <motion.div
+              animate={{ scale: [1, 1.1, 1] }}
+              transition={{ duration: 2, repeat: Infinity }}
+              className="w-7 h-7 rounded-full bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/20"
+            >
+              <CpuIcon className="w-3.5 h-3.5" />
+            </motion.div>
+            <span className="text-[7.5px] font-bold text-brand-black mt-1 font-sans">
+              Core
+            </span>
+          </div>
+
+          <div className="w-5 border-t border-dashed border-primary/40 animate-pulse"></div>
+
+          <div className="relative flex flex-col items-center">
+            <div className="w-6.5 h-6.5 rounded-lg bg-brand-black/5 dark:bg-white/5 text-brand-black flex items-center justify-center font-bold text-[9px]">
+              DB
+            </div>
+            <span className="text-[7.5px] text-gray-400 mt-1 font-sans">
+              Sync
+            </span>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between text-[8px] text-gray-400 pt-2 border-t border-brand-border/50">
+          <span>Packets: 4.1K/s</span>
+          <span className="text-emerald-500 font-semibold">Latency: 12ms</span>
+        </div>
+      </motion.div>
+
+      {/* Floating Decorative Elements */}
+      <motion.div
+        animate={{ y: [0, -8, 0] }}
+        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute top-16 -left-2 z-20 bg-white dark:bg-brand-gray border border-brand-border/60 shadow-lg rounded-lg px-2.5 py-1.5 flex items-center space-x-1.5 text-[9px] font-medium text-brand-black"
+      >
+        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+        <span>80+ Delivered</span>
+      </motion.div>
+
+      <motion.div
+        animate={{ y: [0, 8, 0] }}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute bottom-16 -right-2 z-20 bg-white dark:bg-brand-gray border border-brand-border/60 shadow-lg rounded-lg px-2.5 py-1.5 flex items-center space-x-1.5 text-[9px] font-medium text-brand-black"
+      >
+        <StarIcon size={10} className="text-amber-500 fill-amber-500" />
+        <span>98% Client Rate</span>
+      </motion.div>
+    </div>
+  );
+};
 
 export default function Homepage() {
-  const [scrollY, setScrollY] = useState(0);
+  const [currency, setCurrency] = useState("USD"); // "USD" or "IDR"
 
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const formatPrice = (usdPrice) => {
+    if (currency === "USD") {
+      return `$${usdPrice}`;
+    }
+    return `Rp. ${(usdPrice * 18000).toLocaleString("id-ID")}`;
+  };
 
-  return <>
-    {/* Animated Background */}
-    <div className="fixed inset-0 -z-10 overflow-hidden">
-      <div className="absolute inset-0 bg-linear-to-br from-blue-50 via-white to-purple-50"></div>
-      <div className="absolute top-0 left-0 right-0 h-96 bg-linear-to-b from-blue-100/20 to-transparent"></div>
-      <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-200/10 rounded-full blur-3xl"></div>
-      <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-purple-200/10 rounded-full blur-3xl"></div>
-    </div>
-    {/* Hero Section */}
-    <div className="w-full max-w-6xl mx-auto min-h-screen flex flex-col items-center justify-center px-6 pt-20">
-      <div className="relative mb-8">
-        <div className="absolute -inset-4 bg-linear-to-r from-blue-500 to-purple-500 rounded-full blur-xl opacity-20"></div>
-        <div className="relative w-48 h-48">
-          <Image
-            width={192}
-            height={192}
-            alt="Untrustnova Icon"
-            src="https://raw.githubusercontent.com/untrustnova/.github/main/icon.webp"
-            className="rounded-2xl shadow-2xl"
-          />
-        </div>
+  return (
+    <div className="w-full relative">
+      {/* Background Graphic Grid */}
+      <div className="absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute inset-0 bg-white dark:bg-[#080b11]"></div>
+        <div className="absolute inset-0 image-dot opacity-[0.25]"></div>
+        <div className="absolute -top-40 right-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+        <div className="absolute top-1/2 -left-40 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
       </div>
-      <h1 className="text-5xl md:text-6xl font-bold text-center mb-6 bg-linear-to-r from-gray-900 via-blue-900 to-purple-900 bg-clip-text text-transparent">
-        Untrustnova
-      </h1>
-      <div className="flex items-center space-x-2 mb-6">
-        <span className="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-medium">Design</span>
-        <span className="text-gray-400">×</span>
-        <span className="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-sm font-medium">Engineering</span>
-        <span className="text-gray-400">×</span>
-        <span className="px-3 py-1 bg-emerald-100 text-emerald-600 rounded-full text-sm font-medium">Curiosity</span>
-      </div>
-      <p className="text-xl text-center text-gray-600 max-w-3xl mb-10 leading-relaxed">
-        We work where design, engineering, and curiosity meet—turning small ideas into tools that empower people and communities. We don't chase trends, we chase <span className="font-semibold text-blue-600">learning</span>.
-      </p>
-      <div className="flex flex-col sm:flex-row gap-4">
-        <button className="group px-8 py-3.5 bg-linear-to-r from-gray-900 to-black text-white rounded-full font-semibold hover:shadow-2xl hover:scale-105 transition-all duration-300 flex items-center justify-center space-x-2">
-          <span>Join Our Community</span>
-          <ArrowRightIcon size={18} className="group-hover:translate-x-1 transition-transform" />
-        </button>
-        <button className="px-8 py-3.5 border-2 border-gray-200 text-gray-700 rounded-full font-semibold hover:border-blue-300 hover:bg-blue-50 transition-all duration-300 flex items-center justify-center space-x-2">
-          <span>View Projects</span>
-          <RocketIcon size={18} />
-        </button>
-      </div>
-      <div className="mt-20 flex items-center space-x-4 text-gray-500">
-        <div className="flex items-center">
-          <StarIcon className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-          <StarIcon className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-          <StarIcon className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-          <StarIcon className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-          <StarIcon className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-        </div>
-        <span className="text-sm">Trusted by innovators worldwide</span>
-      </div>
-    </div>
-    <div id="services" className="w-full max-w-7xl mx-auto px-6 py-32 scroll-mt-20">
-      <div className="text-center max-w-3xl mx-auto mb-16">
-        <div className="inline-flex items-center px-3 py-1 rounded-full bg-blue-100 text-blue-600 text-sm font-medium mb-4">
-          <IconSparkles className="w-4 h-4 mr-1" />
-          What We Offer
-        </div>
-        <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-          What's in Our <span className="bg-linear-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Community?</span>
-        </h2>
-        <p className="text-xl text-gray-600">
-          We create fun and useful projects that make a difference.
-        </p>
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-        {[
-          { icon: <CloudyIcon />, title: "Digital Service", desc: "Digital-based services that simplify your daily activities or support creative projects.", color: "from-blue-500 to-cyan-500" },
-          { icon: <DatabaseIcon />, title: "API Service", desc: "Providing an application programming interface for seamless data integration.", color: "from-purple-500 to-pink-500" },
-          { icon: <CameraIcon />, title: "Content Creator", desc: "A platform for creators to produce engaging, educational, and entertaining content.", color: "from-orange-500 to-red-500" },
-          { icon: <Globe2Icon />, title: "Website", desc: "Comprehensive solutions for designing and building functional websites.", color: "from-green-500 to-emerald-500" }
-        ].map((service, index) => (
-          <div key={index} className="group relative p-8 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
-            <div className={`absolute inset-0 bg-linear-to-br ${service.color} opacity-0 group-hover:opacity-5 rounded-2xl transition-opacity duration-300`}></div>
-            <div className={`w-14 h-14 rounded-xl bg-linear-to-br ${service.color} p-3 text-white mb-6 group-hover:scale-110 transition-transform duration-300`}>
-              {service.icon}
+
+      {/* Hero Section (Golden Ratio: ~62% Left, ~38% Right) */}
+      <section className="relative w-full max-w-7xl mx-auto min-h-[65vh] lg:min-h-[70vh] flex items-center px-6 py-10 sm:py-14">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-10 w-full">
+          {/* Left Column (Golden Ratio: 61.8% width) */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="lg:w-[61.8%] space-y-5 text-left"
+          >
+            <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-light dark:bg-primary/20 text-primary text-[10px] sm:text-[11px] font-semibold tracking-wide font-sans">
+              <span className="uppercase tracking-wider font-bold">
+                The Vibe:
+              </span>
+              <span className="text-gray-600 dark:text-gray-300 normal-case italic font-normal">
+                &quot;Where unlikely ideas earn trust—then sometimes explode
+                into masterpieces.&quot;
+              </span>
             </div>
-            <h3 className="text-2xl font-bold text-gray-900 mb-3">{service.title}</h3>
-            <p className="text-gray-600 leading-relaxed">{service.desc}</p>
-            <div className="mt-6 flex items-center text-blue-600 font-medium group-hover:translate-x-2 transition-transform duration-300">
-              <span>Learn more</span>
-              <ChevronRightIcon className="w-4 h-4 ml-1" />
+
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-brand-black leading-[1.12]">
+              Where Design × <br />
+              Engineering × <br />
+              <span className="text-primary">Curiosity Meet</span>
+            </h1>
+
+            <div className="space-y-4 max-w-xl">
+              <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed font-sans">
+                <span className="font-semibold text-brand-black">
+                  Novarsity
+                </span>{" "}
+                is an independent collective turning &quot;what ifs&quot; into
+                reliable, human-centered digital products. We don&apos;t chase
+                trends; we chase learning.
+              </p>
+
+              <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 font-sans border-l-2 border-primary/40 pl-3 italic">
+                Our philosophy is simple: Ship small, break things, fix them,
+                and learn.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <Link
+                href="/contact"
+                className="group px-7 py-3 bg-brand-black text-white dark:bg-white dark:text-black rounded-full font-medium hover:bg-primary hover:text-white dark:hover:bg-primary dark:hover:text-white transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg hover:shadow-primary/10 text-sm"
+              >
+                <span>Discuss Your Project</span>
+                <ArrowRightIcon
+                  size={14}
+                  className="group-hover:translate-x-1 transition-transform"
+                />
+              </Link>
+              <Link
+                href="/projects"
+                className="px-7 py-3 border border-brand-border bg-white dark:bg-brand-gray text-gray-700 dark:text-gray-300 rounded-full font-medium hover:border-primary hover:text-primary transition-all duration-300 flex items-center justify-center text-sm"
+              >
+                <span>View Portfolio</span>
+              </Link>
+            </div>
+          </motion.div>
+
+          {/* Right Column (Golden Ratio: 38.2% width) */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.2, duration: 0.6 }}
+            className="lg:w-[38.2%] w-full"
+          >
+            <TechVisual />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Infinite Partner Marquee */}
+      <section className="w-full bg-brand-gray/40 border-y border-brand-border/40 py-8 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8 w-full">
+          {/* Left Column (Text) */}
+          <div className="w-full md:w-[35%] shrink-0 text-center md:text-left space-y-1.5">
+            <span className="text-primary text-[10px] font-bold uppercase tracking-wider font-sans">
+              Collaborations
+            </span>
+            <h3 className="text-xl sm:text-2xl font-bold text-brand-black tracking-tight">
+              Our Partners &amp; Sponsored
+            </h3>
+            <p className="text-xs text-gray-500 dark:text-gray-400 font-sans max-w-sm leading-relaxed">
+              We work alongside modern tech platforms, design systems, and
+              academic sponsors to deliver quality assets.
+            </p>
+          </div>
+
+          {/* Right Column (Marquee Container) */}
+          <div className="w-full md:w-[65%] overflow-hidden relative py-2">
+            {/* Fade overlays on edges */}
+            <div className="absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-white dark:from-[#080b11] to-transparent z-10 pointer-events-none" />
+            <div className="absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-white dark:from-[#080b11] to-transparent z-10 pointer-events-none" />
+
+            <div className="animate-marquee flex gap-10 whitespace-nowrap items-center">
+              {Array(3)
+                .fill(partners)
+                .flat()
+                .map((partner, idx) => (
+                  <div
+                    key={`partner-${partner.name}-${idx}`}
+                    className="inline-flex items-center space-x-2.5 px-4.5 py-2.5 rounded-xl bg-white dark:bg-[#111622] border border-brand-border dark:border-brand-border/40 shadow-sm text-gray-600 dark:text-gray-300 transition-colors duration-200"
+                  >
+                    {partner.logo}
+                    <span className="text-xs font-semibold font-sans">
+                      {partner.name}
+                    </span>
+                  </div>
+                ))}
             </div>
           </div>
-        ))}
-      </div>
-    </div>
-    <div className="w-full bg-linear-to-r from-blue-50 to-purple-50 py-20">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-          {[
-            { value: "50+", label: "Projects Completed", icon: <RocketIcon className="w-6 h-6" /> },
-            { value: "5K+", label: "Community Members", icon: <UsersIcon className="w-6 h-6" /> },
-            { value: "99%", label: "Satisfaction Rate", icon: <HeartIcon className="w-6 h-6" /> },
-            { value: "24/7", label: "Active Support", icon: <ZapIcon className="w-6 h-6" /> }
-          ].map((stat, index) => (
-            <div key={index} className="text-center p-6 bg-white/80 rounded-2xl backdrop-blur-sm">
-              <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-linear-to-r from-blue-100 to-purple-100 text-blue-600 mb-4">
-                {stat.icon}
-              </div>
-              <div className="text-4xl font-bold bg-linear-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                {stat.value}
-              </div>
-              <div className="text-gray-600 mt-2">{stat.label}</div>
+        </div>
+      </section>
+
+      {/* About Us Section with Path Tree Timeline */}
+      <section className="w-full max-w-7xl mx-auto px-6 py-16 sm:py-20 border-b border-brand-border/40">
+        <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-start w-full">
+          {/* Left Column (Introduce the team) */}
+          <div className="lg:w-[38.2%] space-y-4">
+            <div className="text-primary text-xs font-semibold tracking-wider uppercase font-sans">
+              About Us
             </div>
+            <h2 className="text-3xl sm:text-4xl font-bold text-brand-black tracking-tight leading-[1.2]">
+              A Small Team with <br />
+              <span className="text-primary">Diverse Digital Talents</span>
+            </h2>
+            <p className="text-sm text-gray-600 dark:text-gray-300 font-sans leading-relaxed">
+              We are a tight-knit collective of developers, designers, and
+              systems engineers. Working from a foundation of intense curiosity
+              and precise engineering, we build products that solve real-world
+              problems.
+            </p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 font-sans leading-relaxed">
+              Our journey is defined by constant learning, technical
+              experimentation, and shifting unlikely ideas into highly trusted
+              digital solutions.
+            </p>
+          </div>
+
+          {/* Right Column (Path Tree Timeline) */}
+          <div className="lg:w-[61.8%] w-full relative pl-6 sm:pl-8 border-l border-brand-border dark:border-brand-border/40 ml-2 sm:ml-4 py-2 space-y-10">
+            {/* Timeline Item 1 */}
+            <div className="relative group">
+              {/* Timeline Connector Dot */}
+              <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4.5 h-4.5 rounded-full border-4 border-white dark:border-[#080b11] bg-primary group-hover:scale-110 transition-transform duration-200 shadow-sm" />
+
+              <div className="space-y-1.5">
+                <span className="inline-block px-2.5 py-0.5 rounded bg-primary-light dark:bg-primary/20 text-primary text-[10px] font-bold font-sans">
+                  10 Mei 2025
+                </span>
+                <h3 className="text-base font-bold text-brand-black tracking-tight">
+                  Untrustnova dibentuk sebagai komunitas kecil
+                </h3>
+                <p className="text-xs text-gray-500 dark:text-gray-400 font-sans max-w-xl leading-relaxed">
+                  Perjalanan kami dimulai dari ketertarikan bersama untuk
+                  mengeksplorasi teknologi baru dan membangun proyek sampingan
+                  independen yang fokus pada kualitas kode serta kegunaan nyata.
+                </p>
+              </div>
+            </div>
+
+            {/* Timeline Item 2 */}
+            <div className="relative group">
+              {/* Timeline Connector Dot */}
+              <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4.5 h-4.5 rounded-full border-4 border-white dark:border-[#080b11] bg-primary group-hover:scale-110 transition-transform duration-200 shadow-sm" />
+
+              <div className="space-y-1.5">
+                <span className="inline-block px-2.5 py-0.5 rounded bg-primary-light dark:bg-primary/20 text-primary text-[10px] font-bold font-sans">
+                  10 November 2025
+                </span>
+                <h3 className="text-base font-bold text-brand-black tracking-tight">
+                  Mulai Beroperasi Secara Profesional
+                </h3>
+                <p className="text-xs text-gray-500 dark:text-gray-400 font-sans max-w-xl leading-relaxed">
+                  Kami mulai mengambil tantangan nyata, menangani proyek klien
+                  pertama kami, dan mengonsolidasikan alur kerja pengembangan
+                  perangkat lunak terdistribusi kami.
+                </p>
+              </div>
+            </div>
+
+            {/* Timeline Item 3 */}
+            <div className="relative group">
+              {/* Timeline Connector Dot */}
+              <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4.5 h-4.5 rounded-full border-4 border-white dark:border-[#080b11] bg-primary group-hover:scale-110 transition-transform duration-200 shadow-sm" />
+
+              <div className="space-y-1.5">
+                <span className="inline-block px-2.5 py-0.5 rounded bg-primary-light dark:bg-primary/20 text-primary text-[10px] font-bold font-sans">
+                  5 Maret 2026
+                </span>
+                <h3 className="text-base font-bold text-brand-black tracking-tight">
+                  Rebranding menjadi Novarsity &amp; Membagi Struktur
+                </h3>
+                <p className="text-xs text-gray-500 dark:text-gray-400 font-sans max-w-xl leading-relaxed">
+                  Kami melakukan rebranding nama bisnis kami menjadi{" "}
+                  <span className="font-semibold text-brand-black">
+                    Novarsity
+                  </span>{" "}
+                  untuk fokus pada layanan teknologi komersial (Web
+                  Development). Sementara itu, nama{" "}
+                  <span className="font-semibold text-brand-black">
+                    Untrustnova
+                  </span>{" "}
+                  tetap dipertahankan dan berjalan aktif sebagai wadah komunitas
+                  terbuka kami.
+                </p>
+              </div>
+            </div>
+
+            {/* Timeline Item 4 */}
+            <div className="relative group">
+              {/* Timeline Connector Dot */}
+              <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4.5 h-4.5 rounded-full border-4 border-white dark:border-[#080b11] bg-primary group-hover:scale-110 transition-transform duration-200 shadow-sm" />
+
+              <div className="space-y-1.5">
+                <span className="inline-block px-2.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold font-sans">
+                  Sampai Sekarang
+                </span>
+                <h3 className="text-base font-bold text-brand-black tracking-tight flex items-center gap-1.5">
+                  Terus Berlanjut &amp; Berkembang
+                  <span className="flex h-2 w-2 relative">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                  </span>
+                </h3>
+                <p className="text-xs text-gray-500 dark:text-gray-400 font-sans max-w-xl leading-relaxed">
+                  Kami terus berkolaborasi, memperluas wawasan keahlian kami di
+                  bidang rekayasa sistem, dan siap menciptakan solusi digital
+                  premium bagi klien-klien kami.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* What We Do Section (Golden Ratio Sidebar layout: ~38.2% Left, ~61.8% Right) */}
+      <section
+        id="services"
+        className="w-full max-w-7xl mx-auto px-6 py-16 sm:py-20"
+      >
+        <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-start w-full">
+          {/* Left Column (Golden Ratio: 38.2% width) */}
+          <div className="lg:w-[38.2%] space-y-4 lg:sticky lg:top-24">
+            <div className="text-primary text-xs font-semibold tracking-wider uppercase font-sans">
+              Core Competencies
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold text-brand-black tracking-tight leading-[1.2]">
+              Solutions Engineered <br className="hidden sm:inline" />
+              for the Modern Web
+            </h2>
+            <p className="text-gray-600 dark:text-gray-300 font-sans text-sm leading-relaxed">
+              We design and engineer bespoke systems from high-performance
+              Next.js architectures to secure network infrastructures, robust
+              database routing, and creative 3D assets.
+            </p>
+            <div className="pt-1">
+              <Link
+                href="/services"
+                className="inline-flex items-center px-4.5 py-2 bg-primary-light dark:bg-primary/20 text-primary hover:bg-primary hover:text-white rounded-full text-xs font-semibold transition-all duration-200"
+              >
+                <span>Explore all services</span>
+                <ChevronRightIcon size={12} className="ml-1" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Column (Golden Ratio: 61.8% width) */}
+          <div className="lg:w-[61.8%] grid grid-cols-1 sm:grid-cols-2 gap-5 w-full">
+            {services.map((service, index) => (
+              <motion.div
+                key={service.title}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.05, duration: 0.4 }}
+                className="group relative p-5 bg-white dark:bg-brand-gray/40 rounded-xl border border-brand-border hover:border-primary/50 transition-all duration-300 flex flex-col justify-between"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="w-10 h-10 rounded-lg bg-primary/5 text-primary flex items-center justify-center transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:scale-105">
+                      {service.icon}
+                    </div>
+                    {service.active ? (
+                      <span className="px-2 py-0.5 rounded text-[8px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                        Active Focus
+                      </span>
+                    ) : (
+                      <span className="px-2 py-0.5 rounded text-[8px] font-bold uppercase tracking-wider bg-gray-500/10 text-gray-400 border border-gray-500/20">
+                        Future Expansion
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="text-base font-bold text-brand-black">
+                    {service.title}
+                  </h3>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 font-sans leading-relaxed">
+                    {service.desc}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Team Section */}
+      <section
+        id="team"
+        className="w-full max-w-7xl mx-auto px-6 py-16 sm:py-20"
+      >
+        <div className="max-w-3xl mx-auto text-center mb-10 space-y-2">
+          <div className="text-primary text-xs font-semibold tracking-wider uppercase font-sans">
+            Our Engineers &amp; Designers
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold text-brand-black">
+            Meet Our Team
+          </h2>
+          <p className="text-gray-600 dark:text-gray-300 text-sm font-sans">
+            The developers, designers, and system administrators bringing
+            high-performance digital projects to life.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {team.map((member, index) => (
+            <motion.div
+              key={member.name}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.08, duration: 0.4 }}
+              className="group relative p-5 bg-white dark:bg-brand-gray/40 rounded-xl border border-brand-border hover:border-primary/50 transition-all duration-300 flex flex-col justify-between"
+            >
+              <div className="space-y-4">
+                <div className="w-14 h-14 rounded-full overflow-hidden border border-brand-border shadow-sm">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-base font-bold text-brand-black group-hover:text-primary transition-colors">
+                    {member.name}
+                  </h3>
+                  <div className="text-[10px] font-bold text-primary uppercase font-sans">
+                    {member.role}
+                  </div>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 font-sans leading-relaxed pt-1.5">
+                    {member.bio}
+                  </p>
+                </div>
+              </div>
+              <div className="pt-4 flex items-center space-x-2.5">
+                <a
+                  href={member.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-7 h-7 rounded-full bg-brand-gray dark:bg-brand-gray/60 border border-brand-border/60 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-white hover:bg-brand-black transition-colors duration-155"
+                  aria-label="GitHub Profile"
+                >
+                  <IconBrandGithub size={14} />
+                </a>
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-7 h-7 rounded-full bg-brand-gray dark:bg-brand-gray/60 border border-brand-border/60 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-white hover:bg-brand-black transition-colors duration-155"
+                  aria-label="LinkedIn Profile"
+                >
+                  <IconBrandLinkedin size={14} />
+                </a>
+              </div>
+            </motion.div>
           ))}
         </div>
-      </div>
-    </div>
-    {/* Trusted Companies */}
-    <div className="w-full max-w-7xl mx-auto px-6 py-32">
-      <div className="text-center max-w-3xl mx-auto mb-16">
-        <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-          Trusted by <span className="bg-linear-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Innovators</span>
-        </h2>
-        <p className="text-xl text-gray-600">
-          We're proud to partner with forward-thinking companies that are shaping the future.
-        </p>
-      </div>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-        {Array(4).fill(0).map((_, i) => (
-          <div key={i} className="group p-8 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:scale-105">
-            <div className="h-12 flex items-center justify-center mb-4">
-              <div className="w-32 h-8 bg-linear-to-r from-gray-200 to-gray-300 rounded-lg"></div>
-            </div>
-            <div className="text-center">
-              <div className="text-sm font-medium text-gray-500">Innovative Partner</div>
-              <div className="text-xs text-gray-400 mt-1">Technology Solutions</div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-    {/* Team Section */}
-    <div id="team" className="w-full max-w-7xl mx-auto px-6 py-32 scroll-mt-20">
-      <div className="text-center max-w-3xl mx-auto mb-16">
-        <div className="inline-flex items-center px-3 py-1 rounded-full bg-purple-100 text-purple-600 text-sm font-medium mb-4">
-          <UsersIcon className="w-4 h-4 mr-1" />
-          Our Team
-        </div>
-        <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-          Meet Our <span className="bg-linear-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Team</span>
-        </h2>
-        <p className="text-xl text-gray-600">
-          The passionate minds behind Untrustnova's innovations.
-        </p>
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {[
-          { name: "Aris Noer Cahya", role: "Head of Untrustnova", bio: "Project Management, Frontend Development & DevOps", github: "https://github.com/Witthayanuraks", image: "https://github.com/witthayanuraks.png" },
-          { name: "Diandra Anursa", role: "Backend Developer", bio: "PHP, JavaScript & Golang Specialist, DevOps", github: "https://github.com/AndraZero121", image: "https://github.com/andrazero121.png" },
-          { name: "Ernesto Yoofi", role: "Fullstack Developer", bio: "JavaScript, Golang, Networking & System Administration", github: "https://github.com/ernestoyoofi", image: "https://github.com/ernestoyoofi.png" }
-        ].map((member, index) => (
-          <div key={index} className="group relative p-8 bg-linear-to-br from-white to-gray-50 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
-            <div className="absolute -top-4 left-8">
-              <div className="w-20 h-20 rounded-full border-4 border-white overflow-hidden shadow-lg">
-                <Image
-                  src={member.image}
-                  alt={member.name}
-                  width={80}
-                  height={80}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-            <div className="pt-12">
-              <h3 className="text-2xl font-bold text-gray-900">{member.name}</h3>
-              <div className="text-blue-600 font-medium mb-4">{member.role}</div>
-              <p className="text-gray-600 mb-6">{member.bio}</p>
-              <div className="flex space-x-3">
-                <a href={member.github} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-blue-100 hover:text-blue-600 transition-colors">
-                  <IconBrandGithub className="w-5 h-5" />
-                </a>
-                <a href="#" className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-pink-100 hover:text-pink-600 transition-colors">
-                  <IconBrandInstagram className="w-5 h-5" />
-                </a>
-                <a href="#" className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-blue-700 hover:text-white transition-colors">
-                  <IconBrandLinkedin className="w-5 h-5" />
-                </a>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+      </section>
 
-    {/* <div className="w-full max-w-7xl mx-auto px-6 py-32">
-  <div className="text-center max-w-3xl mx-auto mb-16">
-    <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-      Latest <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Insights</span>
-    </h2>
-    <p className="text-xl text-gray-600">
-      Read our latest articles and tutorials on technology, development, and innovation.
-    </p>
-  </div>
-  
-  <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-    {blogPosts.slice(0, 3).map((post) => (
-      <BlogCard key={post.id} post={post} />
-    ))}
-  </div>
-  
-  <div className="text-center">
-    <Link
-      href="/blog"
-      className="inline-flex items-center px-8 py-3.5 border-2 border-gray-200 text-gray-700 rounded-full font-semibold hover:border-blue-300 hover:bg-blue-50 transition-all duration-300"
-    >
-      View All Articles
-      <ArrowRightIcon className="w-4 h-4 ml-2" />
-    </Link>
-  </div>
-</div> */}
-    <div id="contact" className="w-full max-w-4xl mx-auto px-6 py-32 scroll-mt-20">
-      <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-blue-600 to-purple-600 p-12 text-center">
-        <div className="absolute -top-20 -right-20 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
-        <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
-
-        <div className="relative z-10">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            Ready to Innovate With Us?
+      {/* Pricing Section */}
+      <section
+        id="pricing"
+        className="w-full max-w-7xl mx-auto px-6 py-16 sm:py-20 border-t border-brand-border/40"
+      >
+        <div className="max-w-3xl mx-auto text-center mb-10 space-y-2">
+          <div className="text-primary text-xs font-semibold tracking-wider uppercase font-sans">
+            Transparent Pricing
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold text-brand-black">
+            Our Studio Packages
           </h2>
-          <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">
-            Join our community of creators, builders, and innovators. Let's build something amazing together.
+          <p className="text-gray-600 dark:text-gray-300 text-sm font-sans">
+            Affordable, transparent pricing tailored to our core digital
+            services. Toggle between USD and IDR currencies.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <button className="px-8 py-3.5 bg-white text-blue-600 rounded-full font-semibold hover:shadow-2xl hover:scale-105 transition-all duration-300">
-              Join Community on Discord
-            </button>
-            <button
-              onClick={() => window.open(`mailto:${atob("dW50cnVzdG5vdmEyNUBnbWFpbC5jb20=")}`, "_blank")}
-              className="px-8 py-3.5 border-2 border-white/30 text-white rounded-full font-semibold hover:bg-white/10 transition-all duration-300 flex items-center justify-center space-x-2"
+          {/* Interactive Currency Toggle */}
+          <div className="flex justify-center items-center space-x-3 pt-6">
+            <span
+              className={`text-xs font-semibold transition-colors duration-200 ${
+                currency === "USD"
+                  ? "text-primary"
+                  : "text-gray-400 dark:text-gray-500"
+              }`}
             >
-              <MailIcon className="w-5 h-5" />
-              <span>Contact Us</span>
-            </button>
-          </div>
-
-          <div className="text-blue-100/80 text-sm">
-            Or email us directly at: {atob("dW50cnVzdG5vdmEyNUBnbWFpbC5jb20=")}
-          </div>
-        </div>
-      </div>
-    </div>
-
-    {/* <footer className="w-full border-t border-gray-100 bg-white/50 backdrop-blur-sm">
-      <div className="max-w-7xl mx-auto px-6 py-12">
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          <div className="flex items-center space-x-3 mb-6 md:mb-0">
-            <div className="w-10 h-10 relative">
-              <Image
-                width={40}
-                height={40}
-                alt="Untrustnova Logo"
-                src="https://raw.githubusercontent.com/untrustnova/.github/main/icon.webp"
-                className="rounded-lg"
+              USD ($)
+            </span>
+            <button
+              type="button"
+              onClick={() => setCurrency(currency === "USD" ? "IDR" : "USD")}
+              className="w-12 h-6.5 rounded-full bg-brand-gray dark:bg-brand-gray/80 border border-brand-border/60 relative p-0.5 transition-colors duration-200 focus:outline-none"
+              aria-label="Toggle currency"
+            >
+              <div
+                className={`w-5 h-5 rounded-full bg-primary shadow-sm transform transition-transform duration-200 ${
+                  currency === "IDR" ? "translate-x-5.5" : "translate-x-0"
+                }`}
               />
-            </div>
-            <div>
-              <div className="text-xl font-bold bg-linear-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                Untrustnova
+            </button>
+            <span
+              className={`text-xs font-semibold transition-colors duration-200 ${
+                currency === "IDR"
+                  ? "text-primary"
+                  : "text-gray-400 dark:text-gray-500"
+              }`}
+            >
+              IDR (Rp.)
+            </span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch pt-6">
+          {homepageSamplePlans.map((plan, index) => (
+            <motion.div
+              key={`${plan.serviceName}-${plan.name}`}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.05, duration: 0.4 }}
+              className={`group relative p-6 sm:p-8 bg-white dark:bg-brand-gray/40 rounded-2xl border flex flex-col justify-between transition-all duration-300 hover:shadow-xl ${
+                plan.popular
+                  ? "border-primary shadow-lg shadow-primary/5 scale-105 z-10"
+                  : "border-brand-border hover:border-primary/50"
+              }`}
+            >
+              {plan.popular && (
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] font-bold tracking-wider uppercase px-3.5 py-1 rounded-full shadow-md">
+                  Best Seller
+                </div>
+              )}
+
+              <div className="space-y-6">
+                <div className="space-y-2">
+                  {plan.serviceName && (
+                    <div className="text-[10px] font-bold text-primary uppercase tracking-wider">
+                      {plan.serviceName}
+                    </div>
+                  )}
+                  <h3 className="text-lg font-bold text-brand-black">
+                    {plan.name}
+                  </h3>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 font-sans leading-relaxed">
+                    {plan.desc}
+                  </p>
+                </div>
+
+                <div className="flex items-baseline space-x-1">
+                  {plan.isCustom || plan.name === "Enterprise" ? (
+                    <span className="text-3xl sm:text-4xl font-extrabold text-brand-black transition-all duration-300">
+                      Custom
+                    </span>
+                  ) : (
+                    <>
+                      <span className="text-3xl sm:text-4xl font-extrabold text-brand-black transition-all duration-300">
+                        {formatPrice(plan.usdPrice)}
+                      </span>
+                      <span className="text-xs text-gray-400 dark:text-gray-500 font-sans">
+                        / {plan.period}
+                      </span>
+                    </>
+                  )}
+                </div>
+
+                <ul className="space-y-3 pt-2">
+                  {plan.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex items-start space-x-2.5 text-xs text-gray-600 dark:text-gray-300 font-sans"
+                    >
+                      <div className="w-4 h-4 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
+                        <Check size={10} className="stroke-[3]" />
+                      </div>
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <div className="text-sm text-gray-500">Where design meets engineering</div>
+
+              <div className="pt-8">
+                <Link
+                  href="/contact"
+                  className={`w-full py-3 rounded-xl text-center text-xs font-semibold font-heading block transition-all duration-200 ${
+                    plan.popular
+                      ? "bg-primary hover:bg-primary-hover text-white shadow-md shadow-primary/20"
+                      : "bg-brand-gray dark:bg-brand-gray/60 hover:bg-primary hover:text-white text-brand-black dark:text-white border border-brand-border/60 hover:border-primary"
+                  }`}
+                >
+                  {plan.cta}
+                </Link>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <Link
+            href="/pricing"
+            className="inline-flex items-center px-6 py-3 bg-primary text-white hover:bg-primary-hover rounded-full text-xs font-semibold shadow-md shadow-primary/20 transition-all duration-200"
+          >
+            <span>View Full Pricing Packages</span>
+            <ChevronRightIcon size={12} className="ml-1.5" />
+          </Link>
+        </div>
+      </section>
+
+      {/* Latest Projects Section */}
+      <section className="w-full bg-brand-gray/30 border-y border-brand-border/40 py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4">
+            <div className="space-y-2">
+              <div className="text-primary text-xs font-semibold tracking-wider uppercase font-sans">
+                Portfolio Highlights
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-bold text-brand-black">
+                Latest Projects
+              </h2>
+              <p className="text-gray-600 dark:text-gray-300 font-sans max-w-xl text-xs">
+                Explore our latest digital builds, custom platforms, and
+                open-source contributions.
+              </p>
+            </div>
+            <Link
+              href="/projects"
+              className="inline-flex items-center px-4.5 py-2 bg-white dark:bg-brand-gray border border-brand-border hover:border-primary hover:text-primary rounded-full text-xs font-semibold transition-all duration-200"
+            >
+              <span>View all projects</span>
+              <ChevronRightIcon size={12} className="ml-1" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {latestProjects.map((project, index) => (
+              <motion.div
+                key={project.id}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.05, duration: 0.4 }}
+                className="group bg-white dark:bg-brand-gray/40 rounded-xl border border-brand-border overflow-hidden flex flex-col justify-between hover:border-primary/50 transition-all duration-300"
+              >
+                <div>
+                  <div className="relative h-40 overflow-hidden bg-brand-gray">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                    />
+                    <div className="absolute top-3 right-3">
+                      <span className="px-2 py-0.5 rounded-full text-[8px] font-bold uppercase tracking-wider bg-white dark:bg-[#1e283b] border border-brand-border text-primary shadow-sm">
+                        {project.category}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="p-5">
+                    <h3 className="text-sm font-bold text-brand-black group-hover:text-primary transition-colors">
+                      {project.title}
+                    </h3>
+                    <p className="text-[11px] text-gray-500 dark:text-gray-400 font-sans mt-2 leading-relaxed">
+                      {project.desc}
+                    </p>
+                  </div>
+                </div>
+                <div className="px-5 pb-5 pt-3 border-t border-brand-border flex items-center justify-between">
+                  <div className="flex items-center space-x-2.5">
+                    <span className="flex items-center text-[10px] text-gray-500 dark:text-gray-400 font-sans">
+                      <StarIcon className="w-2.5 h-2.5 mr-1 text-amber-500 fill-amber-500" />
+                      {project.stars}
+                    </span>
+                    <span className="flex items-center text-[10px] text-gray-500 dark:text-gray-400 font-sans">
+                      <UsersIcon className="w-2.5 h-2.5 mr-1 text-gray-400" />
+                      {project.contributors}
+                    </span>
+                  </div>
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-1.5 text-gray-400 hover:text-brand-black dark:hover:text-white hover:bg-brand-gray rounded-lg transition-colors"
+                  >
+                    <IconBrandGithub size={14} />
+                  </a>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Latest Blog Section */}
+      <section className="w-full max-w-7xl mx-auto px-6 py-16 sm:py-20">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4">
+          <div className="space-y-2">
+            <div className="text-primary text-xs font-semibold tracking-wider uppercase font-sans">
+              Insights &amp; Updates
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold text-brand-black">
+              Latest Blog Posts
+            </h2>
+            <p className="text-gray-600 dark:text-gray-300 font-sans max-w-xl text-xs">
+              Read technical engineering patterns, backend guides, and frontend
+              styling practices.
+            </p>
+          </div>
+          <Link
+            href="/blog"
+            className="inline-flex items-center px-4.5 py-2 bg-brand-gray text-gray-600 dark:text-gray-300 hover:bg-primary hover:text-white rounded-full text-xs font-semibold transition-all duration-200"
+          >
+            <span>View all posts</span>
+            <ChevronRightIcon size={12} className="ml-1" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {latestBlogs.map((post, index) => (
+            <motion.div
+              key={post.slug}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.05, duration: 0.4 }}
+              className="group bg-white dark:bg-brand-gray/40 rounded-xl border border-brand-border overflow-hidden flex flex-col justify-between hover:border-primary/50 transition-all duration-300"
+            >
+              <Link href={`/blog/${post.slug}`}>
+                <div className="relative h-40 overflow-hidden bg-brand-gray">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                  <div className="absolute top-3 right-3">
+                    <span className="px-2 py-0.5 rounded-full text-[8px] font-bold uppercase tracking-wider bg-white dark:bg-[#1e283b] border border-brand-border text-primary shadow-sm">
+                      {post.category}
+                    </span>
+                  </div>
+                </div>
+                <div className="p-5">
+                  <div className="flex items-center space-x-2.5 text-[9px] text-gray-400 font-sans mb-2">
+                    <span className="flex items-center">
+                      <CalendarIcon size={9} className="mr-1" />
+                      {post.date}
+                    </span>
+                    <span className="flex items-center">
+                      <ClockIcon size={9} className="mr-1" />
+                      {post.readTime}
+                    </span>
+                  </div>
+                  <h3 className="text-sm font-bold text-brand-black dark:text-white group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+                    {post.title}
+                  </h3>
+                  <p className="text-[11px] text-gray-500 dark:text-gray-400 font-sans mt-2.5 line-clamp-2 leading-relaxed">
+                    {post.excerpt}
+                  </p>
+                </div>
+              </Link>
+              <div className="px-5 pb-5 pt-2.5 border-t border-brand-border flex items-center justify-between text-[11px] text-gray-400 font-sans">
+                <span className="font-medium text-gray-600 dark:text-gray-300">
+                  {post.author}
+                </span>
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="inline-flex items-center text-primary font-semibold group-hover:translate-x-1 transition-transform"
+                >
+                  <span>Read Post</span>
+                  <ChevronRightIcon size={10} className="ml-1" />
+                </Link>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Call to Action (Contact CTA) */}
+      <section className="w-full max-w-5xl mx-auto px-6 pb-16 sm:pb-20">
+        <div className="relative overflow-hidden rounded-2xl bg-white dark:bg-[#111622] text-brand-black dark:text-white p-8 sm:p-10 text-center border border-brand-border dark:border-brand-border/40">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 dark:bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div className="relative z-10 max-w-2xl mx-auto space-y-5">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">
+              Ready to Innovate with Novarsity?
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-sans leading-relaxed">
+              We specialize in custom web architectures, responsive mobile
+              systems, secure networks, 3D modeling, and brand assets.
+              Let&apos;s co-create a product that drives efficiency.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center pt-1">
+              <Link
+                href="/contact"
+                className="px-7 py-3 bg-primary text-white rounded-full font-medium hover:bg-primary-hover transition-colors flex items-center justify-center space-x-2 shadow-lg shadow-primary/20 text-sm"
+              >
+                <MailIcon size={14} />
+                <span>Contact Us Now</span>
+              </Link>
+              <a
+                href="https://discord.gg"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-7 py-3 border border-brand-border dark:border-gray-800 bg-brand-gray/50 dark:bg-white/5 text-brand-black hover:bg-brand-gray dark:hover:bg-white/10 rounded-full font-medium transition-colors flex items-center justify-center text-sm"
+              >
+                <span>Join Our Discord</span>
+              </a>
             </div>
           </div>
-
-          <div className="flex space-x-6 mb-6 md:mb-0">
-            <a href="#" className="text-gray-500 hover:text-blue-600 transition-colors">
-              <IconBrandGithub className="w-6 h-6" />
-            </a>
-            <a href="#" className="text-gray-500 hover:text-pink-600 transition-colors">
-              <IconBrandInstagram className="w-6 h-6" />
-            </a>
-            <a href="#" className="text-gray-500 hover:text-blue-700 transition-colors">
-              <IconBrandLinkedin className="w-6 h-6" />
-            </a>
-            <a href="#" className="text-gray-500 hover:text-indigo-600 transition-colors">
-              <IconBrandDiscord className="w-6 h-6" />
-            </a>
-          </div>
-
-          <div className="text-gray-500 text-sm">
-            © {new Date().getFullYear()} Untrustnova. All rights reserved.
-          </div>
         </div>
-
-        <div className="mt-8 pt-8 border-t border-gray-100 text-center text-gray-500 text-sm">
-          <p>Building tools that empower people and communities through curiosity and innovation.</p>
-        </div>
-      </div>
-    </footer> */}
-  </>
+      </section>
+    </div>
+  );
 }
-
-//
-///
-///
-
-// CODE BEFORE EDITS: [ROLEBACK]
-// "use client";
-
-// import { IconBrandGithub, IconBrandInstagram, IconBrandLinkedin } from "@tabler/icons-react";
-// import { ArrowRightIcon, CameraIcon, CloudyIcon, DatabaseIcon, Globe2Icon } from "lucide-react"
-// import Image from "next/image"
-
-// export default function Homepage() {
-//   return <>
-//     {/* Hero Section */}
-//     <div className="w-full max-w-4xl m-auto h-[calc(100dvh-140px)] flex flex-col items-center justify-center px-4">
-//       <div className="w-[180px] h-[180px]">
-//         <Image
-//           width={180}
-//           height={180}
-//           alt="Icon"
-//           src="https://raw.githubusercontent.com/untrustnova/.github/main/icon.webp"
-//         />
-//       </div>
-//       <h2 className="text-4xl font-bold text-center mb-4.5">Untrustnova</h2>
-//       <p className="text-base text-center mb-4.5 text-neutral-700">We work where <span className="font-semibold font-indie text-blue-500">design</span> × <span className="font-semibold font-indie text-fuchsia-500">engineering</span> × <span className="font-semibold font-indie text-emerald-500">curiosity</span> meet-turning small ideas into tools that empower people and communities. We don’t chase trends or perfection. We chase learning-the kind you get when you break something, fix it, and accidentally make it better.</p>
-//       <button className="bg-black text-white px-4 py-2 rounded-xl cursor-pointer flex items-center shadow-md">
-//         <span className="font-semibold mr-1.5">Join our community!</span>
-//         <ArrowRightIcon strokeWidth={1.8} size={18} />
-//       </button>
-//     </div>
-//     {/* What is in our community? */}
-//     <div className="w-full max-w-5xl m-auto flex flex-col items-center justify-center px-4 py-40">
-//       <h2 className="text-4xl font-bold text-center mb-4.5">What is in our community?</h2>
-//       <p className="text-base text-center mb-4.5 text-neutral-700">We try to making something fun and useful on our project.</p>
-//       <div className="w-full flex flex-wrap items-start mt-10">
-//         <div className="w-full sm:w-[calc(100%/2)] xl:w-[calc(100%/4)] mb-6 px-1.5 flex flex-col justify-center items-center">
-//           <div className="w-12 h-12 p-3 flex bg-neutral-100 text-neutral-800 border border-neutral-300 rounded-xl">
-//             <CloudyIcon />
-//           </div>
-//           <b className="my-3.5 mb-2 text-center">Digital Service</b>
-//           <p className="text-sm text-neutral-600 text-center max-w-3xs">Digital-based services that simplify your daily activities or support creative projects.</p>
-//         </div>
-//         <div className="w-full sm:w-[calc(100%/2)] xl:w-[calc(100%/4)] mb-6 px-1.5 flex flex-col justify-center items-center">
-//           <div className="w-12 h-12 p-3 flex bg-neutral-100 text-neutral-800 border border-neutral-300 rounded-xl">
-//             <DatabaseIcon />
-//           </div>
-//           <b className="my-3.5 mb-2 text-center">API Service</b>
-//           <p className="text-sm text-neutral-600 text-center max-w-3xs">Providing an application programming interface for seamless data.</p>
-//         </div>
-//         <div className="w-full sm:w-[calc(100%/2)] xl:w-[calc(100%/4)] mb-6 px-1.5 flex flex-col justify-center items-center">
-//           <div className="w-12 h-12 p-3 flex bg-neutral-100 text-neutral-800 border border-neutral-300 rounded-xl">
-//             <CameraIcon />
-//           </div>
-//           <b className="my-3.5 mb-2 text-center">Content Creator</b>
-//           <p className="text-sm text-neutral-600 text-center max-w-3xs">A platform for creators to produce engaging, educational, and entertaining content for the community.</p>
-//         </div>
-//         <div className="w-full sm:w-[calc(100%/2)] xl:w-[calc(100%/4)] mb-6 px-1.5 flex flex-col justify-center items-center">
-//           <div className="w-12 h-12 p-3 flex bg-neutral-100 text-neutral-800 border border-neutral-300 rounded-xl">
-//             <Globe2Icon />
-//           </div>
-//           <b className="my-3.5 mb-2 text-center">Website</b>
-//           <p className="text-sm text-neutral-600 text-center max-w-3xs">Providing comprehensive solutions for designing and building functional websites.</p>
-//         </div>
-//       </div>
-//     </div>
-//     <section className="w-full bg-linear-to-b from-white to-gray-50 py-16">
-//       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-//         <div className="text-center max-w-3xl mx-auto mb-12">
-//           <h2 className="text-4xl font-bold text-gray-900 sm:text-5xl">
-//             Trusted by Industry Leaders
-//           </h2>
-//           <p className="mt-6 text-xl text-gray-600 leading-relaxed">
-//             We're proud to partner with forward-thinking companies that are shaping the future of their industries. Our solutions help drive innovation and growth for organizations of all sizes.
-//           </p>
-//         </div>
-
-//         <div className="mt-12">
-//           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-//             <div className="group flex flex-col items-center justify-center p-6 bg-white rounded-xl shadow-sm border border-gray-100 transition-all duration-300 hover:shadow-md hover:scale-105">
-//               <div className="h-12 flex items-center justify-center mb-3 transition-all duration-300 group-hover:scale-110">
-//                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 285 40" className="h-8">
-//                   <path fill="#ff500b" d="M35.235 0c10.494 0 19 8.507 19 19v21a8 8 0 0 1-8-8V19c0-6.075-4.925-11-11-11h-5.2a10 10 0 0 0-7.072 2.929L9.407 24.485a4 4 0 0 0-1.172 2.829V28a4 4 0 0 0 4 4h18a8 8 0 0 1-7.587 7.99l-.413.01h-10c-6.627 0-12-5.373-12-12v-.686a12 12 0 0 1 3.515-8.486L17.307 5.272A18 18 0 0 1 30.034 0z"></path>
-//                   <path fill="#ff500b" d="M37.235 12a5 5 0 0 1 5 5v23a8 8 0 0 1-8-8V20h-3.343l-6.536 6.535A5 5 0 0 1 20.82 28h-8.107a.47.47 0 0 1-.332-.802l13.733-13.733A5 5 0 0 1 29.65 12z"></path>
-//                   <path fill="#a62f00" d="M274.819 30.048V17.159a.73.73 0 0 0-.705-.706h-.483a.74.74 0 0 0-.669.446l-4.494 10.623c-.631 1.56-2.154 2.526-3.826 2.526-1.671 0-3.157-.966-3.788-2.526l-4.531-10.623c-.075-.26-.335-.446-.632-.446h-.483a.73.73 0 0 0-.705.706v12.889h-4.197V17.159c0-2.711 2.191-4.94 4.902-4.94h.483c1.969 0 3.751 1.189 4.531 3.046l4.42 10.474 4.42-10.474a4.93 4.93 0 0 1 4.569-3.046h.483c2.711 0 4.902 2.229 4.902 4.94v12.889zm-43.669 0a7.72 7.72 0 0 1-7.726-7.726V12.219h4.197v10.103c0 1.931 1.597 3.528 3.529 3.528h8.914c1.931 0 3.528-1.597 3.528-3.528V12.219h4.197v10.103a7.72 7.72 0 0 1-7.725 7.726zm-15.458-4.198c.705 0 1.3-.594 1.3-1.3 0-.705-.558-1.262-1.226-1.3h-9.917a5.484 5.484 0 0 1-5.497-5.497c0-3.045 2.451-5.534 5.497-5.534h15.377v4.234h-15.377c-.706 0-1.3.595-1.3 1.3s.594 1.3 1.3 1.3h9.991c2.971.075 5.386 2.489 5.386 5.497 0 3.046-2.489 5.497-5.534 5.497h-15.34V25.85zm-38.909 4.198V17.159c0-2.711 2.192-4.94 4.903-4.94h10.808c3.492 0 6.314 2.86 6.314 6.352 0 3.49-2.822 6.35-6.314 6.35H180.98v5.127zm4.197-12.889v3.529h11.514a2.14 2.14 0 0 0 2.117-2.117 2.14 2.14 0 0 0-2.117-2.118h-10.808a.73.73 0 0 0-.706.706m-11.266-4.939h4.197v17.828h-4.197zm-11.119 13.63c2.6 0 4.717-2.117 4.717-4.717 0-2.562-2.117-4.68-4.717-4.68h-6.537c-2.6 0-4.717 2.118-4.717 4.68 0 2.6 2.117 4.717 4.717 4.717zm0-13.63c4.94 0 8.914 4.01 8.914 8.913a8.893 8.893 0 0 1-8.914 8.915h-6.537a8.893 8.893 0 0 1-8.914-8.915c0-4.902 3.974-8.914 8.914-8.914zm-31.782 17.828a8.893 8.893 0 0 1-8.914-8.915c0-4.902 3.974-8.914 8.914-8.914h12.888v4.234h-12.888c-2.6 0-4.717 2.118-4.717 4.68 0 2.6 2.117 4.717 4.717 4.717h9.471c.706 0 1.3-.594 1.3-1.3 0-.705-.594-1.3-1.3-1.3h-10.177v-4.197h10.177c3.046 0 5.534 2.452 5.534 5.497s-2.488 5.497-5.534 5.497zm-19.216-4.198c2.6 0 4.717-2.117 4.717-4.717 0-2.562-2.117-4.68-4.717-4.68h-6.537c-2.6 0-4.717 2.118-4.717 4.68 0 2.6 2.117 4.717 4.717 4.717zm0-13.63c4.94 0 8.914 4.01 8.914 8.913a8.893 8.893 0 0 1-8.914 8.915h-6.537a8.893 8.893 0 0 1-8.914-8.915c0-4.902 3.974-8.914 8.914-8.914zM74.959 25.145a.73.73 0 0 0 .706.705h15.71v4.197h-15.71a4.9 4.9 0 0 1-4.903-4.902V12.108h4.197zm209.168-13.037a2.155 2.155 0 1 1-4.31 0 2.155 2.155 0 0 1 4.31 0"></path>
-//                 </svg>
-//               </div>
-//               <span className="text-sm font-medium text-gray-500 mt-2">Company A</span>
-//             </div>
-
-//             <div className="group flex flex-col items-center justify-center p-6 bg-white rounded-xl shadow-sm border border-gray-100 transition-all duration-300 hover:shadow-md hover:scale-105">
-//               <div className="h-12 flex items-center justify-center mb-3 transition-all duration-300 group-hover:scale-110">
-//                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 216 40" className="h-8">
-//                   <path fill="#ff1616" d="M16.658 40h-1.276c-3.317 0-5.312 0-6.836-.284l8.82-11.682zm14.59-.249c-1.498.248-3.46.249-6.63.249H23.11l-.712-11.97zm8.424-8.081a8 8 0 0 1-.233.873 10.9 10.9 0 0 1-3.052 4.655L26.44 26.044zM3.485 37.08a10.9 10.9 0 0 1-2.924-4.537 8 8 0 0 1-.254-.963l13.017-5.534zM40 24.618c0 1.125-.003 2.097-.014 2.951l-11.813-4.563H40zm-28.404-1.612L.011 27.48C0 26.649 0 25.705 0 24.618v-1.612zM24.618 0c4.163 0 6.244 0 7.925.561a10.91 10.91 0 0 1 6.896 6.896c.56 1.681.561 3.762.561 7.925v4.634H27.509l9.01-3.83-2.673-1.774-8.741 3.376 4.103-5.43-2.95-.808-4.532 5.078-.337-5.719h-3.006l-.343 5.72-4.528-5.079-2.95.808 4.099 5.428-8.736-3.374-2.672 1.774 9.007 3.83H0v-4.634c0-4.163 0-6.244.561-7.925A10.91 10.91 0 0 1 7.457.561C9.138.001 11.22 0 15.382 0z"></path>
-//                   <path fill="#280f00" d="M93.273 31.443c.94 1.763 2.755 2.872 5.094 2.872s4.154-1.109 5.094-2.872h3.518c-1.163 3.522-4.395 5.876-8.612 5.876-4.216 0-7.449-2.354-8.612-5.876zm51.23-18.683c5.36 0 9.115 3.687 9.115 8.978 0 5.6-4.165 8.775-8.569 8.775-2.731 0-5.052-1.23-6.281-3.414v10.173h-3.244v-15.5c0-5.496 3.756-9.012 8.979-9.012m.034 3.004c-3.448 0-5.769 2.458-5.769 5.872s2.321 5.872 5.769 5.872c3.482 0 5.804-2.458 5.804-5.872s-2.322-5.872-5.804-5.872M79.059 12.76c5.325 0 9.08 3.755 9.08 8.876s-3.755 8.877-9.08 8.877-9.081-3.756-9.081-8.877 3.755-8.876 9.08-8.876m0 3.004c-3.483 0-5.804 2.458-5.804 5.872s2.321 5.872 5.804 5.872 5.803-2.458 5.803-5.872-2.321-5.872-5.803-5.872m19.668-2.996h8.821v2.9h-2.276c1.378 1.545 2.175 3.611 2.175 5.968 0 5.12-3.755 8.877-9.08 8.877-5.327 0-9.082-3.756-9.082-8.877s3.756-8.876 9.081-8.876q.181.001 .36.008m-.36 2.996c-3.483 0-5.804 2.458-5.805 5.872s2.322 5.872 5.804 5.872 5.804-2.458 5.804-5.872-2.322-5.872-5.804-5.872m19.308-3.004c5.325 0 9.081 3.755 9.081 8.876s-3.756 8.877-9.081 8.877c-5.326 0-9.081-3.756-9.081-8.877s3.755-8.876 9.081-8.876m0 3.004c-3.482 0-5.804 2.458-5.804 5.872s2.322 5.872 5.804 5.872 5.804-2.458 5.804-5.872c-.001-3.414-2.322-5.872-5.804-5.872m44.141-3.004c4.029 0 6.521 2.287 6.589 5.19h-3.21c-.102-1.298-1.296-2.254-3.344-2.255-2.151 0-3.38 1.025-3.38 2.357 0 1.604 1.775 1.774 3.857 2.048 2.936.375 6.52.921 6.521 4.779 0 3.414-2.765 5.633-6.998 5.634-4.234 0-6.897-2.254-6.999-5.327h3.277c.068 1.4 1.366 2.39 3.722 2.39 2.457 0 3.72-1.058 3.72-2.39 0-1.604-1.775-1.81-3.891-2.082-2.936-.376-6.487-.922-6.487-4.78 0-3.311 2.595-5.564 6.623-5.564m12.167 9.25c0 3.654 2.015 5.498 5.087 5.498 3.073 0 5.087-1.844 5.087-5.497v-8.808h3.243v8.808c0 5.599-3.345 8.5-8.33 8.5s-8.33-2.867-8.33-8.5v-8.808h3.243zm-117.5 4.85h12.529v3.208H53V7.741h3.482zm75.959 3.208h-3.243V13.203h3.243zM208.76 12.76c3.96 0 6.965 2.39 6.965 7.545v9.763h-3.244v-9.763c0-3.141-1.672-4.541-4.028-4.541-2.287 0-3.995 1.468-3.995 4.54v9.764h-3.243v-9.763c0-3.073-1.741-4.541-4.028-4.541-2.356 0-4.029 1.4-4.029 4.54v9.764h-3.243v-9.763c0-5.155 3.005-7.545 6.965-7.545 2.594 0 4.779 1.16 5.939 3.345 1.161-2.184 3.312-3.345 5.941-3.345M130.804 6c1.297 0 2.254.956 2.254 2.253s-.957 2.288-2.254 2.288-2.253-.99-2.253-2.288S129.507 6 130.804 6"></path>
-//                 </svg>
-//               </div>
-//               <span className="text-sm font-medium text-gray-500 mt-2">Company B</span>
-//             </div>
-
-//             <div className="group flex flex-col items-center justify-center p-6 bg-white rounded-xl shadow-sm border border-gray-100 transition-all duration-300 hover:shadow-md hover:scale-105">
-//               <div className="h-12 flex items-center justify-center mb-3 transition-all duration-300 group-hover:scale-110">
-//                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 260 40" className="h-8">
-//                   <path fill="#297aff" d="M33.724 36.58A21.429 21.429 0 0 0 3.419 6.277l7.072 7.071c1.115 1.116 2.917 1.06 4.337.371a8.57 8.57 0 0 1 11.454 11.455c-.69 1.42-.745 3.221.37 4.337z"></path>
-//                   <path fill="#34c2ff" d="M30 40H19.51a5.7 5.7 0 0 1-4.04-1.674L1.673 24.531A5.7 5.7 0 0 1 0 20.49V10zm-19.286 0H4.286A4.286 4.286 0 0 1 0 35.714v-6.428z"></path>
-//                   <path fill="#0f2d5e" d="M244.137 6.93c8.44 0 15.311 6.87 15.311 15.31v10.83h-7.469V22.24c0-3.099-1.867-5.788-4.481-7.057V33.07h-7.469V22.24c0-3.1-1.868-5.789-4.482-7.058V33.07h-7.469V6.929h4.108c2.838 0 5.527.822 7.843 2.204V6.929zm-19.025 15.31c0 5.976-4.893 10.83-10.831 10.83-5.975 0-10.83-4.854-10.83-10.83V6.93h7.469v15.31a3.347 3.347 0 0 0 3.361 3.362 3.37 3.37 0 0 0 3.362-3.361V6.929h7.469zm-23.938 2.428c0 4.594-3.735 8.328-8.328 8.328h-11.092v-7.469h11.092a.87.87 0 0 0 .859-.859c0-.448-.411-.821-.859-.821h-3.025a8.43 8.43 0 0 1-8.44-8.44c0-4.669 3.772-8.478 8.44-8.478H200.8v7.47h-10.979c-.56 0-.971.447-.971 1.008 0 .522.411.97.971.97h3.025c4.593 0 8.328 3.735 8.328 8.291M170.441 6.93c5.229 0 9.523 4.294 9.523 9.522 0 5.266-4.294 9.523-9.523 9.523h-2.801v7.096h-7.469V6.929zm0 11.576a2.05 2.05 0 0 0 2.054-2.054c0-1.12-.933-2.054-2.054-2.054h-2.801v4.108zM156.809 33.07h-7.469V6.93h7.469zM147.046 20c0 7.208-5.901 13.07-13.071 13.07-7.208 0-13.071-5.862-13.071-13.07 0-7.17 5.863-13.07 13.071-13.07 7.17 0 13.071 5.9 13.071 13.07m-7.469 0c0-3.062-2.54-5.602-5.602-5.602-3.1 0-5.602 2.54-5.602 5.602 0 3.1 2.502 5.602 5.602 5.602 3.062 0 5.602-2.502 5.602-5.602m-20.846-1.68v14.75h-9.337c-7.207 0-13.07-5.862-13.07-13.07 0-7.17 5.863-13.07 13.07-13.07h9.337v7.468h-9.337c-3.099 0-5.601 2.54-5.601 5.602 0 3.1 2.502 5.602 5.601 5.602h1.868V18.32zM95.113 20c0 7.208-5.9 13.07-13.071 13.07-7.208 0-13.07-5.862-13.07-13.07 0-7.17 5.862-13.07 13.07-13.07 7.17 0 13.07 5.9 13.07 13.07m-7.47 0c0-3.062-2.539-5.602-5.601-5.602-3.1 0-5.602 2.54-5.602 5.602 0 3.1 2.502 5.602 5.602 5.602 3.062 0 5.602-2.502 5.602-5.602m-19.441 5.602v7.469h-9.337a6.694 6.694 0 0 1-6.722-6.722V6.929h7.47v18.673z"></path>
-//                 </svg>
-//               </div>
-//               <span className="text-sm font-medium text-gray-500 mt-2">Company C</span>
-//             </div>
-
-//             <div className="group flex flex-col items-center justify-center p-6 bg-white rounded-xl shadow-sm border border-gray-100 transition-all duration-300 hover:shadow-md hover:scale-105">
-//               <div className="h-12 flex items-center justify-center mb-3 transition-all duration-300 group-hover:scale-110">
-//                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 221 40" className="h-8">
-//                   <path fill="#00dc33" fillRule="evenodd" d="M38.349.937A3.37 3.37 0 0 1 42.97.896l.123.12.42.441c4.248 4.592 5.832 9.943 5.426 15.168-.413 5.3-2.847 10.297-6.242 14.246-3.394 3.947-7.925 7.055-12.822 8.404-4.96 1.366-10.383.93-15.091-2.409-3.993-2.832-5.514-7.41-5.617-11.857-2.24-1.104-4.599-2.476-7.072-4.145l-.654-.446-.14-.101A3.32 3.32 0 0 1 .6 15.779a3.37 3.37 0 0 1 4.525-.931l.145.094.595.407c1.482 1 2.896 1.867 4.24 2.615.868-3.058 2.305-5.994 4.199-8.415 2.836-3.626 7.09-6.526 12.3-6.093 4.693.39 8.16 2.822 9.95 6.255 1.734 3.324 1.76 7.323.245 10.761-1.544 3.506-4.68 6.426-9.19 7.63-3.245.866-7.047.806-11.337-.353v.001a37.4 37.4 0 0 1-5.368-1.928c-.42-.185-.784.099 0 .591 2.21 1.575 5.32 2.895 6.22 3.339a5.7 5.7 0 0 0 1.559 1.687c2.783 1.974 6.04 2.336 9.4 1.41 3.421-.942 6.851-3.214 9.511-6.308 2.658-3.091 4.372-6.795 4.655-10.43.266-3.428-.719-6.95-3.686-10.152l-.293-.308-.117-.127a3.32 3.32 0 0 1 .196-4.587M26.045 10.1c-2.152-.179-4.424.96-6.443 3.54-1.537 1.965-2.7 4.519-3.294 7.147 4.225 1.45 7.374 1.46 9.561.877 2.533-.676 4.051-2.206 4.782-3.865.76-1.726.683-3.607-.055-5.021-.68-1.306-2.05-2.47-4.55-2.678" clipRule="evenodd"></path>
-//                   <path fill="#00390e" d="M137.709 13.603c-1.869 0-3.069-1.41-2.809-3.302C135.16 8.41 136.748 7 138.618 7s3.069 1.41 2.809 3.301-1.848 3.302-3.718 3.302m-5.099 18.535 2.337-16.988h5.099l-2.337 16.988z"></path>
-//                   <path fill="#00390e" fillRule="evenodd" d="m141.573 23.816-2.144 15.578h5.099l1.254-9.113c.846 1.513 2.437 2.304 4.442 2.304 3.808 0 8.547-2.82 9.36-8.734.753-5.468-2.48-9.148-7.817-9.148-5.133 0-9.409 3.405-10.194 9.113m12.873-.172c-.336 2.442-2.132 4.127-4.443 4.127-2.312 0-3.644-1.685-3.308-4.127s2.132-4.126 4.443-4.126c2.312 0 3.644 1.685 3.308 4.126" clipRule="evenodd"></path>
-//                   <path fill="#00390e" d="M166.375 32.585c-4.317 0-6.783-2.338-6.402-5.605h5.031c-.089.894.496 1.341 1.889 1.341 1.564 0 2.15-.55 2.249-1.272.146-1.06-.899-1.22-2.284-1.432l-.005-.001-.295-.046c-2.264-.344-5.991-.928-5.428-5.02.473-3.44 3.49-5.847 7.671-5.847s6.429 2.442 6.11 5.502h-4.963c-.028-.79-.646-1.237-1.666-1.237-1.257 0-1.857.653-1.952 1.34-.135.986.957 1.156 2.387 1.378l.207.032c2.366.344 5.981.998 5.428 5.021-.483 3.508-3.66 5.846-7.977 5.846m28.803-10.007-1.315 9.56h5.099l1.315-9.56c.313-2.27 1.509-3.06 3.039-3.06 1.496 0 2.475.79 2.162 3.06l-1.315 9.56h5.099l1.315-9.56c.313-2.27 1.509-3.06 3.005-3.06 1.53 0 2.509.79 2.197 3.06l-1.316 9.56h5.099l1.316-9.56c.752-5.468-2.044-7.875-6.124-7.875-2.413 0-4.513.929-6.016 2.717-1.012-1.788-2.89-2.717-5.27-2.717-4.079 0-7.537 2.407-8.29 7.875m-18.941 1.376c-.79 5.743 2.144 8.631 7.107 8.631s8.696-2.923 9.482-8.631l1.211-8.804h-5.099l-1.211 8.804c-.369 2.682-1.817 3.817-3.721 3.817s-3.039-1.135-2.67-3.817l1.211-8.804h-5.099z"></path>
-//                   <path fill="#00390e" fillRule="evenodd" d="M113.669 23.644c-.709 5.159 2.51 8.941 7.813 8.941s9.562-3.782 10.272-8.94c.71-5.159-2.509-8.942-7.812-8.942s-9.563 3.783-10.273 8.941m12.918 0c-.336 2.442-2.132 4.127-4.443 4.127-2.312 0-3.644-1.685-3.308-4.127s2.132-4.126 4.443-4.126c2.312 0 3.644 1.685 3.308 4.126m-29.153 7.344c-2.06-1.578-3.081-4.206-2.65-7.344.71-5.158 4.97-8.94 10.272-8.94s8.522 3.782 7.813 8.94c-.686 4.983-4.684 8.682-9.734 8.928 1.189.684 2.917 1.237 4.187 1.644.424.136.797.255 1.082.358 1.153.291 1.889 1.378 1.711 2.674-.209 1.52-1.596 2.752-3.099 2.752h-8.16c-3.004 0-5.1-2.464-4.683-5.503h8.702c-1.988-.778-4.09-2.334-5.441-3.509m5.825-3.217c2.311 0 4.107-1.685 4.443-4.127s-.996-4.126-3.308-4.126-4.107 1.685-4.443 4.126.996 4.127 3.308 4.127m-27.36-4.127c-.71 5.159 2.51 8.941 7.812 8.941s9.563-3.782 10.273-8.94c.71-5.159-2.51-8.942-7.813-8.942S76.61 18.486 75.9 23.644m12.918 0c-.336 2.442-2.132 4.127-4.443 4.127-2.312 0-3.644-1.685-3.308-4.127s2.131-4.126 4.443-4.126 3.643 1.685 3.308 4.126" clipRule="evenodd"></path>
-//                   <path fill="#00390e" d="m58 32.138 3.094-22.49h5.507L64.217 26.98H74.72l-.71 5.158z"></path>
-//                 </svg>
-//               </div>
-//               <span className="text-sm font-medium text-gray-500 mt-2">Company D</span>
-//             </div>
-//           </div>
-//         </div>
-//       </div>
-//     </section>
-//     {/* Meet our team */}
-//     {/* Buat lebih kaya cards, nanti ada shortcut buat ke github, instagram/facebook sama linkedin */}
-//     <div className="xl:p-6 xl:py-12">
-//       <div className="w-full bg-neutral-100 border border-neutral-200 image-dot xl:rounded-xl">
-//         <div className="w-full max-w-5xl m-auto flex flex-col items-center justify-center px-4 py-40">
-//           <h2 className="text-4xl font-bold text-center mb-4.5">Meet our team</h2>
-//           <p className="text-base text-center mb-4.5 text-neutral-700">Reviews from several people about our work.</p>
-//           <div className="w-full flex flex-wrap items-start mt-10 gap-x-2">
-//             <div className="w-full md:w-[calc(100%/3-10px)] px-1.5 p-3 flex flex-col justify-center items-center">
-//               <div className="w-full max-w-28">
-//                 <div className="relative overflow-hidden w-full pt-[100%] rounded-md">
-//                   <Image
-//                     className="absolute top-0 left-0 right-0 bottom-0 w-full h-full"
-//                     width={140}
-//                     height={140}
-//                     alt="Image"
-//                     src="https://github.com/witthayanuraks.png"
-//                   />
-//                 </div>
-//               </div>
-//               <b className="text-xl mt-4 text-center">Aris Noer Cahya</b>
-//               <p className="mt-2.5 text-sm text-center text-neutral-600 max-w-3xs">Head of Untrustnova (PM + HR), Frontend Dev, DevOps.</p>
-//               <div className="w-auto flex mt-3.5 text-neutral-600 items-center">
-//                 <a href="#link" target="_blank" rel="noopener" className="px-1"><IconBrandInstagram /></a>
-//                 <a href="#link" target="_blank" rel="noopener" className="px-1"><IconBrandLinkedin /></a>
-//                 <a href="https://github.com/Witthayanuraks" target="_blank" rel="noopener" className="px-1"><IconBrandGithub /></a>
-//               </div>
-//             </div>
-//             <div className="w-full md:w-[calc(100%/3-10px)] px-1.5 p-3 flex flex-col justify-center items-center">
-//               <div className="w-full max-w-28">
-//                 <div className="relative overflow-hidden w-full pt-[100%] rounded-md">
-//                   <Image
-//                     className="absolute top-0 left-0 right-0 bottom-0 w-full h-full"
-//                     width={140}
-//                     height={140}
-//                     alt="Image"
-//                     src="https://github.com/andrazero121.png"
-//                   />
-//                 </div>
-//               </div>
-//               <b className="text-xl mt-4 text-center">Diandra Anursa</b>
-//               <p className="mt-2.5 text-sm text-center text-neutral-600 max-w-3xs">Backend Dev (PHP + JavaScript + Golang), DevOps.</p>
-//               <div className="w-auto flex mt-3.5 text-neutral-600 items-center">
-//                 <a href="#link" target="_blank" rel="noopener" className="px-1"><IconBrandInstagram /></a>
-//                 <a href="#link" target="_blank" rel="noopener" className="px-1"><IconBrandLinkedin /></a>
-//                 <a href="https://github.com/AndraZero121" target="_blank" rel="noopener" className="px-1"><IconBrandGithub /></a>
-//               </div>
-//             </div>
-//             <div className="w-full md:w-[calc(100%/3-10px)] px-1.5 p-3 flex flex-col justify-center items-center">
-//               <div className="w-full max-w-28">
-//                 <div className="relative overflow-hidden w-full pt-[100%] rounded-md">
-//                   <Image
-//                     className="absolute top-0 left-0 right-0 bottom-0 w-full h-full"
-//                     width={140}
-//                     height={140}
-//                     alt="Image"
-//                     src="https://github.com/ernestoyoofi.png"
-//                   />
-//                 </div>
-//               </div>
-//               <b className="text-xl mt-4 text-center">Ernesto Yoofi</b>
-//               <p className="mt-2.5 text-sm text-center text-neutral-600 max-w-3xs">Fullstack Dev (JavaScript + Golang), Networking, SysAdmin.</p>
-//               <div className="w-auto flex mt-3.5 text-neutral-600 items-center">
-//                 <a href="#link" target="_blank" rel="noopener" className="px-1"><IconBrandInstagram /></a>
-//                 <a href="#link" target="_blank" rel="noopener" className="px-1"><IconBrandLinkedin /></a>
-//                 <a href="https://github.com/ernestoyoofi" target="_blank" rel="noopener" className="px-1"><IconBrandGithub /></a>
-//               </div>
-//             </div>
-//           </div>
-//         </div>
-//       </div>
-//     </div>
-//     {/* Any question? */}
-//     <div className="w-full max-w-5xl m-auto flex flex-col items-center justify-center px-4 py-40">
-//       <h2 className="text-4xl font-bold text-center mb-4.5">Any question about we?</h2>
-//       <p className="text-base text-center mb-4.5 text-neutral-700">Please contact us if you have any further questions or if there is anything else you need to ask.</p>
-//       <div className="px-3 py-1 rounded-xl bg-neutral-100 border border-neutral-200 font-geist text-sm cursor-pointer" onClick={() => {
-//         window.open(`mailto:${atob("dW50cnVzdG5vdmEyNUBnbWFpbC5jb20=")}`, "_blank")
-//       }}>
-//         <span>{`Contact to ${atob("dW50cnVzdG5vdmEyNUBnbWFpbC5jb20=")}`}</span>
-//       </div>
-//     </div>
-//   </>
-// }
