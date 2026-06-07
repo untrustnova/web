@@ -101,10 +101,11 @@ export default function ProjectsPage() {
       : projects.filter((project) => project.category === filter);
 
   return (
-    <div className="py-14 bg-white dark:bg-[#080b11] relative">
-      <div className="absolute inset-0 image-dot opacity-[0.15] -z-10"></div>
+    <div className="py-14 bg-background relative">
+      <div className="absolute inset-0 image-dot opacity-[0.15] -z-10">
+      </div>
 
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Hero Section */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
           <div className="inline-flex items-center px-3 py-1 rounded-full bg-primary-light dark:bg-primary/20 text-primary text-xs font-semibold uppercase tracking-wider">
@@ -113,7 +114,7 @@ export default function ProjectsPage() {
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-brand-black">
             Our <span className="text-primary">Projects</span>
           </h1>
-          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 font-sans leading-relaxed">
+          <p className="text-sm sm:text-base text-foreground/70 font-sans leading-relaxed">
             Explore our curated selection of digital projects, open-source
             libraries, and client setups.
           </p>
@@ -154,7 +155,7 @@ export default function ProjectsPage() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={project.image}
-                    alt={project.title}
+                    alt={`Screenshot of ${project.title} project`}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />
@@ -169,6 +170,13 @@ export default function ProjectsPage() {
                       {project.status}
                     </span>
                   </div>
+                  {!project.live && (
+                    <div className="absolute bottom-3 left-3">
+                      <span className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/50">
+                        Demo Soon
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Project Content */}
@@ -190,7 +198,7 @@ export default function ProjectsPage() {
                     </div>
                   </div>
 
-                  <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed font-sans mb-4">
+                  <p className="text-xs text-foreground/60 leading-relaxed font-sans mb-4">
                     {project.description}
                   </p>
 
@@ -230,8 +238,11 @@ export default function ProjectsPage() {
         </div>
 
         {/* Open Source Banner */}
-        <div className="mt-16 bg-[#0b0f19] dark:bg-[#111622] text-white rounded-2xl p-10 text-center border border-gray-800/40 dark:border-brand-border/40 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div
+          className="mt-16 text-white rounded-2xl p-10 text-center relative overflow-hidden"
+          style={{ background: "linear-gradient(135deg, #1a3a5c 0%, #0e2540 40%, #0b1e35 100%)" }}
+        >
+          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/15 rounded-full blur-3xl pointer-events-none"></div>
           <div className="relative z-10 max-w-2xl mx-auto space-y-5">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
               Open Source Contributions

@@ -1,9 +1,8 @@
-import ReactLenis from "lenis/react";
 import Homepage from "./Home";
 
 const siteName = "Novarsity";
 const baseURL = "https://novarsity.com";
-const title = "Novarsity - Premium Digital Technology & Creative Studio";
+const title = "Novarsity - Solution for Your Business";
 const description =
   "Novarsity is a creative technology studio building premium websites, mobile applications, secure network infrastructure, graphic branding, and 3D animations.";
 
@@ -25,6 +24,7 @@ export const metadata = {
     "networking infrastructure",
     "3d animation",
     "graphic design",
+    "novarsity",
   ],
   authors: [{ name: "Novarsity Team" }],
   publisher: "Novarsity",
@@ -53,7 +53,7 @@ export const metadata = {
     siteName: siteName,
     images: [
       {
-        url: "/image.webp",
+        url: "/shiroko-up-lift.png",
         width: 1200,
         height: 630,
         alt: "Novarsity - Digital Technology Studio",
@@ -66,21 +66,13 @@ export const metadata = {
     card: "summary_large_image",
     title: title,
     description: description,
-    images: ["/image.webp"],
+    images: ["/shiroko-up-lift.png"],
     creator: "@novarsity",
     site: "@novarsity",
-  },
-  verification: {
-    google: "verification-code",
   },
   category: "technology",
 };
 
 export default function Home() {
-  return (
-    <>
-      <ReactLenis root />
-      <Homepage />
-    </>
-  );
+  return <Homepage />;
 }

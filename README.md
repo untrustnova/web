@@ -1,15 +1,12 @@
-## Hey, Untrustnova is here!! 👋
+## Hey, Novarsity Studio here!! 👋
 
-<img src="/public/icon.svg" width="95" align="right" alt="Untrustnova icon">
+<img src="/public/icon.svg" width="95" align="right" alt="Novarsity icon">
 
-**An independent collective of developers, designers, and engineers** building human-centered digital products.
-What started as a side project has grown into a creative technology studio focused on **reliability**, **clarity**, and the right amount of **curiosity**.
+**Novarsity** is an independent collective of developers, designers, and engineers building human-centered digital products. What started as a side project has grown into a creative technology studio focused on **reliability**, **clarity**, and the right amount of **curiosity**.
 
-We work where **design × engineering × curiosity** meet—turning small ideas into tools that empower people and communities.
-We don’t chase trends or perfection. We chase **learning**—the kind you get when you break something, fix it, and accidentally make it better.
+We work where **design × engineering × curiosity** meet—turning small ideas into tools that empower people and communities. We don't chase trends or perfection. We chase **learning**—the kind you get when you break something, fix it, and accidentally make it better.
 
 > **Studio tagline**: *Where unlikely ideas earn trust—then sometimes explode into masterpieces.*
-> **Original motto (we keep it close):** **“Where Ideas What We Didn't Trust To Success, And Then Suddenly Explode Into Masterpieces.”**
 
 ---
 
@@ -24,9 +21,9 @@ We don’t chase trends or perfection. We chase **learning**—the kind you get 
 
 ### 👥 Founding Team (The Pillars)
 
-* [**Witthayanuraks**](https://github.com/Witthayanuraks) — Head of Untrustnova (PM + HR), Frontend Dev, DevOps.
-* [**Ernestoyoofi**](https://github.com/ernestoyoofi) — Fullstack Dev (JavaScript + Golang), Networking (MikroTik), SysAdmin.
-* [**AndraZero121**](https://github.com/AndraZero121) — Backend Dev (PHP + JavaScript + Golang), DevOps.
+* **Muhammad Harris Maulana Saputra** — Head of Project Management & Frontend Dev.
+* **Diandra Anursa** — Backend & Systems Developer.
+* **Ernesto Yoofi** — Fullstack Developer & Network Architect.
 
 ---
 

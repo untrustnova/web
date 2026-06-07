@@ -70,7 +70,7 @@ Follow the command line settings to configure routing, styles, and linter settin
 3. Utilize responsive images with next/image.
 4. Implement error boundaries and Suspense fallbacks.
     `,
-    author: "Aris Noer Cahya",
+    author: "Muhammad Harris Maulana Saputra",
     authorRole: "Frontend Project Manager & Developer",
     authorBio:
       "Frontend developer specializing in building optimized interfaces with React and Next.js.",
@@ -259,7 +259,7 @@ export default function BlogPostPage() {
 
   return (
     <ErrorBoundary FallbackComponent={ErrorFallback}>
-      <div className="py-20 bg-white relative">
+      <div className="py-20 bg-background relative">
         <div className="absolute inset-0 image-dot opacity-[0.12] -z-10"></div>
 
         <div className="max-w-4xl mx-auto px-6">
@@ -418,7 +418,7 @@ export default function BlogPostPage() {
                   <Link
                     key={tag}
                     href={`/blog?tag=${tag.toLowerCase()}`}
-                    className="px-3 py-1.5 bg-gray-100 text-gray-600 rounded-full text-xs font-semibold hover:bg-gray-200 transition-colors"
+                    className="px-3 py-1.5 bg-brand-gray dark:bg-brand-gray/60 border border-brand-border text-foreground/70 rounded-full text-xs font-semibold hover:bg-primary/10 hover:text-primary hover:border-primary/30 transition-colors"
                   >
                     {tag}
                   </Link>

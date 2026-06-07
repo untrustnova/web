@@ -1,49 +1,75 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 
+/* ─── Light Mode ────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #0b0f19;
-  --brand-black: #0b0f19;
-  --brand-gray: #f4f6f8;
-  --brand-border: #e4e7ec;
-  --primary-light: #e6efff;
+  --background: #f8fafc;
+  --foreground: #111111;
+  --brand-black: #111111;
+  --brand-gray: #eef6fb;
+  --brand-border: #c9e5f4;
+  --primary: #3fb7eb;
+  --primary-hover: #28a3d6;
+  --primary-light: #e0f2fc;
+  --secondary: #65b3d7;
+  --accent: #9fcef8;
+  --muted: #666666;
+  --surface-dark: #0b1e2e;
+  --surface-cta: #0d2035;
+
+  --font-mono:
+    var(--font-jetbrains-mono), var(--font-geist-mono), ui-monospace, monospace;
 }
 
+/* ─── Dark Mode ─────────────────────────────────────────────── */
 :root.dark {
-  --background: #080b11;
-  --foreground: #f4f6f8;
-  --brand-black: #ffffff;
-  --brand-gray: #111622;
-  --brand-border: #1e283b;
-  --primary-light: #001f5c;
+  --background: #0c1520;
+  --foreground: #e8f0f7;
+  --brand-black: #e8f0f7;
+  --brand-gray: #121e2b;
+  --brand-border: #1a3048;
+  --primary-light: rgba(63, 183, 235, 0.12);
+  --muted: #8ba8bf;
+  --surface-dark: #081422;
+  --surface-cta: #0a1829;
 }
 
+/* ─── Tailwind Theme Tokens ─────────────────────────────────── */
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-poppins), var(--font-inter), sans-serif;
   --font-heading: var(--font-poppins), sans-serif;
   --font-body: var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
-  --color-primary: #0052ff;
-  --color-primary-hover: #003eb3;
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-light: var(--primary-light);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
   --color-brand-black: var(--brand-black);
-  --color-brand-dark: #0b0f19;
+  --color-brand-dark: #0b1e2e;
   --color-brand-gray: var(--brand-gray);
   --color-brand-border: var(--brand-border);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-cta: var(--surface-cta);
 }
 
+/* ─── Dot Background Pattern ────────────────────────────────── */
 .image-dot {
-  background-image: radial-gradient(#e4e7e9 1px, transparent 1px);
-  background-size: 16px 16px;
+  background-image: radial-gradient(var(--brand-border) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
 
-:root.dark .image-dot {
-  background-image: radial-gradient(#1e283b 1px, transparent 1px);
+@media (max-width: 640px) {
+  .image-dot {
+    display: none;
+  }
 }
 
+/* ─── Base Body Styles ──────────────────────────────────────── */
 body {
   background: var(--background);
   color: var(--foreground);
@@ -54,23 +80,35 @@ body {
     border-color 0.3s ease;
 }
 
-/* Custom Scrollbar */
+/* ─── Custom Scrollbar ──────────────────────────────────────── */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #ffffff;
+  background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: #e4e7ec;
+  background: var(--brand-border);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #cbd5e1;
+  background: var(--secondary);
 }
 
-/* Infinite Marquee */
+/* ─── Reduced Motion ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Infinite Marquee ──────────────────────────────────────── */
 @keyframes marquee {
   0% {
     transform: translateX(0%);
@@ -90,4 +128,22 @@ body {
   display: flex;
   width: max-content;
   animation: marquee 30s linear infinite reverse;
+}
+
+/* ─── Skip Navigation (Accessibility) ──────────────────────── */
+.skip-nav {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.5rem 1rem;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 0 0 0.5rem 0.5rem;
+  transition: top 0.2s;
+}
+.skip-nav:focus {
+  top: 0;
 }

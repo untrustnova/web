@@ -5,7 +5,8 @@ export const translations = {
       resources: "Resources",
       legalInfo: "Legal Info",
       stayUpdated: "Stay Updated",
-      subscribeDesc: "Subscribe to get latest framework updates and system design audits.",
+      subscribeDesc:
+        "Subscribe to get latest framework updates and system design audits.",
       subscribeBtn: "Subscribe",
       subscribePlaceholder: "email@example.com",
       copyright: "All rights reserved.",
@@ -17,57 +18,67 @@ export const translations = {
       aboutUs: "About Us",
       discussProject: "Discuss Your Project",
       viewPortfolio: "View Portfolio",
-      footerDesc: "A modern digital technology studio building reliable, highly functional websites, mobile applications, and creative visual products. Where design meets engineering."
+      footerDesc:
+        "A modern digital technology studio building reliable, highly functional websites, mobile applications, and creative visual products. Where design meets engineering.",
     },
     home: {
       vibe: "Where unlikely ideas earn trust—then sometimes explode into masterpieces.",
       heroTitle: "Where Design ×\nEngineering ×\nCuriosity Meet",
-      heroDesc: "is an independent collective turning \"what ifs\" into reliable, human-centered digital products. We don't chase trends; we chase learning.",
-      heroPhilosophy: "Our philosophy is simple: Ship small, break things, fix them, and learn.",
+      heroDesc:
+        'is an independent collective turning "what ifs" into reliable, human-centered digital products. We don\'t chase trends; we chase learning.',
+      heroPhilosophy:
+        "Our philosophy is simple: Ship small, break things, fix them, and learn.",
       aboutTitle: "A Small Team with\nDiverse Digital Talents",
-      aboutDesc1: "We are a tight-knit collective of developers, designers, and systems engineers. Working from a foundation of intense curiosity and precise engineering, we build products that solve real-world problems.",
-      aboutDesc2: "Our journey is defined by constant learning, technical experimentation, and shifting unlikely ideas into highly trusted digital solutions.",
+      aboutDesc1:
+        "We are a tight-knit collective of developers, designers, and systems engineers. Working from a foundation of intense curiosity and precise engineering, we build products that solve real-world problems.",
+      aboutDesc2:
+        "Our journey is defined by constant learning, technical experimentation, and shifting unlikely ideas into highly trusted digital solutions.",
       partnersSubtitle: "Collaborations",
       partnersTitle: "Our Partners & Sponsored",
-      partnersDesc: "We work alongside modern tech platforms, design systems, and academic sponsors to deliver quality assets.",
+      partnersDesc:
+        "We work alongside modern tech platforms, design systems, and academic sponsors to deliver quality assets.",
       servicesSubtitle: "Core Competencies",
       servicesTitle: "Solutions Engineered\nfor the Modern Web",
-      servicesDesc: "We design and engineer bespoke systems from high-performance Next.js architectures to secure network infrastructures, robust database routing, and creative 3D assets.",
+      servicesDesc:
+        "We design and engineer bespoke systems from high-performance Next.js architectures to secure network infrastructures, robust database routing, and creative 3D assets.",
       servicesBtn: "Explore all services",
       pricingSubtitle: "Rates & Packages",
       pricingTitle: "Project Rates Preview",
-      pricingDesc: "Transparent pricing models tailored for startups and businesses. Switch currencies below to preview estimated project costs.",
+      pricingDesc:
+        "Transparent pricing models tailored for startups and businesses. Switch currencies below to preview estimated project costs.",
       pricingBtn: "View detailed pricing roadmap",
       teamSubtitle: "Behind the Screens",
       teamTitle: "Our Founding Pillars",
-      teamDesc: "A cohesive engineering and design collective working under a unified methodology to bring ideas into clean, functional codebases.",
+      teamDesc:
+        "A cohesive engineering and design collective working under a unified methodology to bring ideas into clean, functional codebases.",
       teamBtn: "Meet the full team",
       ctaTitle: "Ready to Innovate with Novarsity?",
-      ctaDesc: "We specialize in custom web architectures, responsive mobile systems, secure networks, 3D modeling, and brand assets. Let's co-create a product that drives efficiency.",
+      ctaDesc:
+        "We specialize in custom web architectures, responsive mobile systems, secure networks, 3D modeling, and brand assets. Let's co-create a product that drives efficiency.",
       ctaBtn: "Contact Us Now",
       ctaDiscord: "Join Our Discord",
       timeline: [
         {
           date: "10 May 2025",
           title: "Untrustnova Formed as a Small Community",
-          desc: "Our journey started from a shared curiosity to explore new tech pipelines and build independent side projects focused on raw code quality and utility."
+          desc: "Our journey started from a shared curiosity to explore new tech pipelines and build independent side projects focused on raw code quality and utility.",
         },
         {
           date: "10 November 2025",
           title: "Began Professional Operations",
-          desc: "We started taking on real-world challenges, tackling client projects, and consolidating our distributed software engineering workflow."
+          desc: "We started taking on real-world challenges, tackling client projects, and consolidating our distributed software engineering workflow.",
         },
         {
           date: "5 March 2026",
           title: "Rebranding to Novarsity & Structuring",
-          desc: "We rebranded our commercial services to Novarsity to focus strictly on custom Web Development, while Untrustnova remains active as our open community space."
+          desc: "We rebranded our commercial services to Novarsity to focus strictly on custom Web Development, while Untrustnova remains active as our open community space.",
         },
         {
           date: "Present Day",
           title: "Ongoing Growth & Client Success",
-          desc: "We continue to collaborate, expand our system engineering capabilities, and deliver premium digital systems for clients globally."
-        }
-      ]
+          desc: "We continue to collaborate, expand our system engineering capabilities, and deliver premium digital systems for clients globally.",
+        },
+      ],
     },
     services: {
       subtitle: "Capabilities",
@@ -76,7 +87,8 @@ export const translations = {
       activeFocus: "Active Focus",
       futureExpansion: "Soon",
       ctaTitle: "Ready to Build Your Product?",
-      ctaDesc: "Whether you need a performant React app, a robust database pipeline, secure networking layouts, or low-poly 3D models, we have the tools to make it happen.",
+      ctaDesc:
+        "Whether you need a performant React app, a robust database pipeline, secure networking layouts, or low-poly 3D models, we have the tools to make it happen.",
       ctaBtn: "Discuss Your Project",
       list: [
         {
@@ -86,9 +98,9 @@ export const translations = {
             "Next.js & React Frameworks",
             "Laravel & Golang Backend Integration",
             "Wordpress Custom CMS Setup",
-            "Performance & SEO Optimization"
+            "Performance & SEO Optimization",
           ],
-          active: true
+          active: true,
         },
         {
           title: "App Development",
@@ -97,9 +109,9 @@ export const translations = {
             "Cross-platform React Native",
             "Android & iOS Deployments",
             "Interactive UI Mockups",
-            "Offline-first Sync & Database Support"
+            "Offline-first Sync & Database Support",
           ],
-          active: false
+          active: false,
         },
         {
           title: "Networking & Infrastructure",
@@ -108,9 +120,9 @@ export const translations = {
             "Secure Cloud Deployments",
             "Infrastructure Automation (IaC)",
             "High Availability & Failovers",
-            "Network Design & Security Audits"
+            "Network Design & Security Audits",
           ],
-          active: false
+          active: false,
         },
         {
           title: "Graphic Design & UI/UX",
@@ -119,9 +131,9 @@ export const translations = {
             "Figma UI Prototyping & Design Systems",
             "Adobe Photoshop & Illustrator Assets",
             "CorelDraw Layouts & Print Assets",
-            "Brand Identity & Visual Logos"
+            "Brand Identity & Visual Logos",
           ],
-          active: false
+          active: false,
         },
         {
           title: "Content Creation",
@@ -130,9 +142,9 @@ export const translations = {
             "Adobe Premiere Video Editing",
             "Social Media Content Strategies",
             "Technical Writing & Copywriting",
-            "Motion Graphics & Promotional Material"
+            "Motion Graphics & Promotional Material",
           ],
-          active: false
+          active: false,
         },
         {
           title: "3D Modeling & Animation",
@@ -141,11 +153,11 @@ export const translations = {
             "Blender 3D Asset Modeling & Renders",
             "Realistic Materials & Shading",
             "Interactive Web 3D Assets (Three.js)",
-            "High-Fidelity Animations & Video Loops"
+            "High-Fidelity Animations & Video Loops",
           ],
-          active: false
-        }
-      ]
+          active: false,
+        },
+      ],
     },
     pricing: {
       subtitle: "Pricing",
@@ -170,8 +182,10 @@ export const translations = {
       ctaEnterprise: "Request Enterprise Quote",
       ctaNormal: "Select Package",
       roadmapTitle: "Category Roadmap",
-      roadmapDesc: "We are currently focusing 100% of our capacity on delivering premium custom Web Development. This category will become available soon.",
-      roadmapContact: "Need this service custom-tailored right now? Get in touch and let's discuss details.",
+      roadmapDesc:
+        "We are currently focusing 100% of our capacity on delivering premium custom Web Development. This category will become available soon.",
+      roadmapContact:
+        "Need this service custom-tailored right now? Get in touch and let's discuss details.",
       roadmapBtn: "Contact Us for Custom Orders",
       categories: [
         { id: "web", label: "Web Dev" },
@@ -179,7 +193,7 @@ export const translations = {
         { id: "it", label: "Networking & IT" },
         { id: "design", label: "Graphic & UI/UX" },
         { id: "content", label: "Content Creation" },
-        { id: "animation", label: "3D Animation" }
+        { id: "animation", label: "3D Animation" },
       ],
       plans: {
         web: [
@@ -193,10 +207,10 @@ export const translations = {
               "Responsive Mobile/Desktop Layout",
               "Tailwind CSS v4 / Custom Styling",
               "Basic SEO Meta Optimization",
-              "1 Week Deployment Support"
+              "1 Week Deployment Support",
             ],
             cta: "Order Landing Page",
-            popular: false
+            popular: false,
           },
           {
             name: "Best Seller",
@@ -208,10 +222,10 @@ export const translations = {
               "Wordpress Custom Theme/Backend Integration",
               "Custom Design System Integration",
               "Advanced SEO & Performance Audit",
-              "1 Month Continuous Support"
+              "1 Month Continuous Support",
             ],
             cta: "Build My Business Site",
-            popular: true
+            popular: true,
           },
           {
             name: "Enterprise",
@@ -223,11 +237,11 @@ export const translations = {
               "Secure Database & Admin Dashboard",
               "Custom REST/GraphQL API Integration",
               "Payment Gateway & Auth Configuration",
-              "3 Months Maintenance Warranty"
+              "3 Months Maintenance Warranty",
             ],
             cta: "Request Enterprise Quote",
-            popular: false
-          }
+            popular: false,
+          },
         ],
         app: [
           {
@@ -240,10 +254,10 @@ export const translations = {
               "Single Platform (Android or iOS)",
               "Static Content & UI Layouts",
               "Simple Native Device Navigation",
-              "Play Store or App Store Submission"
+              "Play Store or App Store Submission",
             ],
             cta: "Build Mobile Shell",
-            popular: false
+            popular: false,
           },
           {
             name: "Best Seller",
@@ -255,10 +269,10 @@ export const translations = {
               "Dynamic REST API & State Integration",
               "Custom User Profiles & Data Sync",
               "Push Notifications & Offline Support",
-              "1 Month Support & App Store Submission"
+              "1 Month Support & App Store Submission",
             ],
             cta: "Launch Mobile App",
-            popular: true
+            popular: true,
           },
           {
             name: "Enterprise",
@@ -270,11 +284,11 @@ export const translations = {
               "Real-time Data Sync & WebSockets",
               "Secure Biometric Auth Integrations",
               "Custom Backend Microservices API",
-              "3 Months Production Warranty"
+              "3 Months Production Warranty",
             ],
             cta: "Request Enterprise Quote",
-            popular: false
-          }
+            popular: false,
+          },
         ],
         it: [
           {
@@ -287,10 +301,10 @@ export const translations = {
               "Server Logs & CPU Bottleneck Scans",
               "Basic Firewall Rules Evaluation",
               "Recommendations & Action Reports",
-              "1 Week Security Consulting"
+              "1 Week Security Consulting",
             ],
             cta: "Order Network Audit",
-            popular: false
+            popular: false,
           },
           {
             name: "Best Seller",
@@ -302,10 +316,10 @@ export const translations = {
               "Dockerization & Container Builds",
               "SSL & Reverse Proxy Setup",
               "Automated System Backups & Alerts",
-              "1 Month System Administration Support"
+              "1 Month System Administration Support",
             ],
             cta: "Deploy Infrastructure",
-            popular: true
+            popular: true,
           },
           {
             name: "Enterprise",
@@ -317,11 +331,11 @@ export const translations = {
               "Multi-Region Database Replications",
               "CI/CD Pipeline Configurations",
               "MikroTik & Cisco Core Networking",
-              "3 Months Administration Warranty"
+              "3 Months Administration Warranty",
             ],
             cta: "Request Enterprise Quote",
-            popular: false
-          }
+            popular: false,
+          },
         ],
         design: [
           {
@@ -334,10 +348,10 @@ export const translations = {
               "Social Media Image Templates",
               "Clean Material Palettes & Typography",
               "Figma Asset Hand-off Files",
-              "3 Layout Revisions"
+              "3 Layout Revisions",
             ],
             cta: "Order Asset Pack",
-            popular: false
+            popular: false,
           },
           {
             name: "Best Seller",
@@ -349,10 +363,10 @@ export const translations = {
               "High-Fidelity Responsive Web mockups",
               "Figma Interactive Prototypes",
               "Custom SVG Vectors & Icons",
-              "1 Month Design Consultation"
+              "1 Month Design Consultation",
             ],
             cta: "Select Brand Identity Pack",
-            popular: true
+            popular: true,
           },
           {
             name: "Enterprise",
@@ -364,11 +378,11 @@ export const translations = {
               "Interactive App Interface Systems",
               "Unlimited Revision Iterations",
               "Custom Renders & Creative Visuals",
-              "3 Months Continuous Support"
+              "3 Months Continuous Support",
             ],
             cta: "Request Custom System Design",
-            popular: false
-          }
+            popular: false,
+          },
         ],
         content: [
           {
@@ -381,10 +395,10 @@ export const translations = {
               "Color Grading & Basic Subtitles",
               "Technical Article or Blog Draft",
               "Ready-to-Post Asset Format",
-              "2 Edits Revision Runs"
+              "2 Edits Revision Runs",
             ],
             cta: "Order Short Video",
-            popular: false
+            popular: false,
           },
           {
             name: "Best Seller",
@@ -396,10 +410,10 @@ export const translations = {
               "Motion Graphics & Intro/Outro Cards",
               "Copywriting & Content Outline",
               "Multi-Channel Publishing Templates",
-              "1 Month Copywriting & Editing Support"
+              "1 Month Copywriting & Editing Support",
             ],
             cta: "Order Video Campaign",
-            popular: true
+            popular: true,
           },
           {
             name: "Enterprise",
@@ -411,11 +425,11 @@ export const translations = {
               "Full-scale Copywriting & Press Material",
               "Custom Motion Graphics & Promos",
               "Content Optimization Analytics",
-              "3 Months Continuous Support"
+              "3 Months Continuous Support",
             ],
             cta: "Request Custom Content Plan",
-            popular: false
-          }
+            popular: false,
+          },
         ],
         animation: [
           {
@@ -428,10 +442,10 @@ export const translations = {
               "Basic Material & Shading Textures",
               "High-Res 3D Image Renders",
               "Blender/glTF Hand-off Formats",
-              "2 Model Revisions"
+              "2 Model Revisions",
             ],
             cta: "Order 3D Model",
-            popular: false
+            popular: false,
           },
           {
             name: "Best Seller",
@@ -443,10 +457,10 @@ export const translations = {
               "High-Fidelity Textures & Shaders",
               "Interactive Web Asset Exports",
               "10-second Animated Video Loops",
-              "1 Month 3D Assets Support"
+              "1 Month 3D Assets Support",
             ],
             cta: "Order Detailed 3D Assets",
-            popular: true
+            popular: true,
           },
           {
             name: "Enterprise",
@@ -458,13 +472,13 @@ export const translations = {
               "Complex Character & Mechanism Models",
               "High-Fidelity Promo Video Animation",
               "Virtual Product Interactive Catalogs",
-              "3 Months Continuous Support"
+              "3 Months Continuous Support",
             ],
             cta: "Request Custom 3D Project",
-            popular: false
-          }
-        ]
-      }
+            popular: false,
+          },
+        ],
+      },
     },
     projects: {
       subtitle: "Showcase",
@@ -478,7 +492,8 @@ export const translations = {
       githubBtn: "View Source",
       liveBtn: "Launch Live",
       bannerTitle: "Committed to Open Source",
-      bannerDesc: "We build tooling ecosystems to help developer workflows, from lightweight frameworks to database synchronization utilities.",
+      bannerDesc:
+        "We build tooling ecosystems to help developer workflows, from lightweight frameworks to database synchronization utilities.",
       bannerBtn: "View GitHub Collective",
       categories: [
         { id: "all", label: "All Projects" },
@@ -486,35 +501,35 @@ export const translations = {
         { id: "apps", label: "Mobile Apps" },
         { id: "networking", label: "Networking & IT" },
         { id: "design", label: "UI/UX Design" },
-        { id: "3d", label: "3D Animations" }
+        { id: "3d", label: "3D Animations" },
       ],
       list: [
         {
           id: 1,
           title: "Novarsity Web Framework",
-          desc: "A high-performance boilerplate and component setup optimized for React, Next.js, and Tailwind CSS v4 deployments."
+          desc: "A high-performance boilerplate and component setup optimized for React, Next.js, and Tailwind CSS v4 deployments.",
         },
         {
           id: 2,
           title: "Enterprise Core Network Architectures",
-          desc: "Automated network setups using Terraform and Cloud Core networks designed for high availability and failover."
+          desc: "Automated network setups using Terraform and Cloud Core networks designed for high availability and failover.",
         },
         {
           id: 3,
           title: "Sleek UI Design Token System",
-          desc: "A design system built to bridge the gap between creative Figma drafts and codebases via structured design tokens."
+          desc: "A design system built to bridge the gap between creative Figma drafts and codebases via structured design tokens.",
         },
         {
           id: 4,
           title: "3D Assets Explorer",
-          desc: "A web-based 3D renderer allowing real-time previews of custom low-poly models built for web and mobile game engines."
+          desc: "A web-based 3D renderer allowing real-time previews of custom low-poly models built for web and mobile game engines.",
         },
         {
           id: 5,
           title: "Novarsity Mobile Shell",
-          desc: "A highly modular React Native application shell featuring clean state management and offline-first database synchronizations."
-        }
-      ]
+          desc: "A highly modular React Native application shell featuring clean state management and offline-first database synchronizations.",
+        },
+      ],
     },
     team: {
       subtitle: "Our Crew",
@@ -522,22 +537,23 @@ export const translations = {
       desc: "A cohesive group of developers and administrators working under a unified methodology to deliver digital solutions.",
       expertiseTitle: "Expertise",
       bannerTitle: "Looking for a Creative Partner?",
-      bannerDesc: "We work together to ensure your backend architectures sync with beautiful frontend mockups and reliable network pipelines. Discuss your ideas with us.",
+      bannerDesc:
+        "We work together to ensure your backend architectures sync with beautiful frontend mockups and reliable network pipelines. Discuss your ideas with us.",
       bannerBtn: "Get in Touch",
       members: {
-        "Aris Noer Cahya": {
+        "Muhammad Harris Maulana Saputra": {
           role: "Head of Project Management & PM",
-          bio: "Coordinates project timelines, handles client communications, and structures frontend React and Next.js interfaces with optimal user flows."
+          bio: "Coordinates project timelines, handles client communications, and structures frontend React and Next.js interfaces with optimal user flows.",
         },
         "Diandra Anursa": {
           role: "Backend & Systems Developer",
-          bio: "Orchestrates database queries, configures microservice communication protocols, writes high-performance APIs, and maintains DevOps pipelines."
+          bio: "Orchestrates database queries, configures microservice communication protocols, writes high-performance APIs, and maintains DevOps pipelines.",
         },
         "Ernesto Yoofi": {
           role: "Fullstack Developer & Network Architect",
-          bio: "Designs full-stack integrations, handles system configurations, drafts networking diagrams, and manages server security and routing tables."
-        }
-      }
+          bio: "Designs full-stack integrations, handles system configurations, drafts networking diagrams, and manages server security and routing tables.",
+        },
+      },
     },
     contact: {
       subtitle: "Get In Touch",
@@ -551,28 +567,31 @@ export const translations = {
       placeholderName: "Your Name",
       placeholderEmail: "email@example.com",
       placeholderPhone: "+62 812-3456-7890",
-      placeholderMessage: "Describe your project scope, requirements, or inquiries...",
+      placeholderMessage:
+        "Describe your project scope, requirements, or inquiries...",
       submitting: "Sending message...",
       submitBtn: "Send Message",
-      successMsg: "Thank you for your message! We will get back to you shortly.",
+      successMsg:
+        "Thank you for your message! We will get back to you shortly.",
       faqTitle: "Frequently Asked Questions",
       faqSubtitle: "FAQs",
-      faqDesc: "Here are common answers about our project cycles, capability scopes, and pricing structure.",
+      faqDesc:
+        "Here are common answers about our project cycles, capability scopes, and pricing structure.",
       faqs: [
         {
           q: "What digital services do you specialize in?",
-          a: "We specialize in custom website development (Next.js/React), mobile app development (React Native), network architectures, cloud hosting layouts, graphic branding, and 3D animations."
+          a: "We specialize in custom website development (Next.js/React), mobile app development (React Native), network architectures, cloud hosting layouts, graphic branding, and 3D animations.",
         },
         {
           q: "How long does a typical web project take?",
-          a: "A standard corporate portfolio website takes approximately 2 to 4 weeks from design draft to server deployment. Custom applications and databases with extensive dashboards may take 6 to 12 weeks."
+          a: "A standard corporate portfolio website takes approximately 2 to 4 weeks from design draft to server deployment. Custom applications and databases with extensive dashboards may take 6 to 12 weeks.",
         },
         {
           q: "Do you offer server hosting and network maintenance?",
-          a: "Yes, we design secure network systems, configure servers, manage databases, and offer ongoing monitoring and support packages to keep your infrastructure online."
-        }
-      ]
-    }
+          a: "Yes, we design secure network systems, configure servers, manage databases, and offer ongoing monitoring and support packages to keep your infrastructure online.",
+        },
+      ],
+    },
   },
   id: {
     common: {
@@ -580,7 +599,8 @@ export const translations = {
       resources: "Sumber Daya",
       legalInfo: "Informasi Hukum",
       stayUpdated: "Tetap Terhubung",
-      subscribeDesc: "Berlangganan untuk mendapatkan pembaruan framework dan audit desain sistem terbaru.",
+      subscribeDesc:
+        "Berlangganan untuk mendapatkan pembaruan framework dan audit desain sistem terbaru.",
       subscribeBtn: "Berlangganan",
       subscribePlaceholder: "email@contoh.com",
       copyright: "Hak cipta dilindungi undang-undang.",
@@ -592,57 +612,67 @@ export const translations = {
       aboutUs: "Tentang Kami",
       discussProject: "Diskusikan Proyek Anda",
       viewPortfolio: "Lihat Portofolio",
-      footerDesc: "Studio teknologi digital modern yang membangun situs web andal dan fungsional, aplikasi seluler, serta produk visual kreatif. Tempat desain bertemu rekayasa."
+      footerDesc:
+        "Studio teknologi digital modern yang membangun situs web andal dan fungsional, aplikasi seluler, serta produk visual kreatif. Tempat desain bertemu rekayasa.",
     },
     home: {
       vibe: "Di mana ide-ide yang awalnya diragukan berujung dipercaya—lalu terkadang meledak menjadi mahakarya.",
       heroTitle: "Di Mana Desain ×\nRekayasa ×\nKeingintahuan Bertemu",
-      heroDesc: "adalah kolektif independen yang mengubah \"bagaimana jika\" menjadi produk digital yang andal dan berpusat pada manusia. Kami tidak mengejar tren; kami mengejar pembelajaran.",
-      heroPhilosophy: "Filosofi kami sederhana: Kirim cepat, buat perubahan, perbaiki, dan pelajari.",
+      heroDesc:
+        'adalah kolektif independen yang mengubah "bagaimana jika" menjadi produk digital yang andal dan berpusat pada manusia. Kami tidak mengejar tren; kami mengejar pembelajaran.',
+      heroPhilosophy:
+        "Filosofi kami sederhana: Kirim cepat, buat perubahan, perbaiki, dan pelajari.",
       aboutTitle: "Tim Kecil dengan\nBeragam Bakat Digital",
-      aboutDesc1: "Kami adalah kolektif erat yang terdiri dari pengembang, desainer, dan insinyur sistem. Bekerja dari landasan keingintahuan yang tinggi dan rekayasa yang presisi, kami membangun produk untuk memecahkan masalah nyata.",
-      aboutDesc2: "Perjalanan kami ditentukan oleh pembelajaran terus-menerus, eksperimen teknis, dan mengubah ide-ide tak terduga menjadi solusi digital yang andal.",
+      aboutDesc1:
+        "Kami adalah kolektif erat yang terdiri dari pengembang, desainer, dan insinyur sistem. Bekerja dari landasan keingintahuan yang tinggi dan rekayasa yang presisi, kami membangun produk untuk memecahkan masalah nyata.",
+      aboutDesc2:
+        "Perjalanan kami ditentukan oleh pembelajaran terus-menerus, eksperimen teknis, dan mengubah ide-ide tak terduga menjadi solusi digital yang andal.",
       partnersSubtitle: "Kolaborasi",
       partnersTitle: "Mitra & Sponsor Kami",
-      partnersDesc: "Kami bekerja sama dengan platform teknologi modern, sistem desain, dan sponsor akademis untuk menghadirkan aset berkualitas.",
+      partnersDesc:
+        "Kami bekerja sama dengan platform teknologi modern, sistem desain, dan sponsor akademis untuk menghadirkan aset berkualitas.",
       servicesSubtitle: "Kompetensi Utama",
       servicesTitle: "Solusi Direkayasa\nuntuk Web Modern",
-      servicesDesc: "Kami merancang dan membangun sistem kustom mulai dari arsitektur Next.js berkinerja tinggi hingga infrastruktur jaringan yang aman, perutean database yang andal, dan aset 3D kreatif.",
+      servicesDesc:
+        "Kami merancang dan membangun sistem kustom mulai dari arsitektur Next.js berkinerja tinggi hingga infrastruktur jaringan yang aman, perutean database yang andal, dan aset 3D kreatif.",
       servicesBtn: "Jelajahi semua layanan",
       pricingSubtitle: "Tarif & Paket",
       pricingTitle: "Gambaran Tarif Proyek",
-      pricingDesc: "Model harga transparan yang disesuaikan untuk startup dan bisnis. Ubah mata uang di bawah untuk melihat perkiraan biaya proyek.",
+      pricingDesc:
+        "Model harga transparan yang disesuaikan untuk startup dan bisnis. Ubah mata uang di bawah untuk melihat perkiraan biaya proyek.",
       pricingBtn: "Lihat peta jalan harga detail",
       teamSubtitle: "Di Balik Layar",
       teamTitle: "Pilar Pendiri Kami",
-      teamDesc: "Kolektif rekayasa dan desain yang solid, bekerja di bawah satu metodologi terpadu untuk mewujudkan ide menjadi kode yang bersih dan fungsional.",
+      teamDesc:
+        "Kolektif rekayasa dan desain yang solid, bekerja di bawah satu metodologi terpadu untuk mewujudkan ide menjadi kode yang bersih dan fungsional.",
       teamBtn: "Lihat tim lengkap",
       ctaTitle: "Siap Berinovasi dengan Novarsity?",
-      ctaDesc: "Kami berspesialisasi dalam arsitektur web kustom, sistem seluler responsif, jaringan aman, pemodelan 3D, dan aset merek. Mari berkolaborasi membangun produk yang efisien.",
+      ctaDesc:
+        "Kami berspesialisasi dalam arsitektur web kustom, sistem seluler responsif, jaringan aman, pemodelan 3D, dan aset merek. Mari berkolaborasi membangun produk yang efisien.",
       ctaBtn: "Hubungi Kami Sekarang",
       ctaDiscord: "Gabung Discord Kami",
       timeline: [
         {
           date: "10 Mei 2025",
           title: "Untrustnova Dibentuk Sebagai Komunitas Kecil",
-          desc: "Perjalanan kami dimulai dari ketertarikan bersama untuk mengeksplorasi teknologi baru dan membangun proyek sampingan independen yang fokus pada kualitas kode serta kegunaan nyata."
+          desc: "Perjalanan kami dimulai dari ketertarikan bersama untuk mengeksplorasi teknologi baru dan membangun proyek sampingan independen yang fokus pada kualitas kode serta kegunaan nyata.",
         },
         {
           date: "10 November 2025",
           title: "Mulai Beroperasi Secara Profesional",
-          desc: "Kami mulai mengambil tantangan nyata, menangani proyek klien pertama kami, dan mengonsolidasikan alur kerja pengembangan perangkat lunak terdistribusi kami."
+          desc: "Kami mulai mengambil tantangan nyata, menangani proyek klien pertama kami, dan mengonsolidasikan alur kerja pengembangan perangkat lunak terdistribusi kami.",
         },
         {
           date: "5 Maret 2026",
           title: "Rebranding Menjadi Novarsity & Membagi Struktur",
-          desc: "Kami melakukan rebranding layanan komersial kami menjadi Novarsity untuk fokus sepenuhnya pada Web Development, sementara Untrustnova tetap berjalan aktif sebagai wadah komunitas terbuka."
+          desc: "Kami melakukan rebranding layanan komersial kami menjadi Novarsity untuk fokus sepenuhnya pada Web Development, sementara Untrustnova tetap berjalan aktif sebagai wadah komunitas terbuka.",
         },
         {
           date: "Sampai Sekarang",
           title: "Terus Berlanjut & Berkembang",
-          desc: "Kami terus berkolaborasi, memperluas wawasan keahlian kami di bidang rekayasa sistem, dan siap menciptakan solusi digital premium bagi klien-klien kami."
-        }
-      ]
+          desc: "Kami terus berkolaborasi, memperluas wawasan keahlian kami di bidang rekayasa sistem, dan siap menciptakan solusi digital premium bagi klien-klien kami.",
+        },
+      ],
     },
     services: {
       subtitle: "Kemampuan",
@@ -651,7 +681,8 @@ export const translations = {
       activeFocus: "Fokus Aktif",
       futureExpansion: "Segera",
       ctaTitle: "Siap Membangun Produk Anda?",
-      ctaDesc: "Baik Anda memerlukan aplikasi React berkinerja tinggi, jaringan database yang kuat, tata letak infrastruktur aman, atau model 3D low-poly, kami memiliki alat untuk mewujudkannya.",
+      ctaDesc:
+        "Baik Anda memerlukan aplikasi React berkinerja tinggi, jaringan database yang kuat, tata letak infrastruktur aman, atau model 3D low-poly, kami memiliki alat untuk mewujudkannya.",
       ctaBtn: "Diskusikan Proyek Anda",
       list: [
         {
@@ -661,9 +692,9 @@ export const translations = {
             "Framework Next.js & React",
             "Integrasi Backend Laravel & Golang",
             "Setup CMS Kustom Wordpress",
-            "Optimasi Performa & SEO Web"
+            "Optimasi Performa & SEO Web",
           ],
-          active: true
+          active: true,
         },
         {
           title: "Pengembangan Aplikasi",
@@ -672,9 +703,9 @@ export const translations = {
             "React Native Lintas Platform",
             "Penyebaran Aplikasi Android & iOS",
             "Mockup Antarmuka Interaktif",
-            "Sinkronisasi Offline & Database Lokal"
+            "Sinkronisasi Offline & Database Lokal",
           ],
-          active: false
+          active: false,
         },
         {
           title: "Jaringan & Infrastruktur",
@@ -683,9 +714,9 @@ export const translations = {
             "Penyebaran Cloud yang Aman",
             "Otomatisasi Infrastruktur (IaC)",
             "Ketersediaan Tinggi & Failovers",
-            "Desain Jaringan & Audit Keamanan"
+            "Desain Jaringan & Audit Keamanan",
           ],
-          active: false
+          active: false,
         },
         {
           title: "Desain Grafis & UI/UX",
@@ -694,9 +725,9 @@ export const translations = {
             "Prototipe UI Figma & Sistem Desain",
             "Aset Desain Adobe Photoshop & Illustrator",
             "Tata Letak CorelDraw & Aset Cetak",
-            "Identitas Merek & Desain Logo Visual"
+            "Identitas Merek & Desain Logo Visual",
           ],
-          active: false
+          active: false,
         },
         {
           title: "Kreasi Konten",
@@ -705,9 +736,9 @@ export const translations = {
             "Edit Video Adobe Premiere",
             "Strategi Konten Media Sosial",
             "Penulisan Teknis & Copywriting",
-            "Grafis Gerak & Materi Promosi"
+            "Grafis Gerak & Materi Promosi",
           ],
-          active: false
+          active: false,
         },
         {
           title: "Pemodelan 3D & Animasi",
@@ -716,11 +747,11 @@ export const translations = {
             "Model Aset 3D Blender & Renders",
             "Tekstur & Shading Material Realistis",
             "Aset 3D Web Interaktif (Three.js)",
-            "Animasi Presisi Tinggi & Loop Video"
+            "Animasi Presisi Tinggi & Loop Video",
           ],
-          active: false
-        }
-      ]
+          active: false,
+        },
+      ],
     },
     pricing: {
       subtitle: "Tarif",
@@ -745,8 +776,10 @@ export const translations = {
       ctaEnterprise: "Hubungi Kami Untuk Penawaran",
       ctaNormal: "Pilih Paket",
       roadmapTitle: "Peta Jalan Kategori",
-      roadmapDesc: "Saat ini kami memfokuskan 100% kapasitas kami untuk menghadirkan Pengembangan Website kustom premium. Kategori ini akan segera tersedia.",
-      roadmapContact: "Butuh layanan ini dirancang khusus sekarang juga? Hubungi kami dan mari diskusikan detailnya.",
+      roadmapDesc:
+        "Saat ini kami memfokuskan 100% kapasitas kami untuk menghadirkan Pengembangan Website kustom premium. Kategori ini akan segera tersedia.",
+      roadmapContact:
+        "Butuh layanan ini dirancang khusus sekarang juga? Hubungi kami dan mari diskusikan detailnya.",
       roadmapBtn: "Hubungi Kami Untuk Pesanan Kustom",
       categories: [
         { id: "web", label: "Web Dev" },
@@ -754,7 +787,7 @@ export const translations = {
         { id: "it", label: "Jaringan & IT" },
         { id: "design", label: "Grafis & UI/UX" },
         { id: "content", label: "Kreasi Konten" },
-        { id: "animation", label: "Animasi 3D" }
+        { id: "animation", label: "Animasi 3D" },
       ],
       plans: {
         web: [
@@ -768,10 +801,10 @@ export const translations = {
               "Tata Letak Responsif Mobile/Desktop",
               "Styling Kustom / Tailwind CSS v4",
               "Optimasi Meta SEO Dasar",
-              "Dukungan Deployment 1 Minggu"
+              "Dukungan Deployment 1 Minggu",
             ],
             cta: "Pesan Landing Page",
-            popular: false
+            popular: false,
           },
           {
             name: "Best Seller",
@@ -783,10 +816,10 @@ export const translations = {
               "Integrasi Tema Kustom Wordpress/Backend",
               "Integrasi Sistem Desain Kustom",
               "Audit Performa & SEO Lanjutan",
-              "Dukungan Berkelanjutan 1 Bulan"
+              "Dukungan Berkelanjutan 1 Bulan",
             ],
             cta: "Mulai Bangun Situs Bisnis",
-            popular: true
+            popular: true,
           },
           {
             name: "Enterprise",
@@ -798,11 +831,11 @@ export const translations = {
               "Database Aman & Dasbor Admin",
               "Integrasi API REST/GraphQL Kustom",
               "Konfigurasi Payment Gateway & Auth",
-              "Garansi Pemeliharaan 3 Bulan"
+              "Garansi Pemeliharaan 3 Bulan",
             ],
             cta: "Minta Penawaran Kustom",
-            popular: false
-          }
+            popular: false,
+          },
         ],
         app: [
           {
@@ -815,10 +848,10 @@ export const translations = {
               "Platform Tunggal (Android atau iOS)",
               "Konten Statis & Tata Letak UI",
               "Navigasi Perangkat Native Sederhana",
-              "Pendaftaran Play Store atau App Store"
+              "Pendaftaran Play Store atau App Store",
             ],
             cta: "Bangun Shell Aplikasi",
-            popular: false
+            popular: false,
           },
           {
             name: "Best Seller",
@@ -830,10 +863,10 @@ export const translations = {
               "Integrasi API REST & Manajemen State",
               "Profil Pengguna & Sinkronisasi Data",
               "Notifikasi Push & Dukungan Offline",
-              "Dukungan 1 Bulan & Pendaftaran App Store"
+              "Dukungan 1 Bulan & Pendaftaran App Store",
             ],
             cta: "Luncurkan Aplikasi Seluler",
-            popular: true
+            popular: true,
           },
           {
             name: "Enterprise",
@@ -845,11 +878,11 @@ export const translations = {
               "Sinkronisasi Data Real-time & WebSockets",
               "Integrasi Autentikasi Biometrik Aman",
               "API Microservices Backend Kustom",
-              "Garansi Produksi 3 Bulan"
+              "Garansi Produksi 3 Bulan",
             ],
             cta: "Minta Penawaran Enterprise",
-            popular: false
-          }
+            popular: false,
+          },
         ],
         it: [
           {
@@ -862,10 +895,10 @@ export const translations = {
               "Pemindaian Log Server & Hambatan CPU",
               "Evaluasi Aturan Firewall Dasar",
               "Rekomendasi & Laporan Tindakan",
-              "Konsultasi Keamanan 1 Minggu"
+              "Konsultasi Keamanan 1 Minggu",
             ],
             cta: "Pesan Audit Jaringan",
-            popular: false
+            popular: false,
           },
           {
             name: "Best Seller",
@@ -877,10 +910,10 @@ export const translations = {
               "Dockerisasi & Pembuatan Kontainer",
               "Setup SSL & Reverse Proxy",
               "Pencadangan Sistem & Peringatan Otomatis",
-              "Dukungan Admin Sistem 1 Bulan"
+              "Dukungan Admin Sistem 1 Bulan",
             ],
             cta: "Luncurkan Infrastruktur",
-            popular: true
+            popular: true,
           },
           {
             name: "Enterprise",
@@ -892,11 +925,11 @@ export const translations = {
               "Replikasi Database Multi-Wilayah",
               "Konfigurasi Pipeline CI/CD",
               "Jaringan Inti MikroTik & Cisco",
-              "Garansi Administrasi 3 Bulan"
+              "Garansi Administrasi 3 Bulan",
             ],
             cta: "Minta Penawaran Enterprise",
-            popular: false
-          }
+            popular: false,
+          },
         ],
         design: [
           {
@@ -909,10 +942,10 @@ export const translations = {
               "Templat Gambar Media Sosial",
               "Palet Material & Tipografi Bersih",
               "File Serah Terima Aset Figma",
-              "3 Kali Revisi Tata Letak"
+              "3 Kali Revisi Tata Letak",
             ],
             cta: "Pesan Paket Aset",
-            popular: false
+            popular: false,
           },
           {
             name: "Best Seller",
@@ -924,10 +957,10 @@ export const translations = {
               "Mockup Web Responsif Fidelitas Tinggi",
               "Prototipe Interaktif Figma",
               "Vektor & Ikon SVG Kustom",
-              "Konsultasi Desain 1 Bulan"
+              "Konsultasi Desain 1 Bulan",
             ],
             cta: "Pilih Paket Identitas Merek",
-            popular: true
+            popular: true,
           },
           {
             name: "Enterprise",
@@ -939,11 +972,11 @@ export const translations = {
               "Sistem Antarmuka Aplikasi Interaktif",
               "Iterasi Revisi Tanpa Batas",
               "Render Kustom & Visual Kreatif",
-              "Dukungan Berkelanjutan 3 Bulan"
+              "Dukungan Berkelanjutan 3 Bulan",
             ],
             cta: "Minta Desain Sistem Kustom",
-            popular: false
-          }
+            popular: false,
+          },
         ],
         content: [
           {
@@ -956,10 +989,10 @@ export const translations = {
               "Color Grading & Subtitel Dasar",
               "Draf Artikel Teknis atau Blog",
               "Format Aset Siap Posting",
-              "2 Kali Revisi Pengeditan"
+              "2 Kali Revisi Pengeditan",
             ],
             cta: "Pesan Video Pendek",
-            popular: false
+            popular: false,
           },
           {
             name: "Best Seller",
@@ -971,10 +1004,10 @@ export const translations = {
               "Grafis Gerak & Kartu Intro/Outro",
               "Copywriting & Kerangka Konten",
               "Templat Penerbitan Multi-Saluran",
-              "Dukungan Copywriting & Edit 1 Bulan"
+              "Dukungan Copywriting & Edit 1 Bulan",
             ],
             cta: "Pesan Kampanye Video",
-            popular: true
+            popular: true,
           },
           {
             name: "Enterprise",
@@ -986,11 +1019,11 @@ export const translations = {
               "Copywriting Lengkap & Materi Pers",
               "Grafis Gerak & Promo Kustom",
               "Analitik Optimasi Konten",
-              "Dukungan Berkelanjutan 3 Bulan"
+              "Dukungan Berkelanjutan 3 Bulan",
             ],
             cta: "Minta Rencana Konten Kustom",
-            popular: false
-          }
+            popular: false,
+          },
         ],
         animation: [
           {
@@ -1003,10 +1036,10 @@ export const translations = {
               "Tekstur Material & Shading Dasar",
               "Render Gambar 3D Resolusi Tinggi",
               "Format Serah Terima Blender/glTF",
-              "2 Kali Revisi Model"
+              "2 Kali Revisi Model",
             ],
             cta: "Pesan Model 3D",
-            popular: false
+            popular: false,
           },
           {
             name: "Best Seller",
@@ -1018,10 +1051,10 @@ export const translations = {
               "Tekstur & Shader Fidelitas Tinggi",
               "Ekspor Aset Web Interaktif",
               "Loop Video Animasi 10 Detik",
-              "Dukungan Aset 3D 1 Bulan"
+              "Dukungan Aset 3D 1 Bulan",
             ],
             cta: "Pesan Aset 3D Detail",
-            popular: true
+            popular: true,
           },
           {
             name: "Enterprise",
@@ -1033,13 +1066,13 @@ export const translations = {
               "Model Karakter & Mekanisme Kompleks",
               "Animasi Video Promo Fidelitas Tinggi",
               "Katalog Interaktif Produk Virtual",
-              "Dukungan Berkelanjutan 3 Bulan"
+              "Dukungan Berkelanjutan 3 Bulan",
             ],
             cta: "Minta Proyek 3D Kustom",
-            popular: false
-          }
-        ]
-      }
+            popular: false,
+          },
+        ],
+      },
     },
     projects: {
       subtitle: "Karya Kami",
@@ -1053,7 +1086,8 @@ export const translations = {
       githubBtn: "Lihat Kode",
       liveBtn: "Luncurkan Demo",
       bannerTitle: "Berkomitmen pada Open Source",
-      bannerDesc: "Kami membangun ekosistem alat untuk membantu alur kerja pengembang, mulai dari framework ringan hingga utilitas sinkronisasi database.",
+      bannerDesc:
+        "Kami membangun ekosistem alat untuk membantu alur kerja pengembang, mulai dari framework ringan hingga utilitas sinkronisasi database.",
       bannerBtn: "Lihat Kolektif GitHub",
       categories: [
         { id: "all", label: "Semua Proyek" },
@@ -1061,35 +1095,35 @@ export const translations = {
         { id: "apps", label: "Aplikasi Mobile" },
         { id: "networking", label: "Jaringan & IT" },
         { id: "design", label: "Desain UI/UX" },
-        { id: "3d", label: "Animasi 3D" }
+        { id: "3d", label: "Animasi 3D" },
       ],
       list: [
         {
           id: 1,
           title: "Novarsity Web Framework",
-          desc: "Setup komponen dan boilerplate berkinerja tinggi yang dioptimalkan untuk penyebaran React, Next.js, dan Tailwind CSS v4."
+          desc: "Setup komponen dan boilerplate berkinerja tinggi yang dioptimalkan untuk penyebaran React, Next.js, dan Tailwind CSS v4.",
         },
         {
           id: 2,
           title: "Enterprise Core Network Architectures",
-          desc: "Setup jaringan otomatis menggunakan Terraform dan jaringan Cloud Core yang dirancang untuk ketersediaan tinggi serta failover."
+          desc: "Setup jaringan otomatis menggunakan Terraform dan jaringan Cloud Core yang dirancang untuk ketersediaan tinggi serta failover.",
         },
         {
           id: 3,
           title: "Sleek UI Design Token System",
-          desc: "Sistem desain yang dibangun untuk menjembatani kesenjangan antara draf kreatif Figma dan codebase melalui token desain terstruktur."
+          desc: "Sistem desain yang dibangun untuk menjembatani kesenjangan antara draf kreatif Figma dan codebase melalui token desain terstruktur.",
         },
         {
           id: 4,
           title: "3D Assets Explorer",
-          desc: "Renderer 3D berbasis web yang memungkinkan pratinjau real-time dari model low-poly kustom yang dibuat untuk web dan game engine mobile."
+          desc: "Renderer 3D berbasis web yang memungkinkan pratinjau real-time dari model low-poly kustom yang dibuat untuk web dan game engine mobile.",
         },
         {
           id: 5,
           title: "Novarsity Mobile Shell",
-          desc: "Shell aplikasi React Native yang sangat modular menampilkan manajemen state yang bersih dan sinkronisasi database offline-first."
-        }
-      ]
+          desc: "Shell aplikasi React Native yang sangat modular menampilkan manajemen state yang bersih dan sinkronisasi database offline-first.",
+        },
+      ],
     },
     team: {
       subtitle: "Kru Kami",
@@ -1097,22 +1131,23 @@ export const translations = {
       desc: "Kelompok pengembang dan administrator yang solid, bekerja di bawah satu metodologi terpadu untuk menghadirkan solusi digital.",
       expertiseTitle: "Keahlian",
       bannerTitle: "Mencari Mitra Kreatif?",
-      bannerDesc: "Kami bekerja sama untuk memastikan arsitektur backend Anda sinkron dengan mockup frontend yang indah serta jaringan sistem yang andal. Diskusikan ide Anda dengan kami.",
+      bannerDesc:
+        "Kami bekerja sama untuk memastikan arsitektur backend Anda sinkron dengan mockup frontend yang indah serta jaringan sistem yang andal. Diskusikan ide Anda dengan kami.",
       bannerBtn: "Hubungi Kami",
       members: {
-        "Aris Noer Cahya": {
+        "Muhammad Harris Maulana Saputra": {
           role: "Head of Project Management & PM",
-          bio: "Mengoordinasikan lini masa proyek, menangani komunikasi klien, dan menstrukturkan antarmuka frontend React dan Next.js dengan alur pengguna yang optimal."
+          bio: "Mengoordinasikan lini masa proyek, menangani komunikasi klien, dan menstrukturkan antarmuka frontend React dan Next.js dengan alur pengguna yang optimal.",
         },
         "Diandra Anursa": {
           role: "Backend & Systems Developer",
-          bio: "Mengatur kueri database, mengonfigurasi protokol komunikasi layanan mikro, menulis API berkinerja tinggi, dan memelihara pipeline DevOps."
+          bio: "Mengatur kueri database, mengonfigurasi protokol komunikasi layanan mikro, menulis API berkinerja tinggi, dan memelihara pipeline DevOps.",
         },
         "Ernesto Yoofi": {
           role: "Fullstack Developer & Network Architect",
-          bio: "Merancang integrasi tumpukan penuh, menangani konfigurasi sistem, membuat draf diagram jaringan, dan mengelola keamanan server serta tabel perutean."
-        }
-      }
+          bio: "Merancang integrasi tumpukan penuh, menangani konfigurasi sistem, membuat draf diagram jaringan, dan mengelola keamanan server serta tabel perutean.",
+        },
+      },
     },
     contact: {
       subtitle: "Hubungi Kami",
@@ -1126,27 +1161,30 @@ export const translations = {
       placeholderName: "Nama Anda",
       placeholderEmail: "email@contoh.com",
       placeholderPhone: "+62 812-3456-7890",
-      placeholderMessage: "Jelaskan cakupan proyek, persyaratan, atau pertanyaan Anda...",
+      placeholderMessage:
+        "Jelaskan cakupan proyek, persyaratan, atau pertanyaan Anda...",
       submitting: "Mengirim pesan...",
       submitBtn: "Kirim Pesan",
-      successMsg: "Terima kasih atas pesan Anda! Kami akan segera menghubungi Anda kembali.",
+      successMsg:
+        "Terima kasih atas pesan Anda! Kami akan segera menghubungi Anda kembali.",
       faqTitle: "Pertanyaan yang Sering Diajukan",
       faqSubtitle: "Tanya Jawab",
-      faqDesc: "Berikut adalah jawaban umum tentang siklus proyek kami, cakupan kemampuan, dan struktur harga.",
+      faqDesc:
+        "Berikut adalah jawaban umum tentang siklus proyek kami, cakupan kemampuan, dan struktur harga.",
       faqs: [
         {
           q: "Layanan digital apa yang menjadi keahlian Anda?",
-          a: "Kami berspesialisasi dalam pengembangan situs web kustom (Next.js/React), pengembangan aplikasi seluler (React Native), arsitektur jaringan, hosting cloud, branding grafis, dan animasi 3D."
+          a: "Kami berspesialisasi dalam pengembangan situs web kustom (Next.js/React), pengembangan aplikasi seluler (React Native), arsitektur jaringan, hosting cloud, branding grafis, dan animasi 3D.",
         },
         {
           q: "Berapa lama proyek web biasa selesai?",
-          a: "Situs web portofolio perusahaan standar memakan waktu sekitar 2 hingga 4 minggu dari draf desain hingga penyebaran server. Aplikasi kustom dan database dengan dasbor ekstensif memerlukan 6 hingga 12 minggu."
+          a: "Situs web portofolio perusahaan standar memakan waktu sekitar 2 hingga 4 minggu dari draf desain hingga penyebaran server. Aplikasi kustom dan database dengan dasbor ekstensif memerlukan 6 hingga 12 minggu.",
         },
         {
           q: "Apakah Anda menawarkan hosting server dan pemeliharaan jaringan?",
-          a: "Ya, kami merancang sistem jaringan yang aman, mengonfigurasi server, mengelola database, serta menawarkan paket pemantauan dan dukungan berkelanjutan untuk menjaga infrastruktur Anda tetap online."
-        }
-      ]
-    }
-  }
+          a: "Ya, kami merancang sistem jaringan yang aman, mengonfigurasi server, mengelola database, serta menawarkan paket pemantauan dan dukungan berkelanjutan untuk menjaga infrastruktur Anda tetap online.",
+        },
+      ],
+    },
+  },
 };

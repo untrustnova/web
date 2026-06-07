@@ -1,17 +1,21 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, ChevronRightIcon, MailIcon, UsersIcon } from "lucide-react";
+import { Check, ChevronRightIcon, MailIcon, UsersIcon, RefreshCwIcon } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useLanguage } from "../../lib/LanguageContext";
+import { translations } from "../../lib/translations";
+
+const FALLBACK_RATE = 99999; // Reasonable fallback IDR/USD
 
 const serviceCategories = [
-  { id: "web", label: "Web Dev", active: true },
-  { id: "app", label: "App Dev", active: false },
-  { id: "it", label: "Networking & IT", active: false },
-  { id: "design", label: "Graphic & UI/UX", active: false },
-  { id: "content", label: "Content Creation", active: false },
-  { id: "animation", label: "3D Animation", active: false },
+  { id: "web", active: true },
+  { id: "app", active: false },
+  { id: "it", active: false },
+  { id: "design", active: false },
+  { id: "content", active: false },
+  { id: "animation", active: false },
 ];
 
 const pricingPlansByService = {
@@ -48,7 +52,7 @@ const pricingPlansByService = {
     },
     {
       name: "Enterprise",
-      usdPrice: 399,
+      usdPrice: null,
       period: "per application",
       desc: "For complex full-stack systems requiring custom dashboards, Golang/Laravel APIs, and databases.",
       features: [
@@ -95,7 +99,7 @@ const pricingPlansByService = {
     },
     {
       name: "Enterprise",
-      usdPrice: 599,
+      usdPrice: null,
       period: "per system",
       desc: "Enterprise-grade mobile systems with heavy data sync, localized caching, and custom backend servers.",
       features: [
@@ -142,7 +146,7 @@ const pricingPlansByService = {
     },
     {
       name: "Enterprise",
-      usdPrice: 299,
+      usdPrice: null,
       period: "per setup",
       desc: "Automated cloud core infrastructure using Terraform and secure VPC setups on AWS.",
       features: [
@@ -189,7 +193,7 @@ const pricingPlansByService = {
     },
     {
       name: "Enterprise",
-      usdPrice: 149,
+      usdPrice: null,
       period: "per project",
       desc: "High-fidelity enterprise UI/UX prototypes and complete product styling guides in Figma and Adobe Suite.",
       features: [
@@ -236,7 +240,7 @@ const pricingPlansByService = {
     },
     {
       name: "Enterprise",
-      usdPrice: 129,
+      usdPrice: null,
       period: "per campaign",
       desc: "Full monthly copywriting and content suite, with multiple Premiere-edited campaigns.",
       features: [
@@ -283,7 +287,7 @@ const pricingPlansByService = {
     },
     {
       name: "Enterprise",
-      usdPrice: 249,
+      usdPrice: null,
       period: "per setup",
       desc: "Interactive WebGL 3D asset scene using Blender assets and Three.js tailored directly for web apps.",
       features: [
@@ -300,23 +304,55 @@ const pricingPlansByService = {
 };
 
 export default function PricingPage() {
+  const { lang } = useLanguage();
+  const t = translations[lang].pricing;
+
   const [activeCategory, setActiveCategory] = useState("web");
-  const [currency, setCurrency] = useState("USD"); // "USD" or "IDR"
+  const [currency, setCurrency] = useState("USD");
+  const [usdToIdr, setUsdToIdr] = useState(FALLBACK_RATE);
+  const [rateLoading, setRateLoading] = useState(false);
+  const [rateLastUpdated, setRateLastUpdated] = useState(null);
+
+  // Fetch real-time exchange rate
+  const fetchRate = async () => {
+    setRateLoading(true);
+    try {
+      const res = await fetch("https://open.er-api.com/v6/latest/USD", {
+        next: { revalidate: 3600 }, // cache 1 hour if available
+      });
+      if (!res.ok) throw new Error("Rate fetch failed");
+      const data = await res.json();
+      if (data?.rates?.IDR) {
+        setUsdToIdr(Math.round(data.rates.IDR));
+        setRateLastUpdated(new Date());
+      }
+    } catch {
+      // Silently use fallback
+      setUsdToIdr(FALLBACK_RATE);
+    } finally {
+      setRateLoading(false);
+    }
+  };
+
+  // Fetch rate when IDR is selected
+  useEffect(() => {
+    if (currency === "IDR" && !rateLastUpdated) {
+      fetchRate();
+    }
+  }, [currency, rateLastUpdated]);
 
   const formatPrice = (usdPrice) => {
-    if (currency === "USD") {
-      return `$${usdPrice}`;
-    }
-    return `Rp. ${(usdPrice * 18000).toLocaleString("id-ID")}`;
+    if (!usdPrice) return t.enterpriseCustom;
+    if (currency === "USD") return `$${usdPrice}`;
+    return `Rp ${(usdPrice * usdToIdr).toLocaleString("id-ID")}`;
   };
 
   const activePlans = pricingPlansByService[activeCategory] || [];
   const selectedCategoryObj = serviceCategories.find(
-    (c) => c.id === activeCategory,
+    (c) => c.id === activeCategory
   );
-  const isSelectedActive = selectedCategoryObj
-    ? selectedCategoryObj.active
-    : true;
+  const isSelectedActive = selectedCategoryObj?.active ?? true;
+  const categoryTranslation = t.categories.find((c) => c.id === activeCategory);
 
   return (
     <div className="py-14 bg-white dark:bg-[#080b11] relative min-h-screen">
@@ -326,24 +362,24 @@ export default function PricingPage() {
         {/* Hero Section */}
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-4">
           <div className="inline-flex items-center px-3 py-1 rounded-full bg-primary-light dark:bg-primary/20 text-primary text-xs font-semibold uppercase tracking-wider">
-            Packages & Rates
+            {t.subtitle}
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-brand-black">
-            Our Service <span className="text-primary">Packages</span>
+            {lang === "id" ? (
+              <>Paket <span className="text-primary">Layanan Kami</span></>
+            ) : (
+              <>Our Service <span className="text-primary">Packages</span></>
+            )}
           </h1>
           <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 font-sans leading-relaxed">
-            Select a service category to view its Biasa, Best Seller, and
-            Enterprise rates. Toggle between USD and IDR currencies.
+            {t.desc}
           </p>
 
           {/* Interactive Currency Toggle */}
           <div className="flex justify-center items-center space-x-3 pt-4">
             <span
-              className={`text-xs font-semibold transition-colors duration-200 ${
-                currency === "USD"
-                  ? "text-primary"
-                  : "text-gray-400 dark:text-gray-500"
-              }`}
+              className={`text-xs font-semibold transition-colors duration-200 ${currency === "USD" ? "text-primary" : "text-gray-400 dark:text-gray-500"
+                }`}
             >
               USD ($)
             </span>
@@ -354,43 +390,69 @@ export default function PricingPage() {
               aria-label="Toggle currency"
             >
               <div
-                className={`w-5 h-5 rounded-full bg-primary shadow-sm transform transition-transform duration-200 ${
-                  currency === "IDR" ? "translate-x-5.5" : "translate-x-0"
-                }`}
+                className={`w-5 h-5 rounded-full bg-primary shadow-sm transform transition-transform duration-200 ${currency === "IDR" ? "translate-x-5.5" : "translate-x-0"
+                  }`}
               />
             </button>
             <span
-              className={`text-xs font-semibold transition-colors duration-200 ${
-                currency === "IDR"
-                  ? "text-primary"
-                  : "text-gray-400 dark:text-gray-500"
-              }`}
+              className={`text-xs font-semibold transition-colors duration-200 ${currency === "IDR" ? "text-primary" : "text-gray-400 dark:text-gray-500"
+                }`}
             >
-              IDR (Rp.)
+              IDR (Rp)
             </span>
           </div>
 
+          {/* Real-time rate info */}
+          {currency === "IDR" && (
+            <div className="flex justify-center items-center gap-2 pt-1">
+              <span className="text-[10px] text-foreground/50 font-mono">
+                {rateLoading
+                  ? (lang === "id" ? "Mengambil kurs..." : "Fetching rate...")
+                  : `1 USD ≈ Rp ${usdToIdr.toLocaleString("id-ID")}`}
+              </span>
+              <button
+                type="button"
+                onClick={fetchRate}
+                disabled={rateLoading}
+                className="text-primary hover:text-primary-hover transition-colors disabled:opacity-40"
+                title={lang === "id" ? "Perbarui kurs" : "Refresh rate"}
+              >
+                <RefreshCwIcon
+                  size={11}
+                  className={rateLoading ? "animate-spin" : ""}
+                />
+              </button>
+              {rateLastUpdated && (
+                <span className="text-[9px] text-foreground/30 font-sans">
+                  {lang === "id" ? "· kurs real-time" : "· live rate"}
+                </span>
+              )}
+            </div>
+          )}
+
           {/* Service Selector Tabs */}
           <div className="flex flex-wrap justify-center gap-2 max-w-4xl mx-auto pt-8">
-            {serviceCategories.map((category) => (
-              <button
-                key={category.id}
-                type="button"
-                onClick={() => setActiveCategory(category.id)}
-                className={`px-4.5 py-2 rounded-full text-xs font-semibold font-heading transition-all duration-200 border flex items-center space-x-1.5 ${
-                  activeCategory === category.id
-                    ? "bg-primary border-primary text-white shadow-md shadow-primary/20"
-                    : "bg-brand-gray dark:bg-brand-gray/40 border-brand-border/60 text-gray-600 dark:text-gray-300 hover:border-primary/50"
-                }`}
-              >
-                <span>{category.label}</span>
-                {!category.active && (
-                  <span className="text-[8px] font-bold uppercase bg-gray-500/20 text-gray-400 dark:text-gray-500 px-1 py-0.2 rounded border border-gray-500/25">
-                    Soon
-                  </span>
-                )}
-              </button>
-            ))}
+            {t.categories.map((category) => {
+              const catConfig = serviceCategories.find(c => c.id === category.id);
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  onClick={() => setActiveCategory(category.id)}
+                  className={`px-4.5 py-2 rounded-full text-xs font-semibold font-heading transition-all duration-200 border flex items-center space-x-1.5 ${activeCategory === category.id
+                      ? "bg-primary border-primary text-white shadow-md shadow-primary/20"
+                      : "bg-brand-gray dark:bg-brand-gray/40 border-brand-border/60 text-gray-600 dark:text-gray-300 hover:border-primary/50"
+                    }`}
+                >
+                  <span>{category.label}</span>
+                  {!catConfig?.active && (
+                    <span className="text-[8px] font-bold uppercase bg-gray-500/20 text-gray-400 dark:text-gray-500 px-1 py-0.2 rounded border border-gray-500/25">
+                      {t.roadmapTag}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -404,15 +466,14 @@ export default function PricingPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.05, duration: 0.4 }}
-                className={`group relative p-6 sm:p-8 bg-white dark:bg-brand-gray/40 rounded-2xl border flex flex-col justify-between transition-all duration-300 hover:shadow-xl ${
-                  plan.popular
+                className={`group relative p-6 sm:p-8 bg-white dark:bg-brand-gray/40 rounded-2xl border flex flex-col justify-between transition-all duration-300 hover:shadow-xl ${plan.popular
                     ? "border-primary shadow-lg shadow-primary/5 scale-105 z-10"
                     : "border-brand-border hover:border-primary/50"
-                }`}
+                  }`}
               >
                 {plan.popular && (
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] font-bold tracking-wider uppercase px-3.5 py-1 rounded-full shadow-md">
-                    Best Seller
+                    {t.ctaNormal === "Select Package" ? "Best Seller" : "Terlaris"}
                   </div>
                 )}
 
@@ -427,9 +488,9 @@ export default function PricingPage() {
                   </div>
 
                   <div className="flex items-baseline space-x-1">
-                    {plan.name === "Enterprise" ? (
+                    {!plan.usdPrice ? (
                       <span className="text-3xl sm:text-4xl font-extrabold text-brand-black transition-all duration-300">
-                        Custom
+                        {t.enterpriseCustom}
                       </span>
                     ) : (
                       <>
@@ -461,13 +522,12 @@ export default function PricingPage() {
                 <div className="pt-8">
                   <Link
                     href="/contact"
-                    className={`w-full py-3 rounded-xl text-center text-xs font-semibold font-heading block transition-all duration-200 ${
-                      plan.popular
+                    className={`w-full py-3 rounded-xl text-center text-xs font-semibold font-heading block transition-all duration-200 ${plan.popular
                         ? "bg-primary hover:bg-primary-hover text-white shadow-md shadow-primary/20"
                         : "bg-brand-gray dark:bg-brand-gray/60 hover:bg-primary hover:text-white text-brand-black dark:text-white border border-brand-border/60 hover:border-primary"
-                    }`}
+                      }`}
                   >
-                    {plan.cta}
+                    {!plan.usdPrice ? t.ctaEnterprise : t.ctaNormal}
                   </Link>
                 </div>
               </motion.div>
@@ -480,17 +540,13 @@ export default function PricingPage() {
             </div>
             <div className="space-y-2">
               <h2 className="text-xl sm:text-2xl font-bold text-brand-black">
-                {selectedCategoryObj?.label} - Future Studio Expansion
+                {categoryTranslation?.label} — {t.roadmapTitle}
               </h2>
               <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-sans leading-relaxed">
-                As a newly launched agency, we are currently focusing all of our
-                operations and engineering hours on delivering high-performance,
-                robust **Website & Web App Development**.
+                {t.roadmapDesc}
               </p>
               <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-sans leading-relaxed">
-                {selectedCategoryObj?.label} is planned on our future roadmap.
-                If you require this service integrated as part of a custom web
-                project, please get in touch with us!
+                {t.roadmapContact}
               </p>
             </div>
             <div className="pt-2">
@@ -498,7 +554,7 @@ export default function PricingPage() {
                 href="/contact"
                 className="inline-flex items-center px-6 py-3 bg-primary text-white hover:bg-primary-hover rounded-full text-xs font-semibold shadow-md shadow-primary/20 transition-all duration-200"
               >
-                <span>Discuss Web Integration</span>
+                <span>{t.roadmapBtn}</span>
                 <ChevronRightIcon size={12} className="ml-1.5" />
               </Link>
             </div>
@@ -510,12 +566,12 @@ export default function PricingPage() {
           <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
           <div className="relative z-10 space-y-5 max-w-2xl mx-auto">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-              Need a Customized Package?
+              {lang === "id" ? "Butuh Paket yang Dikustomisasi?" : "Need a Customized Package?"}
             </h2>
             <p className="text-xs sm:text-sm text-gray-400 font-sans leading-relaxed">
-              We understand that enterprise applications, specialized network
-              security configurations, and custom animations require distinct
-              project parameters. Contact us for a tailormade quote.
+              {lang === "id"
+                ? "Kami memahami bahwa aplikasi enterprise, konfigurasi keamanan jaringan, dan animasi kustom memerlukan parameter proyek yang berbeda. Hubungi kami untuk penawaran yang disesuaikan."
+                : "We understand that enterprise applications, specialized network security configurations, and custom animations require distinct project parameters. Contact us for a tailormade quote."}
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center pt-1">
               <Link
@@ -523,14 +579,14 @@ export default function PricingPage() {
                 className="px-7 py-3 bg-primary text-white rounded-full font-medium hover:bg-primary-hover transition-colors shadow-lg shadow-primary/20 text-sm flex items-center justify-center gap-2"
               >
                 <MailIcon size={14} />
-                <span>Discuss Custom Requirements</span>
+                <span>{lang === "id" ? "Diskusikan Kebutuhan Kustom" : "Discuss Custom Requirements"}</span>
               </Link>
               <Link
                 href="/team"
                 className="px-7 py-3 border border-gray-800 bg-white/5 hover:border-gray-700 text-white rounded-full font-medium transition-colors text-sm flex items-center justify-center gap-2"
               >
                 <UsersIcon size={14} />
-                <span>Meet Our Team</span>
+                <span>{lang === "id" ? "Temui Tim Kami" : "Meet Our Team"}</span>
               </Link>
             </div>
           </div>

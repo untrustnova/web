@@ -19,7 +19,7 @@ const blogPosts = [
     title: "Getting Started with Next.js: Core Optimization Patterns",
     excerpt:
       "Learn how to structure codebases and manage server-side components using modern web framework parameters.",
-    author: "Aris Noer Cahya",
+    author: "Muhammad Harris Maulana Saputra",
     date: "2026-05-15",
     readTime: "8 min",
     category: "Web Development",
@@ -123,11 +123,10 @@ export default function BlogPage() {
               type="button"
               key={category}
               onClick={() => setSelectedCategory(category)}
-              className={`px-4.5 py-1.5 rounded-full text-xs font-semibold border transition-all duration-200 ${
-                selectedCategory === category
+              className={`px-4.5 py-1.5 rounded-full text-xs font-semibold border transition-all duration-200 ${selectedCategory === category
                   ? "bg-primary text-white border-primary shadow-sm shadow-primary/25"
                   : "bg-brand-gray dark:bg-brand-gray/40 text-gray-600 dark:text-gray-300 border-brand-border/40 hover:bg-gray-200 dark:hover:bg-brand-border hover:text-brand-black dark:hover:text-white"
-              }`}
+                }`}
             >
               {category}
             </button>
