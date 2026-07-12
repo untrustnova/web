@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Profile - Novarsity Digital Indonesia</title>
+    <!-- External Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3fb7eb;
+            --primary-hover: #28a3d6;
+            --primary-light: #e0f2fc;
+            --secondary: #65b3d7;
+            --accent: #9fcef8;
+            --brand-gray: #eef6fb;
+            --brand-border: #c9e5f4;
+            --surface-dark: #0b1e2e;
+            --surface-cta: #0d2035;
+            --bg-canvas: #f1f5f9;
+            --page-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background-color: var(--bg-canvas);
+        }
+        
+        /* Cover Page styling via negative margins to bleed fully */
+        .cover {
+            margin: -20mm -15mm -20mm -15mm;
+            padding: 40mm 20mm;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            height: 297mm;
+            position: relative;
+            page-break-after: always;
+        }
+        
+        .cover-content {
+            position: absolute;
+            bottom: 40mm;
+            left: 20mm;
+            right: 20mm;
+        }
+        
+        .tag {
+            display: inline-block;
+            background-color: #3b82f6;
+            color: white;
+            padding: 4px 12px;
+            font-size: 10pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .cover h1 {
+            font-size: 36pt;
+            margin: 0 0 10px 0;
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+        
+        .cover h2 {
+            font-size: 18pt;
+            color: #93c5fd;
+            margin: 0 0 30px 0;
+            font-weight: 300;
+        }
+        
+        .cover .line {
+            width: 80px;
+            height: 4px;
+            background-color: #3b82f6;
+            margin-bottom: 30px;
+        }
+        
+        .cover p {
+            font-size: 12pt;
+            color: #94a3b8;
+            max-width: 500px;
+            margin: 0;
+        }
+        
+        /* Inner pages header styling */
+        h2.section-title {
+            font-size: 18pt;
+            color: #1e3a8a;
+            border-left: 5px solid #3b82f6;
+            padding-left: 12px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            page-break-after: avoid;
+        }
+        
+        h3 {
+            font-size: 13pt;
+            color: #0f172a;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            page-break-after: avoid;
+        }
+        
+        p {
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        /* Grid substitution via table layout */
+        .grid-table {
+            display: table;
+            width: 100%;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border-collapse: separate;
+            border-spacing: 15px;
+        }
+        
+        .grid-row {
+            display: table-row;
+        }
+        
+        .grid-cell {
+            display: table-cell;
+            width: 50%;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 15px;
+            vertical-align: top;
+        }
+        
+        .services-list {
+            margin-top: 15px;
+        }
+        
+        .service-item {
+            background-color: #f8fafc;
+            border-left: 3px solid #3b82f6;
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            page-break-inside: avoid;
+        }
+        
+        .service-item h4 {
+            margin: 0 0 5px 0;
+            color: #1e3a8a;
+            font-size: 11pt;
+        }
+        
+        .service-item p {
+            margin: 0;
+            font-size: 9.5pt;
+            color: #475569;
+        }
+        
+        .footer-info {
+            margin-top: 50px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+        
+        .contact-table {
+            width: 100%;
+            margin-top: 15px;
+        }
+        
+        .contact-table td {
+            padding: 6px 0;
+            font-size: 10pt;
+        }
+        
+        .contact-label {
+            font-weight: bold;
+            color: #475569;
+            width: 120px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cover Page -->
+    <div class="cover">
+        <div class="cover-content">
+            <span class="tag">Company Profile</span>
+            <h1>Novarsity</h1>
+            <h2>Digital Indonesia</h2>
+            <div class="line"></div>
+            <p>Engineering the Future of Digital Innovation. Transformasi solusi teknologi modern, handal, dan scalable.</p>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <h2 class="section-title">Tentang Kami</h2>
+    <p>Novarsity Digital Indonesia (sebelumnya bertransformasi dari komunitas pengembang Untrustnova) adalah entitas teknologi inovatif yang berfokus pada rekayasa perangkat lunak modern. Kami mendedikasikan diri untuk menjembatani ide-ide kreatif bisnis menjadi aplikasi digital kelas dunia yang siap pakai (production-ready) dan memiliki skalabilitas tinggi.</p>
+    <p>Berawal dari semangat kolaborasi ekosistem engineer, kini Novarsity hadir secara profesional untuk membantu transformasi bisnis di era digital lewat pendekatan arsitektur kode terkini dan metodologi pengembangan yang tangkas.</p>
+
+    <!-- Vision & Mission Section -->
+    <h2 class="section-title">Visi & Misi</h2>
+    <div class="grid-table">
+        <div class="grid-row">
+            <div class="grid-cell">
+                <h3>Visi</h3>
+                <p>Menjadi pionir digital agency dan software house yang membangun ekosistem teknologi modern, inklusif, serta memberikan dampak nyata bagi efisiensi bisnis skala global.</p>
+            </div>
+            <div class="grid-cell">
+                <h3>Misi</h3>
+                <p>Menyediakan layanan software engineering berstandar industri tinggi, mewadahi talenta digital lokal untuk terus berkembang, serta melahirkan inovasi produk digital yang berdaya guna.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <h2 class="section-title">Layanan Utama</h2>
+    <div class="services-list">
+        <div class="service-item">
+            <h4>Web Development & Optimization</h4>
+            <p>Membangun platform aplikasi berbasis web modern yang responsif, cepat, dan aman menggunakan ekosistem framework mutakhir.</p>
+        </div>
+        <div class="service-item">
+            <h4>Desktop Application Integration</h4>
+            <p>Transformasi ekosistem aplikasi web ke dalam lingkungan desktop menggunakan arsitektur hybrid modern berkinerja tinggi.</p>
+        </div>
+        <div class="service-item">
+            <h4>Digital Branding & Rebranding Solutions</h4>
+            <p>Membantu pelaku bisnis memformulasikan identitas digital baru agar relevan dengan kebutuhan pasar masa kini.</p>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <h2 class="section-title">Hubungi Kami</h2>
+    <p>Siap berkolaborasi bersama Novarsity Digital Indonesia? Silakan hubungi pintu komunikasi resmi kami di bawah ini:</p>
+    <table class="contact-table">
+        <tr>
+            <td class="contact-label">Email</td>
+            <td>hello@novarsity.id / business@novarsity.id</td>
+        </tr>
+        <tr>
+            <td class="contact-label">Website</td>
+            <td>www.novarsity.id</td>
+        </tr>
+        <tr>
+            <td class="contact-label">Lokasi</td>
+            <td>Indonesia</td>
+        </tr>
+    </table>
+
+</body>
+</html>
