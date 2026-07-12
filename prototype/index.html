@@ -283,6 +283,48 @@
             }
         }
 
+        /* Toast Notification Styling */
+        #toast-container {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--surface-dark);
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 9.5pt;
+            font-weight: 500;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--brand-border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+            z-index: 9999;
+            pointer-events: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        #toast-container.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        #toast-container svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--primary);
+            flex-shrink: 0;
+        }
+
+        @media print {
+            #toast-container {
+                display: none !important;
+            }
+        }
+
         /* Print Media Styles */
         @media print {
             body {
@@ -397,6 +439,33 @@
             </table>
         </div>
     </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-container">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+        </svg>
+        <span>Klik kanan dinonaktifkan untuk melindungi konten.</span>
+    </div>
+
+    <!-- Security Javascript -->
+    <script>
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            showToast();
+        });
+
+        let toastTimeout;
+        function showToast() {
+            const toast = document.getElementById('toast-container');
+            toast.classList.add('show');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(function() {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+    </script>
 
 </body>
 </html>
