@@ -592,6 +592,25 @@ export const translations = {
         },
       ],
     },
+    blog: {
+      subtitle: "Insights & Guides",
+      title: "Our Blog",
+      desc: "Technical guides, security updates, and design insights from the Novarsity dev team.",
+      searchPlaceholder: "Search articles...",
+      featuredTitle: "Featured Articles",
+      allTitle: "All Articles",
+      readArticle: "Read article",
+      noResultsTitle: "No articles found",
+      noResultsDesc:
+        "Try adjusting your query or resetting the category filter to find the article.",
+      resetFilters: "Reset Filters",
+      categories: [
+        { id: "all", label: "All Posts" },
+        { id: "web", label: "Web Development" },
+        { id: "backend", label: "Backend" },
+        { id: "security", label: "Security" },
+      ],
+    },
   },
   id: {
     common: {
@@ -1184,6 +1203,25 @@ export const translations = {
           q: "Apakah Anda menawarkan hosting server dan pemeliharaan jaringan?",
           a: "Ya, kami merancang sistem jaringan yang aman, mengonfigurasi server, mengelola database, serta menawarkan paket pemantauan dan dukungan berkelanjutan untuk menjaga infrastruktur Anda tetap online.",
         },
+      ],
+    },
+    blog: {
+      subtitle: "Wawasan & Panduan",
+      title: "Blog Kami",
+      desc: "Panduan teknis, pembaruan keamanan, dan wawasan desain dari tim pengembang Novarsity.",
+      searchPlaceholder: "Cari artikel...",
+      featuredTitle: "Artikel Unggulan",
+      allTitle: "Semua Artikel",
+      readArticle: "Baca artikel",
+      noResultsTitle: "Tidak ada artikel ditemukan",
+      noResultsDesc:
+        "Coba sesuaikan pencarian atau atur ulang filter kategori untuk menemukan artikel.",
+      resetFilters: "Atur Ulang Filter",
+      categories: [
+        { id: "all", label: "Semua Artikel" },
+        { id: "web", label: "Pengembangan Web" },
+        { id: "backend", label: "Backend" },
+        { id: "security", label: "Keamanan" },
       ],
     },
   },

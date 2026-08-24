@@ -1,18 +1,25 @@
-import { Inter, Poppins } from "next/font/google";
+import { Space_Grotesk, DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import ClientProviders from "../components/ClientProviders";
 import Footer from "../components/meta/Footer";
 import Header from "../components/meta/Header";
-import ClientProviders from "../components/ClientProviders";
 
-const poppins = Poppins({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-poppins",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-display",
 });
 
-const inter = Inter({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500"],
+  variable: "--font-body",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
 });
 
 export const metadata = {
@@ -27,7 +34,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="id"
-      className={`${poppins.variable} ${inter.variable}`}
+      className={`${spaceGrotesk.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -51,7 +58,7 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className="min-h-screen bg-background text-foreground antialiased font-sans">
+      <body className="min-h-screen antialiased" style={{ background: 'var(--color-paper)', color: 'var(--color-ink)', fontFamily: 'var(--font-body)' }}>
         <a href="#main-content" className="skip-nav">
           Skip to main content
         </a>

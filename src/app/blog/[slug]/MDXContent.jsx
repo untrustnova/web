@@ -9,9 +9,9 @@ function parseInline(text) {
   const parts = [];
   const regex = /(\*\*(.+?)\*\*|\*(.+?)\*|`(.+?)`|\[(.+?)\]\((.+?)\))/g;
   let lastIndex = 0;
-  let match;
+  let match = regex.exec(text);
 
-  while ((match = regex.exec(text)) !== null) {
+  while (match !== null) {
     // Push plain text before this match
     if (match.index > lastIndex) {
       parts.push(text.slice(lastIndex, match.index));
@@ -22,14 +22,14 @@ function parseInline(text) {
       parts.push(
         <strong key={match.index} className="font-bold text-brand-black">
           {match[2]}
-        </strong>
+        </strong>,
       );
     } else if (match[3] !== undefined) {
       // *italic*
       parts.push(
         <em key={match.index} className="italic">
           {match[3]}
-        </em>
+        </em>,
       );
     } else if (match[4] !== undefined) {
       // `code`
@@ -39,7 +39,7 @@ function parseInline(text) {
           className="px-1.5 py-0.5 rounded bg-brand-gray dark:bg-brand-gray/60 text-primary font-mono text-[0.85em] border border-brand-border"
         >
           {match[4]}
-        </code>
+        </code>,
       );
     } else if (match[5] !== undefined && match[6] !== undefined) {
       // [text](url)
@@ -52,11 +52,12 @@ function parseInline(text) {
           className="text-primary underline underline-offset-2 hover:text-primary-hover transition-colors"
         >
           {match[5]}
-        </a>
+        </a>,
       );
     }
 
     lastIndex = regex.lastIndex;
+    match = regex.exec(text);
   }
 
   // Push remaining plain text
@@ -184,12 +185,7 @@ export default function MDXContent({ content }) {
 
         // Horizontal rule
         if (text === "---" || text === "***") {
-          return (
-            <hr
-              key={blockKey}
-              className="border-brand-border my-6"
-            />
-          );
+          return <hr key={blockKey} className="border-brand-border my-6" />;
         }
 
         // Paragraphs (default)

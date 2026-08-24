@@ -1,17 +1,15 @@
 "use client";
 
-import {
-  IconBrandGithub,
-  IconBrandInstagram,
-  IconBrandWhatsapp,
-  IconMail,
-  IconPhone,
-} from "@tabler/icons-react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   CheckCircle,
   ExternalLinkIcon,
   FileQuestion,
+  Github,
+  Instagram,
+  Mail,
+  MessageCircle,
+  Phone,
   XCircle,
 } from "lucide-react";
 import { useState } from "react";
@@ -117,13 +115,13 @@ export default function ContactPage() {
 
   const socialLinks = [
     {
-      icon: IconBrandGithub,
+      icon: Github,
       href: "https://github.com/untrustnova",
       label: "GitHub",
       active: true,
     },
     {
-      icon: IconBrandInstagram,
+      icon: Instagram,
       href: "https://instagram.com/untrustnova",
       label: "Instagram",
       active: true,
@@ -131,7 +129,7 @@ export default function ContactPage() {
   ];
 
   const inputClass = (field) =>
-    `w-full px-4 py-2.5 rounded-lg border bg-brand-gray/20 dark:bg-black/30 text-brand-black dark:text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary text-sm font-sans transition-all ${
+    `w-full px-4 py-2.5 rounded-lg border bg-brand-gray/20 dark:bg-black/30 text-brand-black dark:text-foreground placeholder-muted focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary text-sm font-sans transition-[border-color,box-shadow] duration-150 ${
       fieldErrors[field]
         ? "border-red-400 dark:border-red-500/60 focus:ring-red-400/20 focus:border-red-400"
         : "border-brand-border"
@@ -173,7 +171,7 @@ export default function ContactPage() {
           >
             <div className="flex items-center gap-3">
               <div className="p-2.5 bg-primary/8 rounded-lg text-primary">
-                <IconBrandWhatsapp className="w-6 h-6" />
+                <MessageCircle className="w-6 h-6" />
               </div>
               <div>
                 <h2 className="text-lg font-bold text-brand-black font-heading">
@@ -354,7 +352,7 @@ export default function ContactPage() {
                   </>
                 ) : (
                   <>
-                    <IconBrandWhatsapp className="w-4.5 h-4.5" />
+                    <MessageCircle className="w-4.5 h-4.5" />
                     <span>
                       {lang === "id"
                         ? "Kirim via WhatsApp"
@@ -453,13 +451,10 @@ export default function ContactPage() {
 
             {/* Direct Contact Card */}
             <div
-              className="rounded-xl p-6 text-white relative overflow-hidden text-left"
-              style={{
-                background: "linear-gradient(135deg, #0e2540 0%, #0b1e35 100%)",
-              }}
+              className="rounded-xl p-6 text-white overflow-hidden text-left"
+              style={{ background: 'var(--color-surface-dark)' }}
             >
-              <div className="absolute top-0 right-0 w-48 h-48 bg-primary/15 rounded-full blur-3xl pointer-events-none" />
-              <div className="relative z-10 space-y-4">
+              <div className="space-y-4">
                 <h3 className="text-base font-bold font-heading">
                   {lang === "id" ? "Pertanyaan Mendesak?" : "Urgent inquiry?"}
                 </h3>
@@ -468,7 +463,7 @@ export default function ContactPage() {
                     href={`mailto:${emailTarget}`}
                     className="flex items-center gap-3 text-sm hover:text-primary transition-colors font-sans text-white/80"
                   >
-                    <IconMail className="w-4.5 h-4.5 text-white/40 shrink-0" />
+                    <Mail className="w-4.5 h-4.5 text-white/40 shrink-0" />
                     <span>{emailTarget}</span>
                   </a>
                   <a
@@ -477,14 +472,14 @@ export default function ContactPage() {
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 text-sm hover:text-[#25d366] transition-colors font-sans text-white/80"
                   >
-                    <IconBrandWhatsapp className="w-4.5 h-4.5 text-white/40 shrink-0" />
+                    <MessageCircle className="w-4.5 h-4.5 text-white/40 shrink-0" />
                     <span>+62 8124 5678 910</span>
                   </a>
                   <a
                     href={`tel:+628124567891`}
                     className="flex items-center gap-3 text-sm hover:text-primary transition-colors font-sans text-white/80"
                   >
-                    <IconPhone className="w-4.5 h-4.5 text-white/40 shrink-0" />
+                    <Phone className="w-4.5 h-4.5 text-white/40 shrink-0" />
                     <span>+62 8124 5678 910</span>
                   </a>
                   <p className="text-[11px] text-white/40 font-sans pt-2 border-t border-white/10 leading-relaxed">

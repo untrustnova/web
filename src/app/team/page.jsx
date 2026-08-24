@@ -1,11 +1,12 @@
 "use client";
 
-import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react";
+import { Github } from "lucide-react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
+import { team } from "../../data/homepage";
 import { useLanguage } from "../../lib/LanguageContext";
 import { translations } from "../../lib/translations";
-import { team } from "../../data/homepage";
 
 const roles = [
   { titleEn: "Frontend Projects", titleId: "Proyek Frontend", count: 12 },
@@ -28,11 +29,22 @@ export default function TeamPage() {
       role: memberTranslation?.role || member.role,
       bio: memberTranslation?.bio || member.bio,
       // Expertise data from team/page local data (not in homepage.js)
-      expertise: member.name === "Muhammad Harris Maulana Saputra"
-        ? ["Project Management", "Next.js & React", "TypeScript", "Frontend Architecture"]
-        : member.name === "Diandra Anursa"
-          ? ["Node.js", "Golang", "PostgreSQL & Redis", "DevOps & Docker"]
-          : ["JavaScript & Go", "Networking Architectures", "System Administration", "API Integrations"],
+      expertise:
+        member.name === "Muhammad Harris Maulana Saputra"
+          ? [
+              "Project Management",
+              "Next.js & React",
+              "TypeScript",
+              "Frontend Architecture",
+            ]
+          : member.name === "Diandra Anursa"
+            ? ["Node.js", "Golang", "PostgreSQL & Redis", "DevOps & Docker"]
+            : [
+                "JavaScript & Go",
+                "Networking Architectures",
+                "System Administration",
+                "API Integrations",
+              ],
     };
   });
 
@@ -43,14 +55,15 @@ export default function TeamPage() {
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Hero Section */}
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-4">
-          <div className="inline-flex items-center px-3 py-1 rounded-full bg-primary-light dark:bg-primary/20 text-primary text-xs font-semibold uppercase tracking-wider">
-            {t.subtitle}
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-brand-black">
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-brand-black" style={{ fontFamily: 'var(--font-display)', letterSpacing: '-0.025em' }}>
             {lang === "id" ? (
-              <>Temui <span className="text-primary">Tim Kami</span></>
+              <>
+                Temui <span className="text-primary">Tim Kami</span>
+              </>
             ) : (
-              <>Meet Our <span className="text-primary">Team</span></>
+              <>
+                Meet Our <span className="text-primary">Team</span>
+              </>
             )}
           </h1>
           <p className="text-sm sm:text-base text-foreground/70 font-sans leading-relaxed">
@@ -84,26 +97,25 @@ export default function TeamPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4 }}
-              className={`flex flex-col lg:flex-row gap-6 lg:gap-10 items-center p-5 sm:p-6 rounded-2xl border border-brand-border bg-white dark:bg-brand-gray/40 ${index % 2 === 1 ? "lg:flex-row-reverse" : ""
-                }`}
+              className={`flex flex-col lg:flex-row gap-6 lg:gap-10 items-center p-5 sm:p-6 rounded-2xl border border-brand-border bg-white dark:bg-brand-gray/40 ${
+                index % 2 === 1 ? "lg:flex-row-reverse" : ""
+              }`}
             >
               {/* Profile Image */}
               <div className="w-full sm:w-56 h-56 shrink-0 overflow-hidden rounded-xl border border-brand-border relative">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={member.image}
-                  alt={`Portrait photo of ${member.name}, ${member.role}`}
-                  className="w-full h-full object-cover"
-                  loading="lazy"
+                  alt={`Portrait of ${member.name}, ${member.role}`}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 640px) 100vw, 224px"
                 />
               </div>
 
               {/* Profile Info */}
               <div className="flex-1 space-y-4 w-full text-left">
                 <div className="space-y-1.5">
-                  <div className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-light dark:bg-primary/20 text-primary text-[10px] font-bold uppercase tracking-wider font-sans">
-                    {member.role}
-                  </div>
+                  <div style={{ color: 'var(--color-accent)', fontSize: '10px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em' }}>{member.role}</div>
                   <h2 className="text-2xl font-bold text-brand-black">
                     {member.name}
                   </h2>
@@ -135,10 +147,10 @@ export default function TeamPage() {
                     href={member.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-8 h-8 bg-brand-gray dark:bg-brand-gray/60 border border-brand-border/60 text-gray-500 dark:text-gray-400 rounded-full flex items-center justify-center hover:bg-brand-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors duration-150"
+                    className="w-8 h-8 bg-brand-gray dark:bg-brand-gray/60 border border-brand-border/60 text-gray-500 dark:text-gray-400 rounded-full flex items-center justify-center hover:bg-[var(--color-ink)] hover:text-[var(--color-paper)] transition-colors duration-150"
                     aria-label="GitHub Profile"
                   >
-                    <IconBrandGithub size={15} />
+                    <Github size={15} />
                   </a>
                   {/* LinkedIn hidden — no real URL yet */}
                 </div>
@@ -149,11 +161,10 @@ export default function TeamPage() {
 
         {/* Join CTA */}
         <div
-          className="mt-16 text-white rounded-2xl p-10 text-center relative overflow-hidden"
-          style={{ background: "linear-gradient(135deg, #1a3a5c 0%, #0e2540 40%, #0b1e35 100%)" }}
+          className="mt-16 text-white rounded-2xl p-10 text-center overflow-hidden"
+          style={{ background: 'var(--color-surface-dark)' }}
         >
-          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/15 rounded-full blur-3xl pointer-events-none" />
-          <div className="relative z-10 max-w-2xl mx-auto space-y-5">
+          <div className="max-w-2xl mx-auto space-y-5">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
               {t.bannerTitle}
             </h2>

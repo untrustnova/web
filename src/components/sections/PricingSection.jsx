@@ -1,12 +1,11 @@
 "use client";
 
+import { Check, ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
-import { ChevronRightIcon } from "lucide-react";
-import { Check } from "lucide-react";
 import { useState } from "react";
+import { homepageSamplePlans } from "../../data/homepage";
 import { useLanguage } from "../../lib/LanguageContext";
 import { translations } from "../../lib/translations";
-import { homepageSamplePlans } from "../../data/homepage";
 
 export default function PricingSection() {
   const { lang } = useLanguage();
@@ -27,15 +26,13 @@ export default function PricingSection() {
       className="w-full max-w-7xl mx-auto px-8 lg:px-12 py-24 sm:py-32 border-t border-brand-border/40"
     >
       <div className="max-w-3xl mx-auto text-center mb-10 space-y-2">
-        <div className="text-primary text-xs font-semibold tracking-wider font-sans uppercase">
-          {t.pricingSubtitle}
-        </div>
-        <h2 className="text-3xl sm:text-4xl font-bold text-brand-black">
+        <h2
+          className="text-3xl sm:text-4xl font-bold text-brand-black"
+          style={{ fontFamily: 'var(--font-display)', letterSpacing: '-0.025em' }}
+        >
           {t.pricingTitle}
         </h2>
-        <p className="text-foreground/80 font-sans text-sm">
-          {t.pricingDesc}
-        </p>
+        <p className="text-foreground/80 font-sans text-sm">{t.pricingDesc}</p>
 
         {/* Currency Toggle */}
         <div className="flex justify-center items-center gap-3 pt-3">
@@ -72,14 +69,18 @@ export default function PricingSection() {
         {homepageSamplePlans.map((plan) => (
           <div
             key={`${plan.serviceName}-${plan.name}`}
-            className={`group relative p-6 sm:p-8 bg-white dark:bg-brand-gray/40 rounded-2xl border flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl ${
+            className={`group relative p-6 sm:p-8 bg-white dark:bg-brand-gray/40 rounded-2xl border flex flex-col justify-between transition-[border-color] duration-[180ms] ${
               plan.popular
-                ? "border-primary shadow-md shadow-primary/5 scale-[1.03] z-10"
-                : "border-brand-border hover:border-primary/50"
+                ? "shadow-md shadow-primary/5"
+                : "border-brand-border hover:border-[var(--color-accent)]"
             }`}
+            style={plan.popular ? { borderColor: 'var(--color-accent)' } : undefined}
           >
             {plan.popular && (
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] font-bold tracking-wider uppercase px-3.5 py-1 rounded-full shadow-md">
+              <div
+                className="absolute -top-3.5 left-1/2 -translate-x-1/2 text-[10px] font-bold tracking-wider uppercase px-3.5 py-1 rounded-full shadow-md"
+                style={{ background: 'var(--color-accent)', color: 'var(--color-accent-ink)' }}
+              >
                 Best Seller
               </div>
             )}
@@ -101,12 +102,18 @@ export default function PricingSection() {
 
               <div className="flex items-baseline space-x-1">
                 {plan.isCustom || plan.name === "Enterprise" ? (
-                  <span className="text-3xl sm:text-4xl font-extrabold text-brand-black transition-all duration-300">
+                  <span
+                    className="text-3xl sm:text-4xl font-extrabold text-brand-black"
+                    style={{ fontVariantNumeric: 'tabular-nums', fontFamily: 'var(--font-display)' }}
+                  >
                     {tp.enterpriseCustom}
                   </span>
                 ) : (
                   <>
-                    <span className="text-3xl sm:text-4xl font-extrabold text-brand-black transition-all duration-300">
+                    <span
+                      className="text-3xl sm:text-4xl font-extrabold text-brand-black"
+                      style={{ fontVariantNumeric: 'tabular-nums', fontFamily: 'var(--font-display)' }}
+                    >
                       {formatPrice(plan.usdPrice)}
                     </span>
                     <span className="text-xs text-foreground/50 font-sans">
@@ -122,7 +129,10 @@ export default function PricingSection() {
                     key={feature}
                     className="flex items-start space-x-2.5 text-xs text-foreground/80 font-sans"
                   >
-                    <div className="w-4 h-4 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
+                    <div
+                      className="w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5"
+                      style={{ background: 'var(--color-accent-light)', color: 'var(--color-accent)' }}
+                    >
                       <Check size={10} className="stroke-[3]" />
                     </div>
                     <span>{feature}</span>
@@ -134,10 +144,10 @@ export default function PricingSection() {
             <div className="pt-8">
               <Link
                 href="/contact"
-                className={`w-full py-3 rounded-xl text-center text-xs font-semibold font-heading block transition-all duration-200 ${
+                className={`w-full py-3 rounded-full text-center text-xs font-semibold font-heading block transition-[background-color,border-color,color] duration-[180ms] ${
                   plan.popular
-                    ? "bg-primary hover:bg-primary-hover text-white shadow-md shadow-primary/20"
-                    : "bg-brand-gray dark:bg-brand-gray/60 hover:bg-primary hover:text-white text-brand-black dark:text-white border border-brand-border/60 hover:border-primary"
+                    ? "bg-[var(--color-accent)] text-[var(--color-accent-ink)] hover:bg-[var(--color-accent-hover)]"
+                    : "bg-transparent border border-[var(--color-rule)] text-[var(--color-ink-2)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
                 }`}
               >
                 {plan.cta}
@@ -150,7 +160,7 @@ export default function PricingSection() {
       <div className="mt-12 text-center">
         <Link
           href="/pricing"
-          className="inline-flex items-center px-6 py-3 bg-primary text-white hover:bg-primary-hover rounded-full text-xs font-semibold shadow-md shadow-primary/20 transition-all duration-200"
+          className="inline-flex items-center px-6 py-3 bg-[var(--color-ink)] text-[var(--color-paper)] hover:bg-[var(--color-accent)] hover:text-[var(--color-accent-ink)] rounded-full text-xs font-semibold transition-[background-color,color] duration-[180ms]"
         >
           <span>{t.pricingBtn}</span>
           <ChevronRightIcon size={12} className="ml-1.5" />

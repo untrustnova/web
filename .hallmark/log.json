@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "runs": [
+    {
+      "date": "2026-08-19",
+      "verb": "redesign",
+      "scope": "app",
+      "genre": "modern-minimal",
+      "theme": "Novarsity-sky-OKLCH",
+      "macrostructure": "Split Studio",
+      "nav": "N10",
+      "footer": "Ft5",
+      "design_system": "design.md",
+      "pages": [
+        "src/app/page.jsx (home)",
+        "src/app/services/page.jsx",
+        "src/app/pricing/page.jsx",
+        "src/app/team/page.jsx"
+      ],
+      "sections": [
+        "HeroSection",
+        "ServicesSection",
+        "ProjectsSection",
+        "TeamSection",
+        "CTASection",
+        "PartnersSection",
+        "TimelineSection"
+      ],
+      "meta": ["Header", "Footer"],
+      "foundation": ["globals.css", "layout.jsx"],
+      "audit_fixes": {
+        "critical_fixed": 10,
+        "major_fixed": 8,
+        "minor_fixed": 2,
+        "items": [
+          "overflow-x clip added to html+body",
+          "OKLCH token system replacing hex values",
+          "No transition-all anywhere",
+          "No blur orbs in any section",
+          "No eyebrow labels on section heads",
+          "No inline gradient backgrounds",
+          "Single icon set: Lucide only, @tabler removed",
+          "Named z-index scale replacing z-[9999]",
+          "Space Grotesk + DM Sans replacing Poppins + Inter",
+          "No hover:scale on images",
+          "No gradient text",
+          "Tabular numeral tokens on price displays",
+          "Font-variant-numeric applied to stats",
+          "Ft5 Statement footer replacing AI 4-column footer",
+          "N10 morphing nav replacing N1a static bar",
+          "CTA voice unified: ink-fill pill primary, outlined secondary",
+          "design.md created as locked system source",
+          "Hallmark stamp applied"
+        ]
+      }
+    }
+  ]
+}

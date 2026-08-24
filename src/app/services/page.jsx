@@ -1,11 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check } from "lucide-react";
 import Link from "next/link";
+import { services } from "../../data/homepage";
 import { useLanguage } from "../../lib/LanguageContext";
 import { translations } from "../../lib/translations";
-import { services } from "../../data/homepage";
 
 export default function ServicesPage() {
   const { lang } = useLanguage();
@@ -25,14 +24,15 @@ export default function ServicesPage() {
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Hero Section */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
-          <div className="inline-flex items-center px-3 py-1 rounded-full bg-primary-light dark:bg-primary/20 text-primary text-xs font-semibold uppercase tracking-wider">
-            {t.subtitle}
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-brand-black">
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-brand-black" style={{ fontFamily: 'var(--font-display)', letterSpacing: '-0.025em' }}>
             {lang === "id" ? (
-              <>Layanan <span className="text-primary">Kami</span></>
+              <>
+                Layanan <span style={{ color: 'var(--color-accent)' }}>Kami</span>
+              </>
             ) : (
-              <>Our <span className="text-primary">Services</span></>
+              <>
+                Our <span style={{ color: 'var(--color-accent)' }}>Services</span>
+              </>
             )}
           </h1>
           <p className="text-sm sm:text-base text-foreground/70 font-sans leading-relaxed">
@@ -48,12 +48,15 @@ export default function ServicesPage() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: localizedServices.indexOf(service) * 0.07, duration: 0.4 }}
-              className="group relative bg-white dark:bg-brand-gray/40 rounded-xl border border-brand-border p-6 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 flex flex-col justify-between"
+              transition={{
+                delay: localizedServices.indexOf(service) * 0.07,
+                duration: 0.4,
+              }}
+              className="group relative bg-white dark:bg-brand-gray/40 rounded-xl border border-brand-border p-6 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5 transition-[border-color,box-shadow] duration-[180ms] flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="inline-flex p-3 rounded-lg bg-primary/5 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-white">
+                  <div className="inline-flex p-3 rounded-lg bg-primary/5 text-primary transition-[background-color,color] duration-[180ms] group-hover:bg-primary group-hover:text-white">
                     {service.icon}
                   </div>
                   {service.active ? (
@@ -78,7 +81,7 @@ export default function ServicesPage() {
                       key={feature}
                       className="flex items-center text-[11px] text-foreground/70 font-sans"
                     >
-                      <div className="w-1.5 h-1.5 rounded-full bg-primary mr-3 shrink-0" />
+                      <div className="w-1.5 h-1.5 rounded-full mr-3 shrink-0" style={{ background: 'var(--color-accent)' }} />
                       <span>{feature}</span>
                     </div>
                   ))}
@@ -118,12 +121,11 @@ export default function ServicesPage() {
 
         {/* CTA Section */}
         <div
-          className="mt-16 text-white rounded-2xl p-10 text-center relative overflow-hidden"
-          style={{ background: "linear-gradient(135deg, #1a3a5c 0%, #0e2540 40%, #0b1e35 100%)" }}
+          className="mt-16 text-white rounded-2xl p-10 text-center overflow-hidden"
+          style={{ background: 'var(--color-surface-dark)' }}
         >
-          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/15 rounded-full blur-3xl pointer-events-none" />
-          <div className="relative z-10 space-y-5 max-w-2xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+          <div className="space-y-5 max-w-2xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight" style={{ fontFamily: 'var(--font-display)', letterSpacing: '-0.025em' }}>
               {t.ctaTitle}
             </h2>
             <p className="text-xs sm:text-sm text-white/60 font-sans leading-relaxed">

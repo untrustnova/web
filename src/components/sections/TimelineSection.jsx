@@ -13,18 +13,15 @@ export default function TimelineSection() {
   const currentItem = t.timeline[t.timeline.length - 1];
 
   return (
-    <section className="w-full max-w-7xl mx-auto px-8 lg:px-12 py-24 sm:py-32 border-b border-brand-border/40">
+    <section className="w-full max-w-7xl mx-auto px-8 lg:px-12 py-24 sm:py-32" style={{ borderBottom: '1px solid var(--color-rule)' }}>
       <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-start w-full">
         {/* Left Column */}
         <div className="lg:w-[38.2%] space-y-4">
-          <div className="text-primary text-xs font-semibold tracking-wider font-sans uppercase">
-            {translations[lang].common.aboutUs}
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-brand-black tracking-tight leading-[1.2]">
+          <h2 className="text-3xl sm:text-4xl font-bold text-brand-black tracking-tight leading-[1.2]" style={{ fontFamily: 'var(--font-display)', letterSpacing: '-0.025em' }}>
             {t.aboutTitle.split("\n").map((line, i, arr) => (
               <span key={line}>
                 {i === arr.length - 1 ? (
-                  <span className="text-primary">{line}</span>
+                  <span style={{ color: 'var(--color-accent)' }}>{line}</span>
                 ) : (
                   line
                 )}
@@ -51,10 +48,10 @@ export default function TimelineSection() {
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1, duration: 0.4 }}
             >
-              <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4.5 h-4.5 rounded-full border-4 border-white dark:border-[#0d0e12] bg-primary group-hover:scale-110 transition-transform duration-200 shadow-sm" />
+              <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4.5 h-4.5 rounded-full border-4 border-white dark:border-[#0d0e12] bg-primary transition-transform duration-200 shadow-sm" />
 
               <div className="space-y-1.5">
-                <span className="inline-block px-2.5 py-0.5 rounded bg-primary-light dark:bg-primary/20 text-primary text-[10px] font-bold font-sans">
+                <span className="inline-block px-2.5 py-0.5 rounded text-[10px] font-bold" style={{ background: 'var(--color-accent-light)', color: 'var(--color-accent)', fontFamily: 'var(--font-body)' }}>
                   {item.date}
                 </span>
                 <h3 className="text-base font-bold text-brand-black">
@@ -75,7 +72,7 @@ export default function TimelineSection() {
             viewport={{ once: true }}
             transition={{ delay: pastItems.length * 0.1, duration: 0.4 }}
           >
-            <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4.5 h-4.5 rounded-full border-4 border-white dark:border-[#0d0e12] bg-emerald-500 group-hover:scale-110 transition-transform duration-200 shadow-sm">
+            <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4.5 h-4.5 rounded-full border-4 border-white dark:border-[#0d0e12] bg-emerald-500 transition-transform duration-200 shadow-sm">
               <div className="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-75" />
             </div>
 

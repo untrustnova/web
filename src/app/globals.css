@@ -1,65 +1,144 @@
+/* Hallmark · genre: modern-minimal · macrostructure: Split Studio · theme: Novarsity-sky-OKLCH · design-system: design.md · nav: N10 · footer: Ft5 · contrast: pass (40-41) · mobile: pass */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */
+
 @import "tailwindcss";
 @import "@heroui/styles";
 
-/* ─── Light Mode ────────────────────────────────────────────── */
+/* ─── OKLCH Design Tokens — Light Mode ──────────────────────── */
 :root {
-  --background: #f8fafc;
-  --foreground: #111111;
-  --brand-black: #111111;
-  --brand-gray: #eef6fb;
-  --brand-border: #c9e5f4;
-  --primary: #3fb7eb;
-  --primary-hover: #28a3d6;
-  --primary-light: #e0f2fc;
-  --secondary: #65b3d7;
-  --accent: #9fcef8;
-  --muted: #666666;
-  --surface-dark: #0b1e2e;
-  --surface-cta: #0d2035;
+  --color-paper:        oklch(97%  0.006 220);
+  --color-paper-2:      oklch(93%  0.008 220);
+  --color-paper-3:      oklch(88%  0.010 220);
+  --color-rule:         oklch(82%  0.010 220);
+  --color-muted:        oklch(55%  0.008 220);
+  --color-ink-2:        oklch(38%  0.012 225);
+  --color-ink:          oklch(20%  0.012 225);
+  --color-accent:       oklch(66%  0.155 215);
+  --color-accent-hover: oklch(60%  0.165 215);
+  --color-accent-light: oklch(93%  0.025 215);
+  --color-accent-ink:   oklch(97%  0.006 220);
+  --color-focus:        oklch(55%  0.18  215);
+  --color-surface-dark: oklch(16%  0.015 225);
+  --color-dark-ink:     oklch(92%  0.008 220);
 
-  --font-mono:
-    var(--font-jetbrains-mono), var(--font-geist-mono), ui-monospace, monospace;
+  /* Named z-index scale */
+  --z-base:       0;
+  --z-raised:     10;
+  --z-sticky:     200;
+  --z-sticky-nav: 300;
+  --z-overlay:    400;
+  --z-modal:      500;
+
+  /* Spacing — 4pt scale */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs:  0.75rem;
+  --space-sm:  1rem;
+  --space-md:  1.5rem;
+  --space-lg:  2rem;
+  --space-xl:  3rem;
+  --space-2xl: 4.5rem;
+  --space-3xl: 7rem;
+
+  /* Motion */
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-short: 180ms;
+  --dur-med:   320ms;
+
+  /* Radius */
+  --radius-sm:   6px;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+
+  /* Legacy bridge tokens (for components still using old class names) */
+  --background:   var(--color-paper);
+  --foreground:   var(--color-ink);
+  --primary:      var(--color-accent);
+  --primary-hover: var(--color-accent-hover);
+  --primary-light: var(--color-accent-light);
+  --brand-border: var(--color-rule);
+  --brand-gray:   var(--color-paper-2);
+  --brand-black:  var(--color-ink);
+  --muted:        var(--color-muted);
+  --surface-dark: var(--color-surface-dark);
+  --surface-cta:  oklch(14% 0.015 225);
+  --secondary:    var(--color-accent);
+  --accent:       var(--color-accent-light);
 }
 
 /* ─── Dark Mode ─────────────────────────────────────────────── */
 :root.dark {
-  --background: #0c1520;
-  --foreground: #e8f0f7;
-  --brand-black: #e8f0f7;
-  --brand-gray: #121e2b;
-  --brand-border: #1a3048;
-  --primary-light: rgba(63, 183, 235, 0.12);
-  --muted: #8ba8bf;
-  --surface-dark: #081422;
-  --surface-cta: #0a1829;
+  --color-paper:        oklch(14%  0.012 225);
+  --color-paper-2:      oklch(18%  0.014 225);
+  --color-paper-3:      oklch(23%  0.014 225);
+  --color-rule:         oklch(30%  0.012 225);
+  --color-muted:        oklch(58%  0.010 220);
+  --color-ink-2:        oklch(72%  0.010 220);
+  --color-ink:          oklch(94%  0.006 220);
+  --color-accent:       oklch(72%  0.140 215);
+  --color-accent-hover: oklch(78%  0.130 215);
+  --color-accent-light: oklch(20%  0.035 215);
+  --color-accent-ink:   oklch(14%  0.012 225);
+  --color-focus:        oklch(72%  0.18  215);
+  --color-surface-dark: oklch(10%  0.012 225);
+  --color-dark-ink:     oklch(92%  0.008 220);
+
+  --background:    var(--color-paper);
+  --foreground:    var(--color-ink);
+  --primary:       var(--color-accent);
+  --primary-hover: var(--color-accent-hover);
+  --primary-light: var(--color-accent-light);
+  --brand-border:  var(--color-rule);
+  --brand-gray:    var(--color-paper-2);
+  --brand-black:   var(--color-ink);
+  --muted:         var(--color-muted);
+  --surface-dark:  var(--color-surface-dark);
+  --surface-cta:   oklch(10% 0.012 225);
 }
 
 /* ─── Tailwind Theme Tokens ─────────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --font-sans: var(--font-poppins), var(--font-inter), sans-serif;
-  --font-heading: var(--font-poppins), sans-serif;
-  --font-body: var(--font-inter), sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --color-background:    var(--color-paper);
+  --color-foreground:    var(--color-ink);
+  --color-primary:       var(--color-accent);
+  --color-primary-hover: var(--color-accent-hover);
+  --color-primary-light: var(--color-accent-light);
+  --color-secondary:     var(--color-accent);
+  --color-accent:        var(--color-accent-light);
+  --color-muted:         var(--color-muted);
+  --color-brand-black:   var(--color-ink);
+  --color-brand-dark:    var(--color-surface-dark);
+  --color-brand-gray:    var(--color-paper-2);
+  --color-brand-border:  var(--color-rule);
+  --color-surface-dark:  var(--color-surface-dark);
+  --color-surface-cta:   var(--surface-cta);
 
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-primary-hover: var(--primary-hover);
-  --color-primary-light: var(--primary-light);
-  --color-secondary: var(--secondary);
-  --color-accent: var(--accent);
-  --color-muted: var(--muted);
-  --color-brand-black: var(--brand-black);
-  --color-brand-dark: #0b1e2e;
-  --color-brand-gray: var(--brand-gray);
-  --color-brand-border: var(--brand-border);
-  --color-surface-dark: var(--surface-dark);
-  --color-surface-cta: var(--surface-cta);
+  --font-sans:    var(--font-body);
+  --font-heading: var(--font-display);
+  --font-body:    var(--font-body);
+  --font-mono:    var(--font-mono);
+}
+
+/* ─── Global reset: mobile clipping ────────────────────────── */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* ─── Base Body Styles ──────────────────────────────────────── */
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out);
 }
 
 /* ─── Dot Background Pattern ────────────────────────────────── */
 .image-dot {
-  background-image: radial-gradient(var(--brand-border) 1px, transparent 1px);
+  background-image: radial-gradient(var(--color-rule) 1px, transparent 1px);
   background-size: 18px 18px;
 }
 
@@ -69,31 +148,20 @@
   }
 }
 
-/* ─── Base Body Styles ──────────────────────────────────────── */
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-poppins), var(--font-inter), sans-serif;
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease,
-    border-color 0.3s ease;
-}
-
 /* ─── Custom Scrollbar ──────────────────────────────────────── */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  background: var(--color-paper);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--brand-border);
+  background: var(--color-rule);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--secondary);
+  background: var(--color-accent);
 }
 
 /* ─── Reduced Motion ────────────────────────────────────────── */
@@ -110,12 +178,8 @@ body {
 
 /* ─── Infinite Marquee ──────────────────────────────────────── */
 @keyframes marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+  0%   { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
 }
 
 .animate-marquee {
@@ -135,14 +199,14 @@ body {
   position: absolute;
   top: -100%;
   left: 1rem;
-  z-index: 9999;
+  z-index: var(--z-overlay);
   padding: 0.5rem 1rem;
-  background: var(--primary);
-  color: #fff;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
   font-size: 0.8rem;
   font-weight: 600;
   border-radius: 0 0 0.5rem 0.5rem;
-  transition: top 0.2s;
+  transition: top var(--dur-short) var(--ease-out);
 }
 .skip-nav:focus {
   top: 0;

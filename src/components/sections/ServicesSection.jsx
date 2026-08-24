@@ -1,11 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
 import { ChevronRightIcon } from "lucide-react";
+import Link from "next/link";
+import { services } from "../../data/homepage";
 import { useLanguage } from "../../lib/LanguageContext";
 import { translations } from "../../lib/translations";
-import { services } from "../../data/homepage";
 
 export default function ServicesSection() {
   const { lang } = useLanguage();
@@ -27,10 +27,10 @@ export default function ServicesSection() {
       <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-start w-full">
         {/* Left Column (Sticky Sidebar) */}
         <div className="lg:w-[38.2%] space-y-4 lg:sticky lg:top-24">
-          <div className="text-primary text-xs font-semibold tracking-wider font-sans uppercase">
-            {t.servicesSubtitle}
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-brand-black tracking-tight leading-[1.2]">
+          <h2
+            className="text-3xl sm:text-4xl font-bold tracking-tight leading-[1.2]"
+            style={{ fontFamily: 'var(--font-display)', letterSpacing: '-0.025em', color: 'var(--color-ink)' }}
+          >
             {t.servicesTitle.split("\n").map((line, i, arr) => (
               <span key={line}>
                 {line}
@@ -38,13 +38,22 @@ export default function ServicesSection() {
               </span>
             ))}
           </h2>
-          <p className="text-foreground/80 font-sans text-sm leading-relaxed">
+          <p className="font-sans text-sm leading-relaxed" style={{ color: 'var(--color-ink-2)' }}>
             {t.servicesDesc}
           </p>
           <div className="pt-1">
             <Link
               href="/services"
-              className="inline-flex items-center px-4.5 py-2 bg-primary-light dark:bg-primary/20 text-primary hover:bg-primary hover:text-white rounded-full text-xs font-semibold transition-all duration-200"
+              className="inline-flex items-center px-5 py-2.5 rounded-full text-xs font-semibold transition-[background-color,color] duration-[180ms]"
+              style={{ background: 'var(--color-ink)', color: 'var(--color-paper)' }}
+              onMouseEnter={e => {
+                e.currentTarget.style.background = 'var(--color-accent)';
+                e.currentTarget.style.color = 'var(--color-accent-ink, var(--color-paper))';
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.background = 'var(--color-ink)';
+                e.currentTarget.style.color = 'var(--color-paper)';
+              }}
             >
               <span>{t.servicesBtn}</span>
               <ChevronRightIcon size={12} className="ml-1" />
@@ -61,11 +70,17 @@ export default function ServicesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.05, duration: 0.4 }}
-              className="group relative p-5 bg-white dark:bg-brand-gray/40 rounded-xl border border-brand-border hover:-translate-y-0.5 hover:shadow-md transition-all duration-300 flex flex-col justify-between"
+              className="group relative p-5 rounded-xl border flex flex-col justify-between transition-[border-color] duration-[180ms] hover:border-[var(--color-accent)]"
+              style={{
+                background: 'var(--color-paper)',
+                borderColor: 'var(--color-rule)',
+              }}
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-lg bg-primary/5 text-primary flex items-center justify-center transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:scale-105">
+                  <div className="w-10 h-10 rounded-lg flex items-center justify-center transition-[background-color,color] duration-[180ms] group-hover:bg-primary group-hover:text-white"
+                    style={{ background: 'color-mix(in oklch, var(--color-accent) 8%, transparent)', color: 'var(--color-accent)' }}
+                  >
                     {service.icon}
                   </div>
                   {service.active ? (
@@ -78,13 +93,13 @@ export default function ServicesSection() {
                     </span>
                   )}
                 </div>
-                <h3 className="text-base font-bold text-brand-black">
+                <h3 className="text-base font-bold" style={{ color: 'var(--color-ink)' }}>
                   {service.title}
                 </h3>
-                <p className="text-[10px] font-mono text-brand-border/80 leading-relaxed">
+                <p className="text-[10px] font-mono leading-relaxed" style={{ color: 'var(--color-muted)' }}>
                   {service.cli}
                 </p>
-                <p className="text-xs text-foreground/60 font-sans leading-relaxed">
+                <p className="text-xs font-sans leading-relaxed" style={{ color: 'var(--color-ink-2)' }}>
                   {service.desc}
                 </p>
               </div>

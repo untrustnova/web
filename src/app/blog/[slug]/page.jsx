@@ -1,154 +1,25 @@
 "use client";
 
-import { IconBrandLinkedin, IconBrandTwitter } from "@tabler/icons-react";
 import {
   ArrowLeftIcon,
   CalendarIcon,
   ClockIcon,
   Copy,
+  Linkedin,
   MessageSquareIcon,
   Share2Icon,
   TagIcon,
+  Twitter,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { lazy, Suspense, useState } from "react";
+import { blogPosts } from "../../../data/blog";
 import ErrorBoundary from "./ErrorBoundary";
 
 // Lazy load MDX components
 const MDXContent = lazy(() => import("./MDXContent"));
-
-// Mock blog data
-const blogPosts = [
-  {
-    id: 1,
-    slug: "getting-started-with-nextjs-14",
-    title: "Getting Started with Next.js: Core Optimization Patterns",
-    excerpt:
-      "Learn how to structure codebases and manage server-side components using modern web framework parameters.",
-    mdxContent: `
-## Introduction to Next.js Optimization
-
-Next.js introduces powerful server-side paradigms that revolutionize how we build web applications. By separating Server and Client Components, developers can achieve high-performance applications with minimal initial JavaScript bundles.
-
-## Key Performance Techniques
-
-### 1. Server Actions
-
-Server Actions are asynchronous functions executed on the server. They enable secure mutations and data fetches directly inside form submissions without the need to define API endpoints.
-
-\`\`\`ts
-// app/actions.ts
-'use server'
-
-export async function createPost(formData) {
-  const title = formData.get('title')
-  // Secure database insert here
-}
-\`\`\`
-
-### 2. Built-in Optimizations
-
-Next.js handles automatic image optimization, layout shift prevention, and font self-hosting natively, ensuring that core web vitals remain stable.
-
-## Getting Started
-
-To initialize a Next.js environment:
-
-\`\`\`bash
-bun create next-app --typescript
-cd my-app
-bun dev
-\`\`\`
-
-Follow the command line settings to configure routing, styles, and linter settings.
-
-## Best Practices
-
-1. Keep database queries inside Server Components.
-2. Minimize client wrappers to keep JS bundles small.
-3. Utilize responsive images with next/image.
-4. Implement error boundaries and Suspense fallbacks.
-    `,
-    author: "Muhammad Harris Maulana Saputra",
-    authorRole: "Frontend Project Manager & Developer",
-    authorBio:
-      "Frontend developer specializing in building optimized interfaces with React and Next.js.",
-    date: "May 15, 2026",
-    readTime: "8 min",
-    category: "Web Development",
-    tags: ["Next.js", "React", "TypeScript", "Performance"],
-    image:
-      "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=500&fit=crop",
-    relatedPosts: [2, 3],
-  },
-  {
-    id: 2,
-    slug: "golang-microservices-architecture",
-    title: "Building Reliable Microservices and Server Routing",
-    excerpt:
-      "A technical walkthrough on designing backend architectures with Go and secure server configurations.",
-    mdxContent: `
-## Backend Architectures in Go
-
-Go is an excellent choice for microservices due to its speed, lightweight runtime, and concurrency primitives (goroutines).
-
-## Implementing REST Handlers
-
-A minimal HTTP server in Go:
-
-\`\`\`go
-package main
-
-import (
-    "fmt"
-    "net/http"
-)
-
-func main() {
-    http.HandleFunc("/api/v1", func(w http.ResponseWriter, r *http.Request) {
-        fmt.Fprintf(w, "Novarsity API Endpoint Active")
-    })
-    http.ListenAndServe(":8080", nil)
-}
-\`\`\`
-    `,
-    author: "Diandra Anursa",
-    authorRole: "Backend & Systems Developer",
-    authorBio:
-      "Backend developer specialized in writing high-concurrency services and database structures.",
-    date: "May 10, 2026",
-    readTime: "10 min",
-    category: "Backend",
-    tags: ["Golang", "Microservices", "API", "Architecture"],
-    image:
-      "https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=800&h=500&fit=crop",
-    relatedPosts: [1, 3],
-  },
-  {
-    id: 3,
-    slug: "modern-web-security-practices",
-    title: "Essential Security Protocols for Client-Server Integrity",
-    excerpt:
-      "Critical security layers and encryption audits to safeguard user data and database transactions.",
-    mdxContent: `
-## Web Security Operations
-
-Web applications must be hardened against standard vulnerability vectors. Ensure correct header security settings and audit network requests frequently.
-    `,
-    author: "Ernesto Yoofi",
-    authorRole: "Fullstack Developer & Network Architect",
-    authorBio:
-      "Fullstack engineer handling routing configurations and security audits.",
-    date: "April 20, 2026",
-    readTime: "7 min",
-    category: "Security",
-    tags: ["Security", "SSL", "System Admin"],
-    image:
-      "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&h=500&fit=crop",
-    relatedPosts: [1, 2],
-  },
-];
 
 // Loading fallback component
 function LoadingFallback() {
@@ -291,11 +162,12 @@ export default function BlogPostPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-5 border-y border-brand-border/60">
               <div className="flex items-center">
                 <div className="w-10 h-10 rounded-full bg-brand-gray border border-brand-border/60 overflow-hidden shrink-0 mr-3">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="https://github.com/witthayanuraks.png"
+                  <Image
+                    src={post.authorImage}
                     alt={post.author}
-                    className="w-full h-full object-cover"
+                    fill
+                    className="object-cover"
+                    sizes="40px"
                   />
                 </div>
                 <div>
@@ -323,11 +195,13 @@ export default function BlogPostPage() {
 
           {/* Featured Image */}
           <div className="relative h-64 sm:h-96 rounded-xl overflow-hidden mb-12 border border-brand-border/60 bg-brand-gray">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={post.image}
               alt={post.title}
-              className="w-full h-full object-cover"
+              fill
+              className="object-cover"
+              sizes="(max-width: 640px) 100vw, 896px"
+              priority
             />
           </div>
 
@@ -355,7 +229,7 @@ export default function BlogPostPage() {
                   className="p-2 bg-brand-gray border border-brand-border/60 text-gray-600 rounded-full hover:bg-primary hover:text-white hover:border-primary transition-colors duration-150"
                   aria-label="Share on Twitter"
                 >
-                  <IconBrandTwitter className="w-4 h-4" />
+                  <Twitter className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
@@ -363,7 +237,7 @@ export default function BlogPostPage() {
                   className="p-2 bg-brand-gray border border-brand-border/60 text-gray-600 rounded-full hover:bg-primary hover:text-white hover:border-primary transition-colors duration-150"
                   aria-label="Share on LinkedIn"
                 >
-                  <IconBrandLinkedin className="w-4 h-4" />
+                  <Linkedin className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
@@ -389,11 +263,12 @@ export default function BlogPostPage() {
             </h3>
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
               <div className="w-12 h-12 rounded-full overflow-hidden bg-white border border-brand-border shrink-0">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="https://github.com/witthayanuraks.png"
+                <Image
+                  src={post.authorImage}
                   alt={post.author}
-                  className="w-full h-full object-cover"
+                  fill
+                  className="object-cover"
+                  sizes="48px"
                 />
               </div>
               <div>
@@ -439,16 +314,16 @@ export default function BlogPostPage() {
                     href={`/blog/${relatedPost.slug}`}
                     className="group block"
                   >
-                    <div className="bg-white rounded-xl border border-brand-border p-5 hover:border-primary/50 hover:shadow-xl transition-all duration-300 h-full flex flex-col justify-between">
+                    <div className="bg-white dark:bg-brand-gray/40 rounded-xl border border-brand-border p-5 hover:border-primary/50 hover:shadow-xl transition-[border-color,box-shadow] duration-300 h-full flex flex-col justify-between">
                       <div className="space-y-2">
-                        <h4 className="text-sm font-bold text-brand-black group-hover:text-primary transition-colors line-clamp-2">
+                        <h4 className="text-sm font-bold text-brand-black dark:text-white group-hover:text-primary transition-colors line-clamp-2">
                           {relatedPost.title}
                         </h4>
-                        <p className="text-xs text-gray-500 font-sans line-clamp-2 leading-relaxed">
+                        <p className="text-xs text-gray-500 dark:text-gray-400 font-sans line-clamp-2 leading-relaxed">
                           {relatedPost.excerpt}
                         </p>
                       </div>
-                      <div className="flex items-center text-[10px] text-gray-400 font-sans pt-4 mt-4 border-t border-brand-border/60">
+                      <div className="flex items-center text-[10px] text-gray-400 dark:text-gray-500 font-sans pt-4 mt-4 border-t border-brand-border/60">
                         <span className="px-2 py-0.5 bg-brand-gray border border-brand-border/60 rounded text-[9px] font-bold uppercase tracking-wider mr-3">
                           {relatedPost.category}
                         </span>

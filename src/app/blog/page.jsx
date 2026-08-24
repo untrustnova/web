@@ -8,67 +8,30 @@ import {
   SearchIcon,
   UserIcon,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { blogPosts } from "../../data/blog";
+import { useLanguage } from "../../lib/LanguageContext";
+import { translations } from "../../lib/translations";
 
-// Blog posts data
-const blogPosts = [
-  {
-    id: 1,
-    slug: "getting-started-with-nextjs-14",
-    title: "Getting Started with Next.js: Core Optimization Patterns",
-    excerpt:
-      "Learn how to structure codebases and manage server-side components using modern web framework parameters.",
-    author: "Muhammad Harris Maulana Saputra",
-    date: "2026-05-15",
-    readTime: "8 min",
-    category: "Web Development",
-    tags: ["Next.js", "React", "TypeScript", "Performance"],
-    image:
-      "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=500&fit=crop",
-    featured: true,
-  },
-  {
-    id: 2,
-    slug: "golang-microservices-architecture",
-    title: "Building Reliable Microservices and Server Routing",
-    excerpt:
-      "A technical walkthrough on designing backend architectures with Go and secure server configurations.",
-    author: "Diandra Anursa",
-    date: "2026-05-10",
-    readTime: "10 min",
-    category: "Backend",
-    tags: ["Golang", "Microservices", "API", "Architecture"],
-    image:
-      "https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=800&h=500&fit=crop",
-    featured: true,
-  },
-  {
-    id: 3,
-    slug: "modern-web-security-practices",
-    title: "Essential Security Protocols for Client-Server Integrity",
-    excerpt:
-      "Critical security layers and encryption audits to safeguard user data and database transactions.",
-    author: "Ernesto Yoofi",
-    date: "2026-04-20",
-    readTime: "7 min",
-    category: "Security",
-    tags: ["Security", "SSL", "System Admin"],
-    image:
-      "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&h=500&fit=crop",
-    featured: false,
-  },
-];
-
-const categories = ["All Posts", "Web Development", "Backend", "Security"];
+const categoryMap = {
+  all: "All Posts",
+  web: "Web Development",
+  backend: "Backend",
+  security: "Security",
+};
 
 export default function BlogPage() {
-  const [selectedCategory, setSelectedCategory] = useState("All Posts");
+  const { lang } = useLanguage();
+  const t = translations[lang].blog;
+  const [selectedCategory, setSelectedCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
 
   const filteredPosts = blogPosts.filter((post) => {
+    const targetCategory = categoryMap[selectedCategory];
     const matchesCategory =
-      selectedCategory === "All Posts" || post.category === selectedCategory;
+      selectedCategory === "all" || post.category === targetCategory;
     const matchesSearch =
       searchQuery === "" ||
       post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -91,14 +54,13 @@ export default function BlogPage() {
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-4">
           <div className="inline-flex items-center px-3 py-1 rounded-full bg-primary-light dark:bg-primary/20 text-primary text-xs font-semibold uppercase tracking-wider">
             <BookOpenIcon className="w-3.5 h-3.5 mr-1.5" />
-            Insights & Guides
+            {t.subtitle}
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-brand-black">
-            Our <span className="text-primary">Blog</span>
+            {t.title}
           </h1>
           <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 font-sans leading-relaxed">
-            Technical guides, security updates, and design insights from the
-            Novarsity dev team.
+            {t.desc}
           </p>
         </div>
 
@@ -108,36 +70,37 @@ export default function BlogPage() {
             <SearchIcon className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
             <input
               type="text"
-              placeholder="Search articles..."
+              placeholder={t.searchPlaceholder}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-11 pr-4 py-2.5 border border-brand-border bg-brand-gray/20 dark:bg-black/30 text-brand-black placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm font-sans rounded-full transition-all"
+              className="w-full pl-11 pr-4 py-2.5 border border-brand-border bg-brand-gray/20 dark:bg-black/30 text-brand-black placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[var(--color-focus)]/20 focus:border-[var(--color-accent)] text-sm font-sans rounded-full transition-[border-color] duration-[180ms]"
             />
           </div>
         </div>
 
         {/* Categories */}
         <div className="flex flex-wrap gap-2 justify-center mb-10">
-          {categories.map((category) => (
+          {t.categories.map((category) => (
             <button
               type="button"
-              key={category}
-              onClick={() => setSelectedCategory(category)}
-              className={`px-4.5 py-1.5 rounded-full text-xs font-semibold border transition-all duration-200 ${selectedCategory === category
+              key={category.id}
+              onClick={() => setSelectedCategory(category.id)}
+              className={`px-4.5 py-1.5 rounded-full text-xs font-semibold border transition-[background-color,border-color,color] duration-[180ms] ${
+                selectedCategory === category.id
                   ? "bg-primary text-white border-primary shadow-sm shadow-primary/25"
                   : "bg-brand-gray dark:bg-brand-gray/40 text-gray-600 dark:text-gray-300 border-brand-border/40 hover:bg-gray-200 dark:hover:bg-brand-border hover:text-brand-black dark:hover:text-white"
-                }`}
+              }`}
             >
-              {category}
+              {category.label}
             </button>
           ))}
         </div>
 
         {/* Featured Posts */}
-        {selectedCategory === "All Posts" && featuredPosts.length > 0 && (
+        {selectedCategory === "all" && featuredPosts.length > 0 && (
           <div className="mb-12">
             <h2 className="text-lg font-bold text-brand-black mb-6 font-heading uppercase tracking-wide text-gray-400 dark:text-gray-500">
-              Featured Articles
+              {t.featuredTitle}
             </h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {featuredPosts.map((post) => (
@@ -146,14 +109,14 @@ export default function BlogPage() {
                   href={`/blog/${post.slug}`}
                   className="group block"
                 >
-                  <div className="bg-white dark:bg-brand-gray/40 rounded-xl border border-brand-border overflow-hidden flex flex-col justify-between hover:border-primary/50 hover:shadow-xl transition-all duration-300 h-full">
+                  <div className="bg-white dark:bg-brand-gray/40 rounded-xl border border-brand-border overflow-hidden flex flex-col justify-between hover:border-[var(--color-accent)] transition-[border-color] duration-[180ms] h-full">
                     <div className="relative h-60 overflow-hidden bg-brand-gray">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                      <Image
                         src={post.image}
                         alt={post.title}
-                        className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
-                        loading="lazy"
+                        fill
+                        className="object-cover group-hover:scale-103 transition-transform duration-500"
+                        sizes="(max-width: 1024px) 100vw, 50vw"
                       />
                       <div className="absolute top-4 left-4">
                         <span className="px-2.5 py-0.5 bg-white/90 dark:bg-[#111622]/90 border border-brand-border text-brand-black dark:text-white rounded-md text-[10px] font-bold uppercase tracking-wider">
@@ -163,7 +126,7 @@ export default function BlogPage() {
                     </div>
                     <div className="p-5 flex-1 flex flex-col justify-between text-left">
                       <div className="space-y-2.5">
-                        <h3 className="text-xl sm:text-2xl font-bold text-brand-black group-hover:text-primary transition-colors leading-snug">
+                        <h3 className="text-xl sm:text-2xl font-bold text-brand-black dark:text-white group-hover:text-primary transition-colors leading-snug">
                           {post.title}
                         </h3>
                         <p className="text-xs text-gray-500 dark:text-gray-400 font-sans leading-relaxed">
@@ -180,7 +143,7 @@ export default function BlogPage() {
                           <span>{post.date}</span>
                         </div>
                         <div className="flex items-center text-xs font-semibold text-primary group-hover:translate-x-1 transition-transform">
-                          <span>Read article</span>
+                          <span>{t.readArticle}</span>
                           <ArrowRightIcon className="w-3.5 h-3.5 ml-1.5" />
                         </div>
                       </div>
@@ -194,9 +157,9 @@ export default function BlogPage() {
 
         {/* All Posts Grid */}
         <div>
-          {selectedCategory === "All Posts" && featuredPosts.length > 0 && (
+          {selectedCategory === "all" && featuredPosts.length > 0 && (
             <h2 className="text-lg font-bold text-brand-black mb-6 font-heading uppercase tracking-wide text-gray-400 dark:text-gray-500">
-              All Articles
+              {t.allTitle}
             </h2>
           )}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -206,14 +169,14 @@ export default function BlogPage() {
                 href={`/blog/${post.slug}`}
                 className="group block"
               >
-                <div className="bg-white dark:bg-brand-gray/40 rounded-xl border border-brand-border overflow-hidden hover:border-primary/50 hover:shadow-xl transition-all duration-300 flex flex-col justify-between h-full">
+                <div className="bg-white dark:bg-brand-gray/40 rounded-xl border border-brand-border overflow-hidden hover:border-[var(--color-accent)] transition-[border-color] duration-[180ms] flex flex-col justify-between h-full">
                   <div className="relative h-44 overflow-hidden bg-brand-gray">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Image
                       src={post.image}
                       alt={post.title}
-                      className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
-                      loading="lazy"
+                      fill
+                      className="object-cover group-hover:scale-103 transition-transform duration-500"
+                      sizes="(max-width: 768px) 100vw, 33vw"
                     />
                     <div className="absolute top-3 right-3">
                       <span className="px-2.5 py-0.5 bg-white/90 dark:bg-[#111622]/90 border border-brand-border text-brand-black dark:text-white rounded-md text-[9px] font-bold uppercase tracking-wider">
@@ -223,7 +186,7 @@ export default function BlogPage() {
                   </div>
                   <div className="p-5 flex-1 flex flex-col justify-between text-left">
                     <div className="space-y-2.5">
-                      <h3 className="text-sm font-bold text-brand-black group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+                      <h3 className="text-sm font-bold text-brand-black dark:text-white group-hover:text-primary transition-colors line-clamp-2 leading-snug">
                         {post.title}
                       </h3>
                       <p className="text-xs text-gray-500 dark:text-gray-400 font-sans leading-relaxed line-clamp-2">
@@ -271,21 +234,20 @@ export default function BlogPage() {
           <div className="text-center py-16">
             <div className="text-3xl mb-4">🔍</div>
             <h3 className="text-lg font-bold text-brand-black mb-2">
-              No articles found
+              {t.noResultsTitle}
             </h3>
             <p className="text-xs text-gray-500 dark:text-gray-400 max-w-xs mx-auto mb-5">
-              Try adjusting your query or resetting the category filter to find
-              the article.
+              {t.noResultsDesc}
             </p>
             <button
               type="button"
               onClick={() => {
-                setSelectedCategory("All Posts");
+                setSelectedCategory("all");
                 setSearchQuery("");
               }}
               className="px-5 py-2.5 bg-primary text-white rounded-full text-xs font-semibold hover:bg-primary-hover transition-colors shadow-sm"
             >
-              Reset Filters
+              {t.resetFilters}
             </button>
           </div>
         )}

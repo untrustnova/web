@@ -6,6 +6,8 @@ import {
   SmartphoneIcon,
   VideoIcon,
 } from "lucide-react";
+import { latestBlogs as blogLatest } from "./blog";
+import { getLatestProjects } from "./projects";
 
 // Inline SVG icons for partners
 const IconKemendikbud = ({ size = 18 }) => (
@@ -358,80 +360,5 @@ export const team = [
   },
 ];
 
-export const latestProjects = [
-  {
-    id: 1,
-    title: "Novarsity Web Framework",
-    desc: "A high-performance boilerplate and component setup optimized for React 19, Next.js 16, and Tailwind CSS v4.",
-    category: "Web Apps",
-    tags: ["Next.js", "React 19", "Tailwind CSS v4"],
-    stars: 148,
-    contributors: 3,
-    image:
-      "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=400&fit=crop",
-    github: "https://github.com/untrustnova",
-  },
-  {
-    id: 2,
-    title: "Enterprise Core Network Architectures",
-    desc: "Automated network setups using Terraform and Cloud Core networks designed for high availability and failover.",
-    category: "Networking",
-    tags: ["Terraform", "AWS", "IT Security"],
-    stars: 34,
-    contributors: 2,
-    image:
-      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=400&fit=crop",
-    github: "https://github.com/untrustnova",
-  },
-  {
-    id: 3,
-    title: "Sleek UI Design Token System",
-    desc: "A design system built to bridge the gap between Figma design tokens and Next.js tailwind configurations.",
-    category: "UI/UX Design",
-    tags: ["Figma", "UI/UX", "Design Tokens"],
-    stars: 87,
-    contributors: 2,
-    image:
-      "https://images.unsplash.com/photo-1561070791-26c113006238?w=800&h=400&fit=crop",
-    github: "https://github.com/untrustnova",
-  },
-];
-
-export const latestBlogs = [
-  {
-    slug: "getting-started-with-nextjs-14",
-    title: "Getting Started with Next.js: Core Optimization Patterns",
-    excerpt:
-      "Learn how to structure codebases and manage server-side components using modern web framework parameters.",
-    author: "Muhammad Harris Maulana Saputra",
-    date: "2026-05-15",
-    readTime: "8 min",
-    category: "Web Development",
-    image:
-      "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=500&fit=crop",
-  },
-  {
-    slug: "golang-microservices-architecture",
-    title: "Building Reliable Microservices and Server Routing",
-    excerpt:
-      "A technical walkthrough on designing backend architectures with Go and secure server configurations.",
-    author: "Diandra Anursa",
-    date: "2026-05-10",
-    readTime: "10 min",
-    category: "Backend",
-    image:
-      "https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=800&h=500&fit=crop",
-  },
-  {
-    slug: "modern-web-security-practices",
-    title: "Essential Security Protocols for Client-Server Integrity",
-    excerpt:
-      "Critical security layers and encryption audits to safeguard user data and database transactions.",
-    author: "Ernesto Yoofi",
-    date: "2026-04-20",
-    readTime: "7 min",
-    category: "Security",
-    image:
-      "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&h=500&fit=crop",
-  },
-];
+export const latestProjects = getLatestProjects("en");
+export const latestBlogs = blogLatest;

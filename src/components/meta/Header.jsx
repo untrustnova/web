@@ -4,6 +4,7 @@ import {
   BookOpenIcon,
   Coins,
   CpuIcon,
+  FolderGit2,
   Globe2Icon,
   HomeIcon,
   MailIcon,
@@ -14,13 +15,14 @@ import {
   UsersIcon,
   XIcon,
 } from "lucide-react";
-import { IconBrandGithub } from "@tabler/icons-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useIntro } from "../../lib/IntroContext";
 import { useLanguage } from "../../lib/LanguageContext";
 
 export default function Header() {
+  const { isIntroActive } = useIntro();
   const { lang, setLang } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
@@ -41,7 +43,7 @@ export default function Header() {
 
   // Monitor scroll height — 70px threshold with hysteresis
   useEffect(() => {
-    let lastScrollY = window.scrollY;
+    let _lastScrollY = window.scrollY;
     const handleScroll = () => {
       const currentY = window.scrollY;
       if (currentY > 70) {
@@ -49,7 +51,7 @@ export default function Header() {
       } else if (currentY < 40) {
         setIsScrolled(false);
       }
-      lastScrollY = currentY;
+      _lastScrollY = currentY;
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -58,7 +60,7 @@ export default function Header() {
   // Close mobile menu on route change
   useEffect(() => {
     setIsOpen(false);
-  }, [pathname]);
+  }, []);
 
   // Get theme from DOM
   useEffect(() => {
@@ -72,7 +74,10 @@ export default function Header() {
   useEffect(() => {
     if (activeDropdown !== "lang") return;
     const handleClickOutside = (e) => {
-      if (langDropdownRef.current && !langDropdownRef.current.contains(e.target)) {
+      if (
+        langDropdownRef.current &&
+        !langDropdownRef.current.contains(e.target)
+      ) {
         setActiveDropdown(null);
       }
     };
@@ -99,43 +104,66 @@ export default function Header() {
   }, []);
 
   const navLinkClass = (active) =>
-    `px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+    `px-4 py-1.5 rounded-full text-sm font-medium transition-[background-color,color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)] focus-visible:ring-offset-2 ${
       active
-        ? "bg-primary text-white shadow-sm shadow-primary/20"
-        : "text-foreground/70 hover:text-primary hover:bg-primary/8 dark:text-foreground/70 dark:hover:text-primary dark:hover:bg-primary/8"
+        ? "bg-[var(--color-accent)] text-[var(--color-accent-ink)]"
+        : "text-[var(--color-muted)] hover:text-[var(--color-accent)]"
     }`;
 
   return (
     <header
-      className={`sticky top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled ? "pt-3 px-4" : "p-0"
-      }`}
+      className={`sticky top-0 w-full transition-[padding] duration-300 ${
+        isIntroActive ? "opacity-0 pointer-events-none" : ""
+      } ${isScrolled ? "pt-3 px-4" : "p-0"}`}
+      style={{ zIndex: "var(--z-sticky-nav)" }}
     >
       <div
-        className={`mx-auto transition-all duration-300 ${
+        className={`mx-auto transition-[max-width,background-color,border-radius,box-shadow,padding] duration-300 backdrop-blur-md ${
           isScrolled
-            ? "max-w-6xl w-full rounded-xl border border-brand-border/60 shadow-lg bg-white/85 dark:bg-brand-gray/90 backdrop-blur-md px-6"
-            : "max-w-full w-full rounded-none border-b border-brand-border/60 bg-white/95 dark:bg-brand-gray/95 backdrop-blur-md px-8 lg:px-12"
+            ? "max-w-[44rem] w-[calc(100%-2rem)] rounded-full border shadow-lg px-5"
+            : "max-w-full w-full rounded-none border-b px-8 lg:px-12"
         }`}
+        style={{
+          background: isScrolled
+            ? "color-mix(in srgb, var(--color-paper) 90%, transparent)"
+            : "color-mix(in srgb, var(--color-paper) 95%, transparent)",
+          borderColor: "var(--color-rule)",
+        }}
       >
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center">
             <Link
               href="/"
-              className="flex items-center space-x-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-lg"
+              className="flex items-center space-x-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)] focus-visible:ring-offset-2 rounded-lg"
             >
-              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center font-bold text-white text-base font-heading shadow-md shadow-primary/25">
+              <div
+                className="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-base"
+                style={{
+                  background: "var(--color-accent)",
+                  color: "var(--color-accent-ink)",
+                  fontFamily: "var(--font-display)",
+                }}
+              >
                 N
               </div>
-              <span className="text-xl font-bold font-heading text-brand-black dark:text-white tracking-tight">
+              <span
+                className="text-xl font-bold tracking-tight"
+                style={{
+                  fontFamily: "var(--font-display)",
+                  color: "var(--color-ink)",
+                }}
+              >
                 Novarsity
               </span>
             </Link>
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-1" aria-label="Main navigation">
+          <nav
+            className="hidden md:flex items-center space-x-1"
+            aria-label="Main navigation"
+          >
             <Link href="/" className={navLinkClass(pathname === "/")}>
               {lang === "id" ? "Beranda" : "Home"}
             </Link>
@@ -170,13 +198,21 @@ export default function Header() {
             <button
               type="button"
               onClick={toggleTheme}
-              className="p-2 rounded-full hover:bg-primary/8 text-foreground/60 hover:text-primary dark:text-foreground/70 dark:hover:text-primary transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-              aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+              className="p-2 rounded-full transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)] focus-visible:ring-offset-2"
+              style={{ color: "var(--color-muted)" }}
+              aria-label={
+                theme === "light"
+                  ? "Switch to dark mode"
+                  : "Switch to light mode"
+              }
             >
               {theme === "light" ? (
                 <MoonIcon className="w-4.5 h-4.5" />
               ) : (
-                <SunIcon className="w-4.5 h-4.5 text-primary" />
+                <SunIcon
+                  className="w-4.5 h-4.5"
+                  style={{ color: "var(--color-accent)" }}
+                />
               )}
             </button>
 
@@ -187,7 +223,8 @@ export default function Header() {
                 onClick={() =>
                   setActiveDropdown(activeDropdown === "lang" ? null : "lang")
                 }
-                className="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-full hover:bg-primary/8 text-foreground/60 hover:text-primary transition-colors text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                className="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-full transition-[background-color,color] text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)] focus-visible:ring-offset-2"
+                style={{ color: "var(--color-muted)", fontFamily: "var(--font-body)" }}
                 aria-label="Change language"
                 aria-expanded={activeDropdown === "lang"}
                 aria-haspopup="listbox"
@@ -202,7 +239,13 @@ export default function Header() {
                   role="listbox"
                   aria-label="Select language"
                 >
-                  <div className="bg-white dark:bg-brand-gray border border-brand-border/60 rounded-xl shadow-xl py-1.5 w-28 text-left">
+                  <div
+                    className="rounded-xl shadow-xl py-1.5 w-28 text-left"
+                    style={{
+                      background: "var(--color-paper)",
+                      border: "1px solid var(--color-rule)",
+                    }}
+                  >
                     {[
                       { code: "en", label: "English" },
                       { code: "id", label: "Indonesia" },
@@ -216,15 +259,21 @@ export default function Header() {
                           setLang(code);
                           setActiveDropdown(null);
                         }}
-                        className={`w-full px-4 py-2 text-xs font-semibold text-left transition-colors flex items-center justify-between ${
-                          lang === code
-                            ? "text-primary bg-primary/8"
-                            : "text-foreground/70 hover:bg-primary/5 hover:text-primary"
-                        }`}
+                        className="w-full px-4 py-2 text-xs font-semibold text-left transition-[background-color,color] flex items-center justify-between"
+                        style={{
+                          color:
+                            lang === code
+                              ? "var(--color-accent)"
+                              : "var(--color-muted)",
+                          fontFamily: "var(--font-body)",
+                        }}
                       >
                         <span>{label}</span>
                         {lang === code && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                          <span
+                            className="w-1.5 h-1.5 rounded-full"
+                            style={{ background: "var(--color-accent)" }}
+                          />
                         )}
                       </button>
                     ))}
@@ -238,10 +287,23 @@ export default function Header() {
               href="https://github.com/untrustnova"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:flex items-center px-4 py-2 bg-brand-black text-white dark:bg-white dark:text-black rounded-full hover:bg-primary hover:text-white dark:hover:bg-primary dark:hover:text-white transition-colors text-sm font-medium duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="hidden md:flex items-center px-4 py-2 rounded-full transition-[background-color,color] text-sm font-medium duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)] focus-visible:ring-offset-2"
+              style={{
+                background: "var(--color-ink)",
+                color: "var(--color-paper)",
+                fontFamily: "var(--font-body)",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = "var(--color-accent)";
+                e.currentTarget.style.color = "var(--color-accent-ink)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = "var(--color-ink)";
+                e.currentTarget.style.color = "var(--color-paper)";
+              }}
               aria-label="Visit Novarsity on GitHub"
             >
-              <IconBrandGithub className="w-4 h-4 mr-1.5" />
+              <FolderGit2 className="w-4 h-4 mr-1.5" />
               <span>GitHub</span>
             </a>
 
@@ -249,7 +311,8 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden p-2 rounded-lg hover:bg-primary/8 text-foreground/70 hover:text-primary dark:text-foreground/70 dark:hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="md:hidden p-2 rounded-lg transition-[background-color,color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)] focus-visible:ring-offset-2"
+              style={{ color: "var(--color-muted)" }}
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
               aria-controls="mobile-drawer"
@@ -274,32 +337,53 @@ export default function Header() {
       {/* Mobile Drawer */}
       <div
         id="mobile-drawer"
-        className={`fixed top-0 right-0 bottom-0 z-50 w-[290px] max-w-[82vw] bg-white dark:bg-[#080e18] border-l border-brand-border/60 shadow-2xl p-6 flex flex-col justify-between transform transition-transform duration-300 ease-in-out md:hidden ${
+        className={`fixed top-0 right-0 bottom-0 z-50 w-[290px] max-w-[82vw] border-l shadow-2xl p-6 flex flex-col justify-between transform transition-transform duration-300 ease-in-out md:hidden ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
+        style={{
+          background: "var(--color-paper)",
+          borderColor: "var(--color-rule)",
+        }}
         role="dialog"
         aria-modal="true"
         aria-label="Navigation menu"
       >
         <div className="space-y-6">
           {/* Drawer Header */}
-          <div className="flex items-center justify-between pb-4 border-b border-brand-border/60">
+          <div
+            className="flex items-center justify-between pb-4 border-b"
+            style={{ borderColor: "var(--color-rule)" }}
+          >
             <Link
               href="/"
-              className="flex items-center space-x-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
+              className="flex items-center space-x-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)] rounded-lg"
               onClick={() => setIsOpen(false)}
             >
-              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center font-bold text-white text-base font-heading shadow-md shadow-primary/25">
+              <div
+                className="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-base"
+                style={{
+                  background: "var(--color-accent)",
+                  color: "var(--color-accent-ink)",
+                  fontFamily: "var(--font-display)",
+                }}
+              >
                 N
               </div>
-              <span className="text-lg font-bold font-heading text-brand-black dark:text-white tracking-tight">
+              <span
+                className="text-lg font-bold tracking-tight"
+                style={{
+                  fontFamily: "var(--font-display)",
+                  color: "var(--color-ink)",
+                }}
+              >
                 Novarsity
               </span>
             </Link>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="p-1.5 rounded-lg hover:bg-primary/8 text-foreground/70 hover:text-primary dark:text-foreground/70 dark:hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="p-1.5 rounded-lg transition-[background-color,color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)]"
+              style={{ color: "var(--color-muted)" }}
               aria-label="Close menu"
             >
               <XIcon className="w-5 h-5" />
@@ -307,7 +391,10 @@ export default function Header() {
           </div>
 
           {/* Navigation Links */}
-          <nav className="flex flex-col space-y-1" aria-label="Mobile navigation">
+          <nav
+            className="flex flex-col space-y-1"
+            aria-label="Mobile navigation"
+          >
             {mobileLinks.map((link) => {
               const isActive =
                 link.href === "/"
@@ -329,11 +416,19 @@ export default function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className={`flex items-center space-x-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  className="flex items-center space-x-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-[background-color,color] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)]"
+                  style={
                     isActive
-                      ? "bg-primary text-white"
-                      : "text-foreground/70 hover:bg-primary/8 hover:text-primary dark:text-foreground/70 dark:hover:text-primary"
-                  }`}
+                      ? {
+                          background: "var(--color-accent)",
+                          color: "var(--color-accent-ink)",
+                          fontFamily: "var(--font-body)",
+                        }
+                      : {
+                          color: "var(--color-muted)",
+                          fontFamily: "var(--font-body)",
+                        }
+                  }
                 >
                   <span className="shrink-0">{icons[link.href]}</span>
                   <span>{link.label}</span>
@@ -344,23 +439,43 @@ export default function Header() {
         </div>
 
         {/* Drawer Footer */}
-        <div className="space-y-4 pt-6 border-t border-brand-border/60">
+        <div
+          className="space-y-4 pt-6 border-t"
+          style={{ borderColor: "var(--color-rule)" }}
+        >
           {/* Language Switcher Mobile */}
           <div className="flex items-center justify-between px-2">
-            <span className="text-xs text-foreground/60 font-medium">
+            <span
+              className="text-xs font-medium"
+              style={{ color: "var(--color-muted)", fontFamily: "var(--font-body)" }}
+            >
               {lang === "id" ? "Bahasa" : "Language"}
             </span>
-            <div className="flex bg-brand-gray dark:bg-white/5 rounded-lg p-0.5 border border-brand-border/40">
+            <div
+              className="flex rounded-lg p-0.5 border"
+              style={{
+                background: "var(--color-paper)",
+                borderColor: "var(--color-rule)",
+              }}
+            >
               {["en", "id"].map((code) => (
                 <button
                   key={code}
                   type="button"
                   onClick={() => setLang(code)}
-                  className={`px-3 py-1 rounded-md text-xs font-bold transition-all uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  className="px-3 py-1 rounded-md text-xs font-bold transition-[background-color,color] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)]"
+                  style={
                     lang === code
-                      ? "bg-white dark:bg-brand-gray text-primary shadow-sm"
-                      : "text-foreground/60 hover:text-brand-black dark:hover:text-white"
-                  }`}
+                      ? {
+                          background: "var(--color-ink)",
+                          color: "var(--color-paper)",
+                          fontFamily: "var(--font-body)",
+                        }
+                      : {
+                          color: "var(--color-muted)",
+                          fontFamily: "var(--font-body)",
+                        }
+                  }
                 >
                   {code}
                 </button>
@@ -370,19 +485,26 @@ export default function Header() {
 
           {/* Dark Mode Toggle Mobile */}
           <div className="flex items-center justify-between px-2">
-            <span className="text-xs text-foreground/60 font-medium">
+            <span
+              className="text-xs font-medium"
+              style={{ color: "var(--color-muted)", fontFamily: "var(--font-body)" }}
+            >
               {lang === "id" ? "Mode Gelap" : "Dark Mode"}
             </span>
             <button
               type="button"
               onClick={toggleTheme}
-              className="p-2 rounded-full bg-brand-gray dark:bg-brand-gray/60 hover:bg-primary/8 text-foreground/70 hover:text-primary dark:text-foreground/70 dark:hover:text-primary transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="p-2 rounded-full transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)]"
+              style={{ color: "var(--color-muted)" }}
               aria-label="Toggle Theme"
             >
               {theme === "light" ? (
                 <MoonIcon className="w-4 h-4" />
               ) : (
-                <SunIcon className="w-4 h-4 text-primary" />
+                <SunIcon
+                  className="w-4 h-4"
+                  style={{ color: "var(--color-accent)" }}
+                />
               )}
             </button>
           </div>
@@ -392,9 +514,22 @@ export default function Header() {
             href="https://github.com/untrustnova"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center w-full px-4 py-2.5 bg-brand-black text-white dark:bg-white dark:text-black rounded-xl hover:bg-primary hover:text-white dark:hover:bg-primary dark:hover:text-white transition-colors text-sm font-medium duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="flex items-center justify-center w-full px-4 py-2.5 rounded-xl transition-[background-color,color] text-sm font-medium duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)]"
+            style={{
+              background: "var(--color-ink)",
+              color: "var(--color-paper)",
+              fontFamily: "var(--font-body)",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = "var(--color-accent)";
+              e.currentTarget.style.color = "var(--color-accent-ink)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = "var(--color-ink)";
+              e.currentTarget.style.color = "var(--color-paper)";
+            }}
           >
-            <IconBrandGithub className="w-4 h-4 mr-2" />
+            <FolderGit2 className="w-4 h-4 mr-2" />
             <span>GitHub</span>
           </a>
         </div>

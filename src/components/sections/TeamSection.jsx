@@ -1,8 +1,9 @@
 "use client";
 
-import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react";
-import { useLanguage } from "../../lib/LanguageContext";
+import { FolderGit2 } from "lucide-react";
+import Image from "next/image";
 import { team } from "../../data/homepage";
+import { useLanguage } from "../../lib/LanguageContext";
 
 export default function TeamSection() {
   const { lang } = useLanguage();
@@ -12,11 +13,11 @@ export default function TeamSection() {
       id="team"
       className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-24 sm:py-32"
     >
-      <div className="max-w-3xl mx-auto text-center mb-12 space-y-3">
-        <div className="text-primary text-xs font-semibold tracking-wider font-sans uppercase">
-          {lang === "id" ? "Insinyur & Desainer Kami" : "Our Engineers & Designers"}
-        </div>
-        <h2 className="text-3xl sm:text-4xl font-bold text-brand-black">
+      <div className="mb-12 space-y-3">
+        <h2
+          className="text-3xl sm:text-4xl font-bold text-brand-black"
+          style={{ fontFamily: 'var(--font-display)', letterSpacing: '-0.025em' }}
+        >
           {lang === "id" ? "Temui Tim Kami" : "Meet Our Team"}
         </h2>
         <p className="text-foreground/70 font-sans text-sm leading-relaxed">
@@ -30,16 +31,16 @@ export default function TeamSection() {
         {team.map((member) => (
           <div
             key={member.name}
-            className="group relative p-5 bg-white dark:bg-brand-gray/40 rounded-xl border border-brand-border hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 flex flex-col justify-between"
+            className="group relative p-5 bg-white dark:bg-brand-gray/40 rounded-xl border border-brand-border hover:border-[var(--color-accent)] transition-[border-color] duration-[180ms] flex flex-col justify-between"
           >
             <div className="space-y-4">
-              <div className="w-14 h-14 rounded-full overflow-hidden border-2 border-brand-border shadow-sm">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+              <div className="w-14 h-14 rounded-full overflow-hidden border-2 border-brand-border shadow-sm relative">
+                <Image
                   src={member.image}
                   alt={`Portrait of ${member.name}, ${member.role}`}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  loading="lazy"
+                  fill
+                  className="object-cover transition-transform duration-300"
+                  sizes="56px"
                 />
               </div>
               <div className="space-y-1">
@@ -60,10 +61,10 @@ export default function TeamSection() {
                 href={member.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-7 h-7 rounded-full bg-brand-gray dark:bg-brand-gray/60 border border-brand-border/60 flex items-center justify-center text-foreground/60 hover:text-white hover:bg-brand-black transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="w-7 h-7 rounded-full bg-brand-gray dark:bg-brand-gray/60 border border-brand-border/60 flex items-center justify-center text-foreground/60 hover:text-[var(--color-paper)] hover:bg-[var(--color-ink)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 aria-label={`${member.name} on GitHub`}
               >
-                <IconBrandGithub size={13} />
+                <FolderGit2 className="w-3.5 h-3.5" />
               </a>
               {/* LinkedIn hidden until URLs are available */}
             </div>

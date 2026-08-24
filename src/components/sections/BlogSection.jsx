@@ -1,14 +1,15 @@
 "use client";
 
+import { CalendarIcon, ChevronRightIcon, ClockIcon } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { ChevronRightIcon, CalendarIcon, ClockIcon } from "lucide-react";
-import { latestBlogs } from "../../data/homepage";
+import { latestBlogs } from "../../data/blog";
 import { useLanguage } from "../../lib/LanguageContext";
 import { translations } from "../../lib/translations";
 
 export default function BlogSection() {
   const { lang } = useLanguage();
-  const t = translations[lang].home;
+  const _t = translations[lang].home;
 
   return (
     <section className="w-full max-w-7xl mx-auto px-8 lg:px-12 py-24 sm:py-32">
@@ -28,9 +29,11 @@ export default function BlogSection() {
         </div>
         <Link
           href="/blog"
-          className="inline-flex items-center px-4.5 py-2 bg-brand-gray text-foreground/60 hover:bg-primary hover:text-white rounded-full text-xs font-semibold transition-all duration-200"
+          className="inline-flex items-center px-4.5 py-2 bg-brand-gray text-foreground/60 hover:bg-primary hover:text-white rounded-full text-xs font-semibold transition-[background-color,color] duration-[180ms]"
         >
-          <span>{lang === "id" ? "Lihat semua artikel" : "View all posts"}</span>
+          <span>
+            {lang === "id" ? "Lihat semua artikel" : "View all posts"}
+          </span>
           <ChevronRightIcon size={12} className="ml-1" />
         </Link>
       </div>
@@ -40,16 +43,16 @@ export default function BlogSection() {
           <Link
             key={post.slug}
             href={`/blog/${post.slug}`}
-            className="group bg-white dark:bg-brand-gray/40 rounded-xl border border-brand-border overflow-hidden flex flex-col justify-between hover:-translate-y-0.5 transition-all duration-300"
+            className="group bg-white dark:bg-brand-gray/40 rounded-xl border border-brand-border overflow-hidden flex flex-col justify-between hover:-translate-y-0.5 transition-[border-color] duration-300"
           >
             <div>
               <div className="relative h-40 overflow-hidden bg-brand-gray">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   src={post.image}
                   alt={post.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 768px) 100vw, 33vw"
                 />
                 <div className="absolute top-3 right-3">
                   <span className="px-2 py-0.5 rounded-full text-[8px] font-bold uppercase tracking-wider bg-white dark:bg-brand-gray border border-brand-border text-primary shadow-sm">

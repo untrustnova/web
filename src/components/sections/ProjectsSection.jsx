@@ -1,27 +1,34 @@
 "use client";
 
+import { ChevronRightIcon, ClockIcon, FolderGit2, StarIcon, UsersIcon } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { ChevronRightIcon, ClockIcon, StarIcon, UsersIcon } from "lucide-react";
-import { IconBrandGithub } from "@tabler/icons-react";
-import { latestProjects } from "../../data/homepage";
+import { getLatestProjects } from "../../data/projects";
 import { useLanguage } from "../../lib/LanguageContext";
-import { translations } from "../../lib/translations";
 
 export default function ProjectsSection() {
   const { lang } = useLanguage();
+  const projects = getLatestProjects(lang);
 
   return (
-    <section className="w-full bg-brand-gray/30 border-y border-brand-border/40 py-24 sm:py-32">
+    <section
+      className="w-full py-24 sm:py-32"
+      style={{
+        background: 'var(--color-paper-2)',
+        borderTop: '1px solid var(--color-rule)',
+        borderBottom: '1px solid var(--color-rule)',
+      }}
+    >
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4">
           <div className="space-y-2">
-            <div className="text-primary text-xs font-semibold tracking-wider font-sans uppercase">
-              {lang === "id" ? "Sorotan Portofolio" : "Portfolio Highlights"}
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-brand-black">
+            <h2
+              className="text-3xl sm:text-4xl font-bold"
+              style={{ fontFamily: 'var(--font-display)', letterSpacing: '-0.025em', color: 'var(--color-ink)' }}
+            >
               {lang === "id" ? "Proyek Terbaru" : "Latest Projects"}
             </h2>
-            <p className="text-foreground/70 font-sans max-w-xl text-xs sm:text-sm leading-relaxed">
+            <p className="font-sans max-w-xl text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--color-ink-2)' }}>
               {lang === "id"
                 ? "Jelajahi proyek digital terbaru, platform kustom, dan kontribusi open-source kami."
                 : "Explore our latest digital builds, custom platforms, and open-source contributions."}
@@ -29,32 +36,43 @@ export default function ProjectsSection() {
           </div>
           <Link
             href="/projects"
-            className="inline-flex items-center px-4.5 py-2 bg-white dark:bg-brand-gray border border-brand-border hover:border-primary hover:text-primary rounded-full text-xs font-semibold transition-all duration-200 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="inline-flex items-center rounded-full px-4 py-2 text-xs font-semibold shrink-0 transition-[border-color,color] duration-[180ms] focus-visible:outline-none focus-visible:ring-2 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+            style={{
+              border: '1px solid var(--color-rule)',
+              color: 'var(--color-ink-2)',
+              background: 'transparent',
+            }}
           >
-            <span>{lang === "id" ? "Lihat semua proyek" : "View all projects"}</span>
+            <span>
+              {lang === "id" ? "Lihat semua proyek" : "View all projects"}
+            </span>
             <ChevronRightIcon size={12} className="ml-1" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {latestProjects.map((project) => {
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {projects.map((project, index) => {
             const hasLive = Boolean(project.live);
             return (
               <div
                 key={project.id}
-                className="group bg-white dark:bg-brand-gray/40 rounded-xl border border-brand-border overflow-hidden flex flex-col justify-between hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5 hover:border-primary/40 transition-all duration-300"
+                className={`group rounded-xl border overflow-hidden flex flex-col justify-between transition-[border-color] duration-[180ms] hover:border-[var(--color-accent)] ${index === 0 ? 'md:col-span-2' : ''}`}
+                style={{ background: 'var(--color-paper)', borderColor: 'var(--color-rule)' }}
               >
                 <div>
-                  <div className="relative h-40 overflow-hidden bg-brand-gray">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                  <div className="relative h-40 overflow-hidden" style={{ background: 'var(--color-paper-2)' }}>
+                    <Image
                       src={project.image}
                       alt={`Screenshot of ${project.title} project`}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
+                      fill
+                      className="object-cover transition-transform duration-500"
+                      sizes="(max-width: 768px) 100vw, 33vw"
                     />
                     <div className="absolute top-3 right-3">
-                      <span className="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-white dark:bg-brand-gray border border-brand-border text-primary shadow-sm">
+                      <span
+                        className="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider shadow-sm"
+                        style={{ background: 'var(--color-paper)', border: '1px solid var(--color-rule)', color: 'var(--color-accent)' }}
+                      >
                         {project.category}
                       </span>
                     </div>
@@ -69,22 +87,25 @@ export default function ProjectsSection() {
                     )}
                   </div>
                   <div className="p-5">
-                    <h3 className="text-sm font-bold text-brand-black group-hover:text-primary transition-colors">
+                    <h3 className="text-sm font-bold transition-colors" style={{ color: 'var(--color-ink)' }}>
                       {project.title}
                     </h3>
-                    <p className="text-[11px] text-foreground/60 font-sans mt-2 leading-relaxed">
+                    <p className="text-[11px] font-sans mt-2 leading-relaxed" style={{ color: 'var(--color-ink-2)' }}>
                       {project.desc}
                     </p>
                   </div>
                 </div>
-                <div className="px-5 pb-5 pt-3 border-t border-brand-border/60 flex items-center justify-between">
+                <div
+                  className="px-5 pb-5 pt-3 flex items-center justify-between"
+                  style={{ borderTop: '1px solid var(--color-rule)' }}
+                >
                   <div className="flex items-center space-x-2.5">
-                    <span className="flex items-center text-[10px] text-foreground/60 font-sans">
-                      <StarIcon className="w-2.5 h-2.5 mr-1 text-primary/60 fill-primary/60" />
+                    <span className="flex items-center text-[10px] font-sans" style={{ color: 'var(--color-muted)' }}>
+                      <StarIcon className="w-2.5 h-2.5 mr-1" style={{ color: 'var(--color-accent)', fill: 'var(--color-accent)', opacity: 0.6 }} />
                       {project.stars}
                     </span>
-                    <span className="flex items-center text-[10px] text-foreground/60 font-sans">
-                      <UsersIcon className="w-2.5 h-2.5 mr-1 text-foreground/40" />
+                    <span className="flex items-center text-[10px] font-sans" style={{ color: 'var(--color-muted)' }}>
+                      <UsersIcon className="w-2.5 h-2.5 mr-1" style={{ color: 'var(--color-muted)' }} />
                       {project.contributors}
                     </span>
                   </div>
@@ -92,10 +113,13 @@ export default function ProjectsSection() {
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-1.5 text-foreground/40 hover:text-primary hover:bg-primary/8 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    className="p-1.5 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2"
+                    style={{ color: 'var(--color-muted)' }}
+                    onMouseEnter={e => { e.currentTarget.style.color = 'var(--color-accent)'; }}
+                    onMouseLeave={e => { e.currentTarget.style.color = 'var(--color-muted)'; }}
                     aria-label={`${project.title} on GitHub`}
                   >
-                    <IconBrandGithub size={14} />
+                    <FolderGit2 className="w-3.5 h-3.5" />
                   </a>
                 </div>
               </div>
